@@ -1,0 +1,208 @@
+# Materials
+
+## Surface roles
+
+| Material | Character | Placement |
+| --- | --- | --- |
+| Void Black | Pure black, opaque | Canvas, media stage, primary content field |
+| Solid Black | Near-black with optional deliberate boundary | Rows, cards, dense data, forms, and F1 controls |
+| Essential Contrast | Opaque, native or direct-drawn primitives | All F0 content and controls, high-contrast modes |
+| Static Mirror | Dark opaque surface with a static, asymmetric edge | F2 controls without live blur, optional F1 asset after profiling |
+| Black Mirror / Smoked Glass | Black-tinted, controlled transparency, quiet reflections | Floating dock, toolbar, mini-player, sheet, menu, media controls |
+| Black Mirror / Polished Black | Nearly opaque piano-black face and defined highlights | Primary premium buttons, switches, segmented controls |
+| Black Mirror / Liquid Obsidian | Adaptive optics and shape response applied to Black Mirror | A focal F3 interaction, such as a transforming dock or recorder |
+
+A matte finish MAY be used on quiet secondary surfaces. Use a solid sheet or scrim if the underlying content is busy, bright, sensitive, or performance-heavy. Avoid glass on repeated rows, large data grids, long text, and the root canvas. One glass group is the default. Glass MUST NOT sample another live glass layer in an Obsidian effect stack.
+
+## Black Mirror
+
+Black Mirror borrows the depth of smoked glass and the finish of polished automotive piano black. The center MUST remain deep and achromatic. Directional, asymmetric, thin reflections SHOULD describe curvature and thickness. Keep white highlights local. A grey face, frosted appearance, thick uniform metallic rim, large specular sweep, excessive bevel, pervasive glow, or decorative RGB lighting fails the material intent.
+
+| Parameter | Reference |
+| --- | --- |
+| Tint and opaque fallback | `#000000` tint. `#101010` default solid fallback or `#181818` overlay where necessary. |
+| Black opacity | 55–85% for translucent Black Mirror. Start at 68% for a dark ranking dock. Increase tint or switch to solid over light content. |
+| Polished Black face | 92–100% black tint as a starting range. A gentle near-black gradient can establish thickness. |
+| Surface highlight | 2–6% white, applied sparingly near a boundary |
+| Specular edge | Local peaks 15–35% white, fading to a dim baseline. Start at 30% peak for a dark dock. |
+| Edge thickness | 0.5–1 CSS px where the renderer resolves it. Use the nearest crisp physical stroke or native equivalent. |
+| Backdrop blur | 12–24 CSS px starting range where measured. Start at 16 px for the dock. |
+| Saturation | Neutral or inherited with optional restrained desaturation |
+| Shadow | Soft, local black separation. Minimal inner glow. No default outer glow. |
+
+The optical edge is decorative. A separate control boundary, selection mark, or focus ring MUST carry any necessary contrast. Verify the composite across the whole label region and across all expected backgrounds. Bright artwork MAY remain visible behind glass when treatment still passes readability and near-black checks.
+
+### State direction
+
+| State | Treatment |
+| --- | --- |
+| Idle | Near-black body and subdued edge |
+| Hover | Small local edge response on hover-capable input. Retain dark center. |
+| Pressed | Short 0.96–0.98 visual scale or state-fill response. Strengthen a local highlight without changing the hit area. |
+| Released | Return with controlled damping. Reconcile the visual position with the authoritative state. |
+| Selected | Quiet inset marker or contour, high-contrast label, and programmatic selected/current state |
+| Focused | Separate visible keyboard or rotary focus geometry, including while selected |
+| Disabled | Static toned-down treatment, with reasons readable when provided |
+| Busy | Keep label or provide a stable progress label and block duplicate commits |
+
+## Liquid Obsidian
+
+Liquid Obsidian is the F3 variant of Black Mirror. It MAY combine optically responsive light, subtle edge refraction, dark backdrop sampling, and shape morphing. Keep the body calm at rest. Tie motion to a pointer, gesture, transform, or explicit state. Make the effect settle when the input stops. Refraction MUST NOT distort live labels, counters, or icons. A native glass surface MAY supply the optics if it preserves the intended dark appearance, state legibility, and system preferences. Apple Liquid Glass is a platform material an implementation can use to realize the Obsidian design. [Apple’s custom glass guidance](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views).
+
+For a web track switch or morphing dock, keep interactive DOM content above the optical plane. Use CSS backdrop treatment and a masked static specular edge as the default implementation. Optional enhancements include gradient light tracking, an SVG filter restricted to a decorative layer, a bounded shader/WebGL treatment, or a native effect. Quantize and coalesce pointer updates to one per frame. Stop updates on leave, cancel, reduced motion, invisibility, and context loss. Keep an opaque effect-free control ready if the compositing surface fails.
+
+## Web reference · Smoked Glass dock
+
+Combine with the navigation markup in [Components](COMPONENTS.md). This example assumes a verified `data-glass="smoked"` on the dock, as selected by the product’s fidelity and preference logic. It gives an opaque baseline even if the browser lacks blur or masking.
+
+```css
+.obsidian-dock {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 4px;
+  color: #ededed;
+  background: #101010;
+  border: 1px solid #343434;
+  border-radius: 24px;
+  box-shadow: 0 9px 32px rgb(0 0 0 / 60%);
+}
+
+@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+  .obsidian-dock[data-glass="smoked"] {
+    background:
+      linear-gradient(150deg, rgb(255 255 255 / 4%), transparent 32%),
+      rgb(0 0 0 / 68%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+
+@supports (mask-composite: exclude) {
+  .obsidian-dock[data-glass="smoked"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(128deg,
+      rgb(255 255 255 / 30%), rgb(255 255 255 / 4%) 36%,
+      rgb(255 255 255 / 2.5%) 65%, rgb(255 255 255 / 13.5%));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+.obsidian-dock a {
+  display: inline-grid;
+  align-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  color: #a0a0a0;
+  text-decoration: none;
+}
+.obsidian-dock a[aria-current="page"] {
+  color: #fff;
+  background: #181818;
+  border-color: #a0a0a0;
+  font-weight: 650;
+}
+.obsidian-dock a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .obsidian-dock[data-glass="smoked"] {
+    background: #101010;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .obsidian-dock[data-glass="smoked"]::before { content: none; }
+}
+
+@media (forced-colors: active) {
+  .obsidian-dock[data-glass] {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .obsidian-dock[data-glass]::before { content: none; }
+  .obsidian-dock a { color: LinkText; }
+  .obsidian-dock a[aria-current="page"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .obsidian-dock a:focus-visible { outline-color: CanvasText; }
+}
+```
+
+A product-level opaque setting SHOULD remove the `data-glass` attribute so it works independent of media query support. Add positioning to the enclosing layout, reserve space for the dock, and verify focus visibility. The `68%` tint is an example for a dark backdrop. Test and increase it before using the dock over brighter content.
+
+## Web reference · Polished Black action
+
+Keep the button's input rectangle genuine and move only its visual child. This face uses a dark center, a small inset reflection, and separate focus styling. A bounded F3 effect may move the highlight while this static recipe remains the default.
+
+```html
+<button class="polished-action" type="button">
+  <span class="polished-action__face">Start recording</span>
+</button>
+```
+
+```css
+.polished-action {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  border-radius: 24px;
+  font: inherit;
+}
+.polished-action__face {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: 20px;
+  border: 1px solid #666;
+  border-radius: inherit;
+  background: #101010;
+  background-image: linear-gradient(168deg, #151515, #030303 28%, #080808 82%, #101010);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.polished-action:active:not(:disabled) .polished-action__face {
+  background-color: #181818;
+  background-image: none;
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+.polished-action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.polished-action:disabled { color: #a0a0a0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .polished-action__face { transition: none; }
+  .polished-action:active:not(:disabled) .polished-action__face { transform: none; }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .polished-action__face { background-image: none; box-shadow: none; }
+}
+```
+
+Wire the button to a single confirmed recorder action. Use the pending, error, and retry contract in [Components](COMPONENTS.md). Solid Black keeps the same dimensions and shape by removing the gradient and inner shadow. For the watch analogue, use one native control with normal and pressed treatments.

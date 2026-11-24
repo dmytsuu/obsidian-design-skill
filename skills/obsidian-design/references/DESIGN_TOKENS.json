@@ -1,0 +1,399 @@
+{
+  "name": "Obsidian Design System",
+  "version": "1.0.0",
+  "color": {
+    "surface": {
+      "canvas": "#000000",
+      "recessed": "#080808",
+      "raised": "#101010",
+      "overlay": "#181818",
+      "pressed": "#303030"
+    },
+    "text": {
+      "primary": "#EDEDED",
+      "strong": "#FFFFFF",
+      "secondary": "#A0A0A0",
+      "mutedOnCanvas": "#777777"
+    },
+    "line": {
+      "divider": "#242424",
+      "decorativeEdge": "#343434",
+      "controlBoundary": "#666666",
+      "glassSelection": "#A0A0A0"
+    },
+    "interaction": {
+      "focus": "#FFFFFF",
+      "selectedText": "#FFFFFF",
+      "selectedSurface": "#181818"
+    },
+    "brand": {
+      "accent": "#FF344E",
+      "onAccent": "#000000"
+    },
+    "semantic": {
+      "success": "#8EE660",
+      "warning": "#FFCD66",
+      "danger": "#FF586E",
+      "info": "#71B7FF",
+      "onStatus": "#000000"
+    },
+    "data": {
+      "series01": "#71B7FF",
+      "series02": "#FFCD66",
+      "series03": "#BBA3FF",
+      "series04": "#6EE7C1",
+      "series05": "#FF8095",
+      "series06": "#C8DF78"
+    }
+  },
+  "spacing": {
+    "unit": "logical",
+    "none": 0,
+    "xxs": 4,
+    "xs": 8,
+    "sm": 12,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48,
+    "section": 64
+  },
+  "radius": {
+    "unit": "logical",
+    "none": 0,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "control": 20,
+    "container": 24,
+    "pill": "full"
+  },
+  "icon": {
+    "unit": "logical",
+    "compact": 16,
+    "regular": 20,
+    "large": 24,
+    "stroke": 1.75
+  },
+  "typography": {
+    "families": {
+      "display": [
+        "Fixel Display",
+        "Manrope",
+        "system-ui",
+        "sans-serif"
+      ],
+      "interface": [
+        "Fixel Text",
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "performance": [
+        "Oswald",
+        "Roboto Condensed",
+        "system-ui",
+        "sans-serif"
+      ],
+      "technical": [
+        "IBM Plex Mono",
+        "JetBrains Mono",
+        "ui-monospace",
+        "monospace"
+      ],
+      "wearable": [
+        "Roboto Flex",
+        "Roboto Condensed",
+        "system"
+      ]
+    },
+    "referenceWeb": {
+      "hero": {
+        "sizeCssPx": 80,
+        "weight": 700,
+        "lineHeight": 1.02,
+        "trackingEm": -0.05
+      },
+      "display": {
+        "sizeCssPx": 48,
+        "weight": 700,
+        "lineHeight": 1.06,
+        "trackingEm": -0.04
+      },
+      "heading": {
+        "sizeCssPx": 28,
+        "weight": 600,
+        "lineHeight": 1.15,
+        "trackingEm": -0.02
+      },
+      "body": {
+        "sizeCssPx": 16,
+        "weight": 400,
+        "lineHeight": 1.5,
+        "trackingEm": 0
+      },
+      "secondary": {
+        "sizeCssPx": 14,
+        "weight": 400,
+        "lineHeight": 1.45,
+        "trackingEm": 0
+      },
+      "metadata": {
+        "sizeCssPx": 12,
+        "weight": 500,
+        "lineHeight": 1.4,
+        "trackingEm": 0.02
+      }
+    },
+    "roles": {
+      "hero": {
+        "webCssPx": [
+          64,
+          120
+        ],
+        "mobileSpOrPt": [
+          48,
+          80
+        ],
+        "watchLogical": [
+          36,
+          64
+        ]
+      },
+      "display": {
+        "webCssPx": [
+          40,
+          64
+        ],
+        "mobileSpOrPt": [
+          32,
+          48
+        ],
+        "watchLogical": [
+          28,
+          40
+        ]
+      },
+      "heading": {
+        "webCssPx": [
+          24,
+          32
+        ],
+        "mobileSpOrPt": [
+          24,
+          32
+        ],
+        "watchLogical": [
+          20,
+          26
+        ]
+      },
+      "body": {
+        "webCssPx": [
+          16,
+          18
+        ],
+        "mobileSpOrPt": [
+          16,
+          18
+        ],
+        "watchLogical": [
+          14,
+          18
+        ]
+      },
+      "secondary": {
+        "webCssPx": [
+          14,
+          16
+        ],
+        "mobileSpOrPt": [
+          14,
+          16
+        ],
+        "watchLogical": [
+          12,
+          16
+        ]
+      },
+      "metadata": {
+        "webCssPx": [
+          12,
+          14
+        ],
+        "mobileSpOrPt": [
+          12,
+          14
+        ],
+        "watchLogical": [
+          10,
+          12
+        ]
+      }
+    },
+    "numeric": {
+      "hero": "dominant",
+      "clock": "elegant",
+      "measurement": "technical",
+      "liveFeature": "tabular-nums"
+    }
+  },
+  "material": {
+    "voidBlack": {
+      "surface": "#000000"
+    },
+    "solidBlack": {
+      "surface": "#101010",
+      "overlay": "#181818"
+    },
+    "essentialContrast": {
+      "canvas": "#000000",
+      "foreground": "#FFFFFF"
+    },
+    "blackMirror": {
+      "tint": "#000000",
+      "opaqueFallback": "#101010",
+      "blackOpacity": {
+        "default": 0.68,
+        "min": 0.55,
+        "max": 0.85
+      },
+      "polishedBlackOpacity": {
+        "default": 0.96,
+        "min": 0.92,
+        "max": 1
+      },
+      "surfaceHighlightWhiteOpacity": {
+        "default": 0.04,
+        "min": 0.02,
+        "max": 0.06
+      },
+      "localEdgeWhiteOpacity": {
+        "default": 0.3,
+        "min": 0.15,
+        "max": 0.35
+      },
+      "edgeThicknessCssPx": {
+        "default": 1,
+        "min": 0.5,
+        "max": 1
+      },
+      "backdropBlurCssPx": {
+        "default": 16,
+        "min": 12,
+        "max": 24
+      },
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.6,
+        "yOffsetCssPx": 9,
+        "blurCssPx": 32
+      },
+      "outerGlow": false
+    },
+    "liquidObsidian": {
+      "minimumFidelity": "F3",
+      "refractionDefault": false,
+      "dynamicReflectionDefault": false,
+      "morphDefault": false
+    },
+    "staticMirror": {
+      "minimumFidelity": "F1",
+      "runtimeBlur": false,
+      "assetRequiresBudget": true
+    }
+  },
+  "motion": {
+    "instant": {
+      "defaultMs": 0,
+      "minMs": 0,
+      "maxMs": 0
+    },
+    "feedback": {
+      "defaultMs": 80,
+      "minMs": 60,
+      "maxMs": 100
+    },
+    "micro": {
+      "defaultMs": 140,
+      "minMs": 120,
+      "maxMs": 160
+    },
+    "quick": {
+      "defaultMs": 200,
+      "minMs": 180,
+      "maxMs": 220
+    },
+    "standard": {
+      "defaultMs": 280,
+      "minMs": 240,
+      "maxMs": 300
+    },
+    "morph": {
+      "defaultMs": 350,
+      "minMs": 300,
+      "maxMs": 400
+    },
+    "hero": {
+      "defaultMs": 520,
+      "minMs": 450,
+      "maxMs": 600
+    },
+    "easing": {
+      "standard": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "enter": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "exit": [
+        0.3,
+        0,
+        1,
+        1
+      ]
+    },
+    "pressScale": {
+      "default": 0.97,
+      "min": 0.96,
+      "max": 0.98
+    },
+    "navigation": {
+      "enterOffsetCssPx": 8,
+      "exitOffsetCssPx": 4,
+      "exitMs": 180
+    }
+  },
+  "accessibility": {
+    "contrast": {
+      "text": 4.5,
+      "largeText": 3,
+      "nonText": 3,
+      "focusTarget": 3
+    },
+    "focus": {
+      "ringWidthCssPx": 2,
+      "offsetCssPx": 2
+    },
+    "interactiveTarget": {
+      "webPreferredCssPx": 44,
+      "webAaCssPx": 24,
+      "applePreferredPt": 44,
+      "androidPreferredDp": 48
+    }
+  },
+  "performance": {
+    "maxLiveBlurRegionsDefault": 1,
+    "inputResponseP95TargetMs": 100,
+    "webInpP75TargetMs": 200,
+    "zeppStartingMaxLiveWidgets": 12,
+    "wearableStartingVisualAssetBytes": 32768,
+    "wearableStartingDecodedAssetBytes": 98304
+  }
+}

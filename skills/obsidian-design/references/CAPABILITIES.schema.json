@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Obsidian capability profile",
+  "description": "Verified rendering and input capabilities and approved performance budgets for one product target.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "targetId",
+    "platform",
+    "appType",
+    "model",
+    "osVersion",
+    "maxFidelity",
+    "display",
+    "inputs",
+    "features",
+    "budgets",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "targetId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "platform": {
+      "enum": [
+        "web",
+        "android",
+        "ios",
+        "ipados",
+        "windows",
+        "macos",
+        "linux",
+        "wear-os",
+        "watchos",
+        "zepp-os",
+        "garmin-connect-iq",
+        "embedded",
+        "other"
+      ]
+    },
+    "appType": {
+      "enum": [
+        "webApp",
+        "mobileApp",
+        "desktopApp",
+        "deviceApp",
+        "watchFace",
+        "glance",
+        "dataField",
+        "widget",
+        "embeddedUi",
+        "other"
+      ]
+    },
+    "model": {
+      "$ref": "#/$defs/nonblank"
+    },
+    "osVersion": {
+      "$ref": "#/$defs/nonblank"
+    },
+    "apiLevel": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+    },
+    "maxFidelity": {
+      "enum": [
+        "F0",
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    "display": {
+      "$ref": "#/$defs/display"
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "touch",
+          "pointer",
+          "keyboard",
+          "rotary",
+          "crown",
+          "hardwareButtons",
+          "assistiveSwitch",
+          "none"
+        ]
+      },
+      "if": {
+        "contains": {
+          "const": "none"
+        }
+      },
+      "then": {
+        "maxItems": 1
+      }
+    },
+    "features": {
+      "$ref": "#/$defs/features"
+    },
+    "budgets": {
+      "$ref": "#/$defs/budgets"
+    },
+    "evidence": {
+      "$ref": "#/$defs/nonblank"
+    }
+  },
+  "$defs": {
+    "nonblank": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shape",
+        "technology",
+        "widthPx",
+        "heightPx",
+        "colorDepthBits"
+      ],
+      "properties": {
+        "shape": {
+          "enum": [
+            "round",
+            "rectangular",
+            "roundedRect",
+            "other",
+            "unknown"
+          ]
+        },
+        "technology": {
+          "enum": [
+            "amoled",
+            "oled",
+            "lcd",
+            "mip",
+            "e-paper",
+            "other",
+            "unknown"
+          ]
+        },
+        "widthPx": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "heightPx": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "colorDepthBits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "widthPx": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "heightPx": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "heightPx": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "solidFills",
+        "nativeText",
+        "bitmaps",
+        "customFonts",
+        "variableFonts",
+        "vectorDrawing",
+        "gradients",
+        "transparency",
+        "backdropBlur",
+        "dynamicReflections",
+        "refraction",
+        "shapeMorph",
+        "sharedTransitions",
+        "interruptibleMotion",
+        "haptics"
+      ],
+      "properties": {
+        "solidFills": {
+          "type": "boolean"
+        },
+        "nativeText": {
+          "type": "boolean"
+        },
+        "bitmaps": {
+          "type": "boolean"
+        },
+        "customFonts": {
+          "type": "boolean"
+        },
+        "variableFonts": {
+          "type": "boolean"
+        },
+        "vectorDrawing": {
+          "type": "boolean"
+        },
+        "gradients": {
+          "type": "boolean"
+        },
+        "transparency": {
+          "type": "boolean"
+        },
+        "backdropBlur": {
+          "type": "boolean"
+        },
+        "dynamicReflections": {
+          "type": "boolean"
+        },
+        "refraction": {
+          "type": "boolean"
+        },
+        "shapeMorph": {
+          "type": "boolean"
+        },
+        "sharedTransitions": {
+          "type": "boolean"
+        },
+        "interruptibleMotion": {
+          "type": "boolean"
+        },
+        "haptics": {
+          "type": "boolean"
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxLiveBlurRegions",
+        "maxLiveWidgets",
+        "maxVisualAssetBytes",
+        "maxDecodedAssetBytes",
+        "maxFrameTimeMs",
+        "maxRedrawTimeMs"
+      ],
+      "properties": {
+        "maxLiveBlurRegions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "maxLiveWidgets": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "maxVisualAssetBytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "maxDecodedAssetBytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "maxFrameTimeMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "maxRedrawTimeMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}
