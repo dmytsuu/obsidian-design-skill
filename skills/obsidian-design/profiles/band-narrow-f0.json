@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "2.0.0",
+  "targetId": "band-narrow-f0",
+  "platform": "zepp-os",
+  "appType": "deviceApp",
+  "model": "Example narrow fitness band",
+  "osVersion": "Example band firmware",
+  "maxFidelity": "F0",
+  "layoutProfile": "narrow-band",
+  "illustrative": true,
+  "display": {
+    "shape": "band",
+    "technology": "amoled",
+    "widthPx": 192,
+    "heightPx": 490,
+    "colorFormat": "rgb565",
+    "colorDepthBits": 16,
+    "refreshHz": null,
+    "variableRefresh": null,
+    "safeArea": "Rounded top and bottom ends; keep text 12 px from the ends"
+  },
+  "inputs": {
+    "touch": {
+      "state": "verified",
+      "method": "platform-docs"
+    },
+    "pointer": {
+      "state": "unsupported"
+    },
+    "keyboard": {
+      "state": "unsupported"
+    },
+    "rotary": {
+      "state": "unsupported"
+    },
+    "crown": {
+      "state": "unsupported"
+    },
+    "hardwareButtons": {
+      "state": "unknown"
+    },
+    "assistiveSwitch": {
+      "state": "unsupported"
+    }
+  },
+  "capabilities": {
+    "solidFills": {
+      "state": "verified",
+      "method": "platform-docs"
+    },
+    "nativeText": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "TEXT widget"
+    },
+    "nativeWidgets": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "BUTTON, TEXT, FILL_RECT, ARC"
+    },
+    "bitmaps": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "IMG widget, small assets only"
+    },
+    "customFonts": {
+      "state": "unsupported"
+    },
+    "variableFonts": {
+      "state": "unsupported"
+    },
+    "vectorDrawing": {
+      "state": "unsupported"
+    },
+    "gradients": {
+      "state": "unsupported"
+    },
+    "transparency": {
+      "state": "unsupported"
+    },
+    "clipping": {
+      "state": "unknown"
+    },
+    "canvasRendering": {
+      "state": "unknown"
+    },
+    "backdropBlur": {
+      "state": "unsupported"
+    },
+    "dynamicReflections": {
+      "state": "unsupported"
+    },
+    "refraction": {
+      "state": "unsupported"
+    },
+    "animation": {
+      "state": "unknown"
+    },
+    "interruptibleMotion": {
+      "state": "unsupported"
+    },
+    "sharedTransitions": {
+      "state": "unsupported"
+    },
+    "shapeMorph": {
+      "state": "unsupported"
+    },
+    "haptics": {
+      "state": "unknown"
+    },
+    "systemAccessibility": {
+      "state": "unsupported"
+    },
+    "alwaysOnDisplay": {
+      "state": "unknown"
+    },
+    "backgroundExecution": {
+      "state": "unsupported"
+    }
+  },
+  "glyphCoverage": {
+    "latin": {
+      "state": "verified",
+      "method": "simulator",
+      "evidence": "System font"
+    },
+    "cyrillic": {
+      "state": "unknown"
+    },
+    "ukrainian": {
+      "state": "unknown"
+    },
+    "tabularDigits": {
+      "state": "unknown"
+    }
+  },
+  "budgets": {
+    "maxLiveBlurRegions": 0,
+    "maxNativeWidgets": 8,
+    "maxActiveElements": 8,
+    "maxAssetStorageBytes": 8192,
+    "maxDecodedBitmapBytes": 24576,
+    "maxFontStorageBytes": 0,
+    "maxPeakMemoryBytes": null,
+    "maxConcurrentAnimations": 0,
+    "maxFrameTimeMs": null,
+    "maxRedrawTimeMs": 33.33,
+    "maxStartupMs": null,
+    "backgroundActivity": "none",
+    "budgetEvidence": "Illustrative. Bands typically have less RAM than watches; measure."
+  },
+  "evidence": "Illustrative only. Narrow band geometry; replace with the real model."
+}

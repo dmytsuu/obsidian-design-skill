@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Glance Preview</title>
+<link rel="stylesheet" href="../../tokens/generated/obsidian.css">
+<style>
+/* Layout preview of zepp/page.js at 480 x 480. A browser approximation, not a device render:
+   fonts, antialiasing, and the panel's gamma differ on hardware. */
+:root { color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center; gap: 16px;
+  background: var(--obsidian-color-surface-canvas); color: var(--obsidian-color-text-secondary);
+  font-family: system-ui, sans-serif;
+}
+.device {
+  position: relative; width: min(480px, 92vw); aspect-ratio: 1; border-radius: 50%;
+  background: var(--obsidian-color-surface-canvas); outline: 1px solid var(--obsidian-color-line-decorative-edge);
+  container-type: inline-size; overflow: hidden;
+}
+.device > * { position: absolute; left: 0; right: 0; margin: 0; text-align: center; }
+.reading { top: 27.5cqw; height: 26.7cqw; line-height: 26.7cqw; font-size: 20cqw; color: var(--obsidian-color-text-strong); font-variant-numeric: tabular-nums; }
+.label { top: 54.2cqw; font-size: 5.8cqw; color: var(--obsidian-color-text-secondary); }
+.detail { top: 63.3cqw; font-size: 6.25cqw; color: var(--obsidian-color-text-primary); }
+.action {
+  top: 77.5cqw; left: 28.3cqw; right: 28.3cqw; height: 15cqw; border-radius: 7.5cqw; border: 0;
+  background: var(--obsidian-color-surface-raised); color: var(--obsidian-color-text-strong); font: inherit; font-size: 6.7cqw;
+}
+.action:active { background: var(--obsidian-color-surface-pressed-solid); }
+.action:focus-visible { outline: 2px solid var(--obsidian-color-interaction-focus); outline-offset: 2px; }
+.note { max-width: 480px; font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="device" role="img" aria-label="Round watch preview: elapsed 12:34, pace 4:52 per km, 3.2 km, Pause button">
+  <p class="reading">12:34</p>
+  <p class="label">Elapsed</p>
+  <p class="detail">4:52 /km &nbsp;·&nbsp; 3.2 km</p>
+  <button class="action" type="button" tabindex="-1">Pause</button>
+</div>
+<p class="note">Layout preview only. Not rendered by Zepp OS or on hardware.</p>
+</body>
+</html>

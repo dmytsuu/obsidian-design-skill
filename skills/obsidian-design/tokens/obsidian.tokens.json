@@ -1,0 +1,1274 @@
+{
+  "$description": "Obsidian Design System canonical tokens. DTCG Format Module 2025.10. Single source of truth; generated outputs live in tokens/generated.",
+  "$extensions": {
+    "io.obsidian": {
+      "version": "2.0.0",
+      "format": "DTCG 2025.10"
+    }
+  },
+  "color": {
+    "$type": "color",
+    "surface": {
+      "$description": "Achromatic foundation. Neutral roles MUST stay achromatic.",
+      "$extensions": {
+        "io.obsidian": {
+          "achromatic": true
+        }
+      },
+      "canvas": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hex": "#000000"
+        },
+        "$description": "Void Black canvas"
+      },
+      "recessed": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0314,
+            0.0314,
+            0.0314
+          ],
+          "hex": "#080808"
+        },
+        "$description": "Recessed region, region separation"
+      },
+      "raised": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0627,
+            0.0627,
+            0.0627
+          ],
+          "hex": "#101010"
+        },
+        "$description": "Solid Black controls, rows on hover, opaque fallback"
+      },
+      "overlay": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0941,
+            0.0941,
+            0.0941
+          ],
+          "hex": "#181818"
+        },
+        "$description": "Solid overlays: menus, sheets, tracks"
+      },
+      "pressedSolid": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1882,
+            0.1882,
+            0.1882
+          ],
+          "hex": "#303030"
+        },
+        "$description": "Pressed fill for F0/F1 solid native controls only. Never a Black Mirror face.",
+        "$extensions": {
+          "io.obsidian": {
+            "tiers": [
+              "F0",
+              "F1"
+            ]
+          }
+        }
+      }
+    },
+    "text": {
+      "$extensions": {
+        "io.obsidian": {
+          "achromatic": true
+        }
+      },
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9294,
+            0.9294,
+            0.9294
+          ],
+          "hex": "#EDEDED"
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6275,
+            0.6275,
+            0.6275
+          ],
+          "hex": "#A0A0A0"
+        }
+      },
+      "mutedOnCanvas": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4667,
+            0.4667,
+            0.4667
+          ],
+          "hex": "#777777"
+        },
+        "$description": "Only on color.surface.canvas (4.69:1). Fails AA body text on raised and overlay.",
+        "$extensions": {
+          "io.obsidian": {
+            "onlyOn": [
+              "color.surface.canvas"
+            ]
+          }
+        }
+      }
+    },
+    "line": {
+      "$extensions": {
+        "io.obsidian": {
+          "achromatic": true
+        }
+      },
+      "divider": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1412,
+            0.1412,
+            0.1412
+          ],
+          "hex": "#242424"
+        },
+        "$description": "Decorative divider; not contrast-bearing"
+      },
+      "decorativeEdge": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2039,
+            0.2039,
+            0.2039
+          ],
+          "hex": "#343434"
+        }
+      },
+      "controlBoundary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "hex": "#666666"
+        },
+        "$description": "Contrast-bearing boundary (>=3:1 on canvas, raised, overlay)"
+      },
+      "glassSelection": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6275,
+            0.6275,
+            0.6275
+          ],
+          "hex": "#A0A0A0"
+        },
+        "$description": "Compact selection mark color; not a full perimeter"
+      }
+    },
+    "interaction": {
+      "$extensions": {
+        "io.obsidian": {
+          "achromatic": true
+        }
+      },
+      "focus": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "selectedText": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "selectedSurface": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0627,
+            0.0627,
+            0.0627
+          ],
+          "hex": "#101010"
+        },
+        "$description": "Selected face. Black Mirror faces stay within #000000-#101010 when selected (1.x used #181818)."
+      }
+    },
+    "overlay": {
+      "$extensions": {
+        "io.obsidian": {
+          "achromatic": true
+        }
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hex": "#000000",
+          "alpha": 0.56
+        },
+        "$description": "Modal scrim, 48-64% black",
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              0.48,
+              0.64
+            ]
+          }
+        }
+      }
+    },
+    "brand": {
+      "$description": "Product accent. Supplied per product in OBSIDIAN.md; the value here is an example only.",
+      "accent": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.2039,
+            0.3059
+          ],
+          "hex": "#FF344E"
+        },
+        "$description": "Example accent. Do not ship without a product decision.",
+        "$extensions": {
+          "io.obsidian": {
+            "example": true
+          }
+        }
+      },
+      "onAccent": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hex": "#000000"
+        }
+      }
+    },
+    "semantic": {
+      "success": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5569,
+            0.902,
+            0.3765
+          ],
+          "hex": "#8EE660"
+        }
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.8039,
+            0.4
+          ],
+          "hex": "#FFCD66"
+        }
+      },
+      "danger": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.3451,
+            0.4314
+          ],
+          "hex": "#FF586E"
+        }
+      },
+      "info": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4431,
+            0.7176,
+            1.0
+          ],
+          "hex": "#71B7FF"
+        }
+      },
+      "onStatus": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hex": "#000000"
+        }
+      }
+    },
+    "data": {
+      "series01": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4431,
+            0.7176,
+            1.0
+          ],
+          "hex": "#71B7FF"
+        }
+      },
+      "series02": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.8039,
+            0.4
+          ],
+          "hex": "#FFCD66"
+        }
+      },
+      "series03": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7333,
+            0.6392,
+            1.0
+          ],
+          "hex": "#BBA3FF"
+        }
+      },
+      "series04": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4314,
+            0.9059,
+            0.7569
+          ],
+          "hex": "#6EE7C1"
+        }
+      },
+      "series05": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.502,
+            0.5843
+          ],
+          "hex": "#FF8095"
+        }
+      },
+      "series06": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7843,
+            0.8745,
+            0.4706
+          ],
+          "hex": "#C8DF78"
+        }
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "xxs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "xxl": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "section": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "control": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "container": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Fully rounded"
+    }
+  },
+  "icon": {
+    "size": {
+      "$type": "dimension",
+      "compact": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "regular": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "large": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "stroke": {
+      "$type": "number",
+      "$value": 1.75
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Fixel Display",
+          "Manrope",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "interface": {
+        "$value": [
+          "Fixel Text",
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "performance": {
+        "$value": [
+          "Oswald",
+          "Roboto Condensed",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "technical": {
+        "$value": [
+          "IBM Plex Mono",
+          "JetBrains Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      },
+      "wearable": {
+        "$value": [
+          "Roboto Flex",
+          "Roboto Condensed",
+          "system"
+        ]
+      }
+    },
+    "role": {
+      "$type": "typography",
+      "hero": {
+        "$value": {
+          "fontFamily": "{typography.family.display}",
+          "fontSize": {
+            "value": 80,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": -4.0,
+            "unit": "px"
+          },
+          "lineHeight": 1.02
+        },
+        "$extensions": {
+          "io.obsidian": {
+            "trackingEm": -0.05,
+            "ranges": {
+              "webCssPx": [
+                64,
+                120
+              ],
+              "mobileSpOrPt": [
+                48,
+                80
+              ],
+              "watchLogical": [
+                36,
+                64
+              ]
+            }
+          }
+        }
+      },
+      "display": {
+        "$value": {
+          "fontFamily": "{typography.family.display}",
+          "fontSize": {
+            "value": 48,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": -1.92,
+            "unit": "px"
+          },
+          "lineHeight": 1.06
+        },
+        "$extensions": {
+          "io.obsidian": {
+            "trackingEm": -0.04,
+            "ranges": {
+              "webCssPx": [
+                40,
+                64
+              ],
+              "mobileSpOrPt": [
+                32,
+                48
+              ],
+              "watchLogical": [
+                28,
+                40
+              ]
+            }
+          }
+        }
+      },
+      "heading": {
+        "$value": {
+          "fontFamily": "{typography.family.display}",
+          "fontSize": {
+            "value": 28,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.56,
+            "unit": "px"
+          },
+          "lineHeight": 1.15
+        },
+        "$extensions": {
+          "io.obsidian": {
+            "trackingEm": -0.02,
+            "ranges": {
+              "webCssPx": [
+                24,
+                32
+              ],
+              "mobileSpOrPt": [
+                24,
+                32
+              ],
+              "watchLogical": [
+                20,
+                26
+              ]
+            }
+          }
+        }
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "{typography.family.interface}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.5
+        },
+        "$extensions": {
+          "io.obsidian": {
+            "trackingEm": 0,
+            "ranges": {
+              "webCssPx": [
+                16,
+                18
+              ],
+              "mobileSpOrPt": [
+                16,
+                18
+              ],
+              "watchLogical": [
+                14,
+                18
+              ]
+            }
+          }
+        }
+      },
+      "secondary": {
+        "$value": {
+          "fontFamily": "{typography.family.interface}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.45
+        },
+        "$extensions": {
+          "io.obsidian": {
+            "trackingEm": 0,
+            "ranges": {
+              "webCssPx": [
+                14,
+                16
+              ],
+              "mobileSpOrPt": [
+                14,
+                16
+              ],
+              "watchLogical": [
+                12,
+                16
+              ]
+            }
+          }
+        }
+      },
+      "metadata": {
+        "$value": {
+          "fontFamily": "{typography.family.interface}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0.24,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$extensions": {
+          "io.obsidian": {
+            "trackingEm": 0.02,
+            "ranges": {
+              "webCssPx": [
+                12,
+                14
+              ],
+              "mobileSpOrPt": [
+                12,
+                14
+              ],
+              "watchLogical": [
+                10,
+                12
+              ]
+            }
+          }
+        }
+      }
+    },
+    "numeric": {
+      "$type": "number",
+      "$extensions": {
+        "io.obsidian": {
+          "hero": "dominant",
+          "clock": "elegant",
+          "measurement": "technical",
+          "liveFeature": "tabular-nums"
+        }
+      },
+      "$description": "Numeric styles: dominant hero, elegant clock, technical measurement, tabular live values",
+      "liveTabular": {
+        "$value": 1,
+        "$description": "1 = live values use tabular numerals"
+      }
+    }
+  },
+  "motion": {
+    "instant": {
+      "$type": "duration",
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      },
+      "$description": "Critical values and immediate state",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "feedback": {
+      "$type": "duration",
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$description": "Press-in, immediate acknowledgement",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            60,
+            100
+          ]
+        }
+      }
+    },
+    "micro": {
+      "$type": "duration",
+      "$value": {
+        "value": 140,
+        "unit": "ms"
+      },
+      "$description": "Hover cue, icon or small state",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            120,
+            160
+          ]
+        }
+      }
+    },
+    "quick": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Toggle, anchored menu, active indicator",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            180,
+            220
+          ]
+        }
+      }
+    },
+    "standard": {
+      "$type": "duration",
+      "$value": {
+        "value": 280,
+        "unit": "ms"
+      },
+      "$description": "Navigation and modal enter",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            240,
+            300
+          ]
+        }
+      }
+    },
+    "morph": {
+      "$type": "duration",
+      "$value": {
+        "value": 350,
+        "unit": "ms"
+      },
+      "$description": "Shared container transform",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            300,
+            400
+          ]
+        }
+      }
+    },
+    "hero": {
+      "$type": "duration",
+      "$value": {
+        "value": 520,
+        "unit": "ms"
+      },
+      "$description": "Rare, large, nonblocking transition",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            450,
+            600
+          ]
+        }
+      }
+    },
+    "exit": {
+      "$type": "duration",
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      },
+      "$description": "Exit paired with standard entry",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            150,
+            200
+          ]
+        }
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "enter": {
+        "$value": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "exit": {
+        "$value": [
+          0.3,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "pressScale": {
+      "$value": 0.97,
+      "$description": "Visual compression of a pressed face",
+      "$extensions": {
+        "io.obsidian": {
+          "range": [
+            0.96,
+            0.98
+          ]
+        }
+      },
+      "$type": "number"
+    },
+    "navigation": {
+      "$type": "dimension",
+      "enterOffset": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "exitOffset": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "material": {
+    "blackMirror": {
+      "tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hex": "#000000"
+        }
+      },
+      "opaqueFallback": {
+        "$type": "color",
+        "$value": "{color.surface.raised}"
+      },
+      "faceMax": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0627,
+            0.0627,
+            0.0627
+          ],
+          "hex": "#101010"
+        },
+        "$description": "Brightest allowed Black Mirror face before highlights, at rest and selected"
+      },
+      "smokedOpacity": {
+        "$type": "number",
+        "$value": 0.68,
+        "$description": "Black tint alpha, Smoked Glass",
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              0.55,
+              0.85
+            ]
+          }
+        }
+      },
+      "polishedOpacity": {
+        "$type": "number",
+        "$value": 0.96,
+        "$description": "Black tint alpha, Polished Black",
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              0.92,
+              1
+            ]
+          }
+        }
+      },
+      "surfaceHighlight": {
+        "$type": "number",
+        "$value": 0.04,
+        "$description": "White sheen alpha near a boundary",
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              0.02,
+              0.06
+            ]
+          }
+        }
+      },
+      "edgePeak": {
+        "$type": "number",
+        "$value": 0.3,
+        "$description": "Peak white alpha of the local specular edge",
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              0.15,
+              0.35
+            ]
+          }
+        }
+      },
+      "edgeThickness": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              0.5,
+              1
+            ]
+          }
+        }
+      },
+      "backdropBlur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              12,
+              24
+            ]
+          }
+        }
+      },
+      "lightAngle": {
+        "$type": "number",
+        "$value": -120,
+        "$description": "Key light direction in degrees; 0 = right, -90 = top"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.6,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 9,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 32,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "$extensions": {
+        "io.obsidian": {
+          "outerGlow": false
+        }
+      }
+    },
+    "liquidObsidian": {
+      "$type": "number",
+      "$extensions": {
+        "io.obsidian": {
+          "minimumFidelity": "F3"
+        }
+      },
+      "refractionBand": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Rim band width for optional refraction",
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              8,
+              16
+            ]
+          }
+        }
+      },
+      "chromaticDispersion": {
+        "$value": 0,
+        "$description": "Not part of the Obsidian look"
+      }
+    },
+    "staticMirror": {
+      "$type": "number",
+      "$extensions": {
+        "io.obsidian": {
+          "minimumFidelity": "F1",
+          "runtimeBlur": false,
+          "assetRequiresBudget": true
+        }
+      },
+      "edgePeak": {
+        "$value": 0.25
+      }
+    }
+  },
+  "accessibility": {
+    "contrast": {
+      "$type": "number",
+      "text": {
+        "$value": 4.5
+      },
+      "largeText": {
+        "$value": 3
+      },
+      "nonText": {
+        "$value": 3
+      },
+      "focusTarget": {
+        "$value": 3
+      }
+    },
+    "focus": {
+      "$type": "dimension",
+      "ringWidth": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "offset": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    },
+    "target": {
+      "$type": "number",
+      "webPreferredCssPx": {
+        "$value": 44
+      },
+      "webAaCssPx": {
+        "$value": 24
+      },
+      "applePreferredPt": {
+        "$value": 44
+      },
+      "androidPreferredDp": {
+        "$value": 48
+      }
+    }
+  },
+  "performance": {
+    "$type": "number",
+    "$description": "Starting budgets; target profiles override with measured values.",
+    "maxLiveBlurRegionsDefault": {
+      "$value": 1
+    },
+    "inputResponseP95TargetMs": {
+      "$value": 100
+    },
+    "webInpP75TargetMs": {
+      "$value": 200
+    },
+    "zeppStartingMaxLiveWidgets": {
+      "$value": 12
+    },
+    "wearableStartingVisualAssetBytes": {
+      "$value": 32768
+    },
+    "wearableStartingDecodedAssetBytes": {
+      "$value": 98304
+    }
+  }
+}

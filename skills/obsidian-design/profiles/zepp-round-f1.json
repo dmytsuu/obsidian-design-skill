@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "2.0.0",
+  "targetId": "zepp-round-f1",
+  "platform": "zepp-os",
+  "appType": "deviceApp",
+  "model": "Example Zepp round AMOLED watch",
+  "osVersion": "Example Zepp OS 3.x firmware",
+  "apiLevel": "3.0",
+  "maxFidelity": "F1",
+  "layoutProfile": "circular",
+  "illustrative": true,
+  "display": {
+    "shape": "round",
+    "technology": "amoled",
+    "widthPx": 480,
+    "heightPx": 480,
+    "colorFormat": "rgb888",
+    "colorDepthBits": null,
+    "refreshHz": null,
+    "variableRefresh": null,
+    "safeArea": "Inscribed square plus safe chord for top and bottom text"
+  },
+  "inputs": {
+    "touch": {
+      "state": "verified",
+      "method": "platform-docs"
+    },
+    "pointer": {
+      "state": "unsupported"
+    },
+    "keyboard": {
+      "state": "unsupported"
+    },
+    "rotary": {
+      "state": "unknown"
+    },
+    "crown": {
+      "state": "unsupported"
+    },
+    "hardwareButtons": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Model-specific"
+    },
+    "assistiveSwitch": {
+      "state": "unsupported"
+    }
+  },
+  "capabilities": {
+    "solidFills": {
+      "state": "verified",
+      "method": "platform-docs"
+    },
+    "nativeText": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "TEXT widget"
+    },
+    "nativeWidgets": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "BUTTON, TEXT, FILL_RECT, ARC"
+    },
+    "bitmaps": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "IMG widget"
+    },
+    "customFonts": {
+      "state": "unsupported"
+    },
+    "variableFonts": {
+      "state": "unsupported"
+    },
+    "vectorDrawing": {
+      "state": "unsupported"
+    },
+    "gradients": {
+      "state": "unsupported"
+    },
+    "transparency": {
+      "state": "unsupported"
+    },
+    "clipping": {
+      "state": "unknown"
+    },
+    "canvasRendering": {
+      "state": "unknown"
+    },
+    "backdropBlur": {
+      "state": "unsupported"
+    },
+    "dynamicReflections": {
+      "state": "unsupported"
+    },
+    "refraction": {
+      "state": "unsupported"
+    },
+    "animation": {
+      "state": "unknown"
+    },
+    "interruptibleMotion": {
+      "state": "unsupported"
+    },
+    "sharedTransitions": {
+      "state": "unsupported"
+    },
+    "shapeMorph": {
+      "state": "unsupported"
+    },
+    "haptics": {
+      "state": "unknown"
+    },
+    "systemAccessibility": {
+      "state": "unsupported"
+    },
+    "alwaysOnDisplay": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Watch-face AOD mode only"
+    },
+    "backgroundExecution": {
+      "state": "unsupported"
+    }
+  },
+  "glyphCoverage": {
+    "latin": {
+      "state": "verified",
+      "method": "simulator",
+      "evidence": "System font"
+    },
+    "cyrillic": {
+      "state": "unknown"
+    },
+    "ukrainian": {
+      "state": "unknown"
+    },
+    "tabularDigits": {
+      "state": "unknown"
+    }
+  },
+  "budgets": {
+    "maxLiveBlurRegions": 0,
+    "maxNativeWidgets": 12,
+    "maxActiveElements": 12,
+    "maxAssetStorageBytes": 32768,
+    "maxDecodedBitmapBytes": 98304,
+    "maxFontStorageBytes": 0,
+    "maxPeakMemoryBytes": null,
+    "maxConcurrentAnimations": 0,
+    "maxFrameTimeMs": null,
+    "maxRedrawTimeMs": 33.33,
+    "maxStartupMs": null,
+    "backgroundActivity": "none",
+    "budgetEvidence": "Illustrative starting budget. Replace with hardware measurements."
+  },
+  "evidence": "Illustrative only. Replace with device, firmware, and hardware measurements."
+}

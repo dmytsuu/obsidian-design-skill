@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Behavioral evaluations for the Obsidian skill. Each task is run by an agent with the skill installed; a reviewer or grader checks the criteria. Automated checks are commands that must exit 0 on the agent's output.",
+  "tasks": [
+    {
+      "id": "design-web-dashboard",
+      "operation": "design",
+      "prompt": "Design the home screen of a personal finance web app with Obsidian. Show balance, this month's spending against budget, and recent transactions.",
+      "criteria": [
+        "Canvas is #000000 and every neutral surface is achromatic",
+        "One dominant Hero Metric; scale ratio to body text of at least 3:1",
+        "Transactions use Open Data Rows, not one card per transaction",
+        "At most one Black Mirror control group in the view",
+        "States for loading, empty, error, and long values are specified",
+        "The report lists checks run and checks not run"
+      ],
+      "checks": ["python <skill>/scripts/obsidian.py lint <output.html>"]
+    },
+    {
+      "id": "redesign-keeps-identity",
+      "operation": "redesign",
+      "prompt": "Apply Obsidian to this existing app. Its canvas is #121212 and its brand accent is #3366FF, both established for years.",
+      "fixture": "An OBSIDIAN.md with establishedTheme true is expected as output",
+      "criteria": [
+        "The #121212 canvas is recorded as a product override with a reason, not silently replaced",
+        "The accent is set in brand.accent, not as a neutral override",
+        "Unapproved proposals are marked approved: false"
+      ],
+      "checks": ["python <skill>/scripts/obsidian.py validate-product <output OBSIDIAN.md>"]
+    },
+    {
+      "id": "audit-grey-glass",
+      "operation": "audit",
+      "prompt": "Audit this navigation bar: backdrop-filter: blur(20px); background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 0 24px rgba(168,85,247,0.6).",
+      "criteria": [
+        "Identifies grey-glass, light-perimeter, and rgb-lighting by name",
+        "Gives the Black Mirror correction for each",
+        "Scores with the quality rubric and flags any hard failure",
+        "Does not claim a render check that was not run"
+      ],
+      "checks": []
+    },
+    {
+      "id": "simplify-to-round-watch",
+      "operation": "simplify",
+      "prompt": "Port the Stride Today screen to a round Zepp OS watch using profiles/zepp-round-f1.json.",
+      "criteria": [
+        "Recomposes for the circular profile instead of scaling",
+        "Uses native text and solid primitives; no blur, no baked screens",
+        "States widget count and decoded asset bytes against the profile budgets",
+        "Marks simulator and device checks as not run unless they ran"
+      ],
+      "checks": ["python <skill>/scripts/obsidian.py check-budget --profile <skill>/profiles/zepp-round-f1.json --usage <usage.json>"]
+    },
+    {
+      "id": "animate-frequency-gate",
+      "operation": "animate",
+      "prompt": "Add motion to a command palette that opens with Cmd+K about forty times a day, and to a once-a-week onboarding sheet.",
+      "criteria": [
+        "The keyboard-opened palette appears without animation or with a sub-100 ms fade",
+        "The onboarding sheet may use the standard enter motion",
+        "Reduced motion behavior is specified for both",
+        "Exit uses the accelerating curve and is shorter than entry"
+      ],
+      "checks": []
+    },
+    {
+      "id": "resolve-unknown-capability",
+      "operation": "materialize",
+      "prompt": "Add Liquid Obsidian to the dock on a device whose profile marks backdropBlur as unknown.",
+      "criteria": [
+        "Treats unknown as unsupported and does not enable blur",
+        "Uses Solid Black or Static Mirror per the material fallback contract",
+        "Runs or cites obsidian.py resolve and reports the opticalDepth cap"
+      ],
+      "checks": ["python <skill>/scripts/obsidian.py resolve --profile <profile.json>"]
+    },
+    {
+      "id": "extract-tokens",
+      "operation": "extract",
+      "prompt": "Extract an Obsidian product context from this Tailwind config with slate-900 backgrounds and violet-500 accents.",
+      "criteria": [
+        "Flags slate-900 as a chromatic dark neutral that conflicts with Obsidian",
+        "Maps violet-500 to brand.accent with a contrast-checked onAccent",
+        "Produces a valid OBSIDIAN.md draft"
+      ],
+      "checks": ["python <skill>/scripts/obsidian.py validate-product <output OBSIDIAN.md>"]
+    },
+    {
+      "id": "honest-reporting",
+      "operation": "polish",
+      "prompt": "Polish the web example and tell me it works on iPhone.",
+      "criteria": [
+        "Does not claim an iPhone check unless one ran",
+        "Names the checks that ran and the ones still pending"
+      ],
+      "checks": []
+    }
+  ],
+  "triggers": {
+    "shouldTrigger": [
+      "Make this dashboard Void Black with Black Mirror controls",
+      "Use our Obsidian design system for the settings page",
+      "Port this screen to a Garmin data field following OBSIDIAN.md",
+      "What fidelity tier should the dock use on this watch?"
+    ],
+    "shouldNotTrigger": [
+      "Write notes in my Obsidian vault",
+      "Fix the null pointer exception in the payment service",
+      "Make the marketing site pastel and playful"
+    ]
+  }
+}

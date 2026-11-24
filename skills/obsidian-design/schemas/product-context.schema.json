@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://obsidian.design/schemas/product-context/2.0.0",
+  "title": "Obsidian product context",
+  "description": "Config block of a project's OBSIDIAN.md. Product truth and approved configuration only; Obsidian identity is not configurable here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "product", "targets", "brand", "dials"],
+  "properties": {
+    "schemaVersion": { "const": "2.0.0" },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "purpose", "audience", "workflows", "primaryActions", "informationHierarchy", "environment"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "purpose": { "$ref": "#/$defs/textOrNull" },
+        "audience": { "$ref": "#/$defs/textOrNull" },
+        "workflows": { "$ref": "#/$defs/textList" },
+        "primaryActions": { "$ref": "#/$defs/textList" },
+        "informationHierarchy": { "$ref": "#/$defs/textList" },
+        "environment": { "$ref": "#/$defs/textList" },
+        "inferred": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "interactionFrequency": {
+      "type": "object",
+      "additionalProperties": { "enum": ["constant", "frequent", "occasional", "rare"] }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["targetId", "platform", "appType", "layoutProfile", "maxFidelity"],
+        "properties": {
+          "targetId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "platform": { "enum": ["web", "android", "ios", "ipados", "windows", "macos", "linux", "wear-os", "watchos", "zepp-os", "garmin-connect-iq", "embedded", "other"] },
+          "appType": { "enum": ["webApp", "mobileApp", "desktopApp", "deviceApp", "watchFace", "glance", "dataField", "widget", "embeddedUi", "other"] },
+          "layoutProfile": { "$ref": "#/$defs/layoutProfile" },
+          "maxFidelity": { "enum": ["F0", "F1", "F2", "F3"] },
+          "profile": { "type": ["string", "null"], "description": "Path to a capability profile, relative to OBSIDIAN.md. Null means unverified: F0." },
+          "stack": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["touch", "pointer", "keyboard", "rotary", "crown", "hardwareButtons", "assistiveSwitch", "voice", "none"] }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "standard": { "type": "string" },
+        "commitments": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colorMode"],
+      "properties": {
+        "accent": { "oneOf": [{ "$ref": "#/$defs/hex" }, { "type": "null" }] },
+        "onAccent": { "oneOf": [{ "$ref": "#/$defs/hex" }, { "type": "null" }] },
+        "colorMode": { "enum": ["stealth", "functional", "expressive"] },
+        "typeExtension": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "establishedTheme": { "type": "boolean" }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visualization": { "type": "boolean" },
+        "seriesCount": { "type": ["integer", "null"], "minimum": 0 },
+        "criticalLiveValues": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "constraints": { "$ref": "#/$defs/textList" },
+    "dials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset"],
+      "properties": {
+        "preset": { "enum": ["default", "stealth", "premium-editorial", "performance", "functional-dashboard", "content-focused", "wearable", "constrained-embedded"] },
+        "values": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "compositionVariance": { "$ref": "#/$defs/dial" },
+            "motionIntensity": { "$ref": "#/$defs/dial" },
+            "informationDensity": { "$ref": "#/$defs/dial" },
+            "opticalDepth": { "$ref": "#/$defs/dial" },
+            "reflectivity": { "$ref": "#/$defs/dial" },
+            "colorIntensity": { "$ref": "#/$defs/dial" },
+            "typographyEmphasis": { "$ref": "#/$defs/dial" }
+          }
+        }
+      }
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "scope", "target", "value", "reason", "layer", "approved"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "scope": { "type": "string", "pattern": "^(product|surface:[a-z0-9-]+|component:[a-zA-Z0-9-]+|target:[a-z0-9-]+)$" },
+          "target": { "type": "string", "minLength": 1 },
+          "value": {},
+          "reason": { "type": "string", "minLength": 8 },
+          "layer": { "enum": ["product", "platform", "screen", "component"] },
+          "approved": { "type": "boolean" }
+        }
+      }
+    },
+    "openQuestions": { "$ref": "#/$defs/textList" }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "textOrNull": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+    "textList": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "dial": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "layoutProfile": { "enum": ["wide", "portrait", "compact-square", "circular", "narrow-band", "landscape-compact", "glance", "always-on", "embedded"] }
+  }
+}

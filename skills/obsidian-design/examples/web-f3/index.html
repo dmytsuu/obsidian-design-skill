@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en" data-tier="F1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Today · Stride</title>
+<link rel="stylesheet" href="../../tokens/generated/obsidian.css">
+<style>
+/* Obsidian web reference. Values come from tokens/generated/obsidian.css; local aliases keep rules short. */
+:root {
+  --canvas: var(--obsidian-color-surface-canvas);
+  --raised: var(--obsidian-color-surface-raised);
+  --overlay: var(--obsidian-color-surface-overlay);
+  --pressed: var(--obsidian-color-surface-pressed-solid);
+  --ink: var(--obsidian-color-text-primary);
+  --ink-strong: var(--obsidian-color-text-strong);
+  --ink-2: var(--obsidian-color-text-secondary);
+  --divider: var(--obsidian-color-line-divider);
+  --edge: var(--obsidian-color-line-decorative-edge);
+  --boundary: var(--obsidian-color-line-control-boundary);
+  --mark: var(--obsidian-color-line-glass-selection);
+  --focus: var(--obsidian-color-interaction-focus);
+  --display: var(--obsidian-typography-family-display);
+  --text: var(--obsidian-typography-family-interface);
+  --mono: var(--obsidian-typography-family-technical);
+  --gutter: clamp(16px, 4vw, 48px);
+  --dock-clearance: 136px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); scroll-padding-bottom: var(--dock-clearance); }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--obsidian-typography-role-body-font-size);
+  line-height: var(--obsidian-typography-role-body-line-height);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: var(--obsidian-accessibility-focus-ring-width) solid var(--focus); outline-offset: var(--obsidian-accessibility-focus-offset); }
+.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip { position: absolute; left: var(--gutter); top: -64px; padding: 8px 12px; background: var(--raised); color: var(--ink-strong); border-radius: var(--obsidian-radius-sm); z-index: 10; }
+.skip:focus { top: 12px; }
+
+/* ---------- Masthead ---------- */
+.page { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; }
+.wordmark { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: var(--ink-strong); }
+.tier-control { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: var(--obsidian-typography-role-metadata-font-size); }
+.tier-control select {
+  height: 36px; padding: 0 12px; font: inherit; color: var(--ink);
+  background: var(--raised); border: 1px solid var(--boundary); border-radius: var(--obsidian-radius-sm);
+}
+.tier-control output { min-width: 9ch; }
+
+/* ---------- Views ---------- */
+main { padding-bottom: var(--dock-clearance); view-transition-name: main; }
+.view[hidden] { display: none; }
+.view-title:focus { outline: none; }
+.view-title:focus-visible { outline: var(--obsidian-accessibility-focus-ring-width) solid var(--focus); }
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: var(--obsidian-spacing-xxl); padding-top: 32px; }
+.span-7 { grid-column: span 7; }
+.span-4 { grid-column: 9 / span 4; }
+@media (max-width: 880px) { .span-7, .span-4 { grid-column: 1 / -1; } }
+
+.section-title { font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-strong); margin-bottom: 16px; }
+.context { color: var(--ink-2); font-size: var(--obsidian-typography-role-secondary-font-size); line-height: var(--obsidian-typography-role-secondary-line-height); }
+
+/* Hero Metric: value, unit, label, context */
+.hero-value { display: flex; align-items: baseline; gap: 12px; color: var(--ink-strong); }
+.hero-value .num {
+  font-family: var(--display); font-feature-settings: "tnum" 1;
+  font-size: clamp(64px, 16vw, 128px); font-weight: var(--obsidian-typography-role-hero-font-weight);
+  line-height: var(--obsidian-typography-role-hero-line-height); letter-spacing: -0.05em;
+}
+.hero-value .unit { font-family: var(--display); font-size: clamp(22px, 4vw, 32px); font-weight: 600; color: var(--ink-2); }
+.hero-label { margin-top: 12px; font-size: 18px; color: var(--ink); }
+.hero .context { margin-top: 4px; }
+
+/* Instrument Bar */
+.instrument { margin-top: 40px; max-width: 520px; }
+.instrument-head { display: flex; justify-content: space-between; font-size: var(--obsidian-typography-role-secondary-font-size); color: var(--ink-2); margin-bottom: 10px; }
+.instrument-head .mono { color: var(--ink); }
+.bar { height: 4px; background: var(--overlay); border-radius: var(--obsidian-radius-pill); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--v)); border-radius: inherit; }
+
+/* Open Data Row */
+.rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--divider); }
+.rows > div:first-child { border-top: 1px solid var(--divider); }
+.rows dt { color: var(--ink-2); font-size: var(--obsidian-typography-role-secondary-font-size); }
+.rows dd { color: var(--ink); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.rows dd small { color: var(--ink-2); font-size: 0.8em; margin-left: 2px; }
+.text-button {
+  margin-top: 12px; min-height: 44px; padding: 0 4px; font: inherit; color: var(--ink);
+  background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--boundary); cursor: pointer;
+}
+.text-button:hover { text-decoration-color: var(--ink); }
+
+/* Chart */
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .axis { fill: var(--ink-2); font-family: var(--text); font-size: 12px; }
+.chart .value { fill: var(--ink); font-family: var(--mono); font-size: 12px; }
+.chart .bar-mark { fill: var(--obsidian-color-data-series01); }
+.chart .rest { fill: var(--edge); }
+.chart .base { stroke: var(--divider); }
+
+/* Editorial Canvas */
+.article { padding-top: 48px; }
+.article h1 {
+  grid-column: 1 / span 10; font-family: var(--display); color: var(--ink-strong);
+  font-size: clamp(36px, 7vw, 72px); font-weight: 700; line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance;
+}
+.article .lede { grid-column: 1 / span 7; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; color: var(--ink); }
+.article .meta { grid-column: 1 / span 7; color: var(--ink-2); font-size: var(--obsidian-typography-role-metadata-font-size); }
+.article .body { grid-column: 4 / span 7; max-width: 64ch; }
+.article .body p + p { margin-top: 1em; }
+.article .body p { color: var(--ink); }
+.pull { grid-column: 1 / span 3; align-self: start; }
+.pull .num { display: block; font-family: var(--display); font-feature-settings: "tnum" 1; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink-strong); line-height: 1; }
+.pull figcaption { margin-top: 8px; color: var(--ink-2); font-size: var(--obsidian-typography-role-secondary-font-size); }
+@media (max-width: 880px) {
+  .article h1, .article .lede, .article .meta, .article .body, .pull { grid-column: 1 / -1; }
+}
+
+/* Plan */
+.plan .rows dd { font-family: var(--text); text-align: right; }
+.plan .today dt { color: var(--ink-strong); }
+.plan .today dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--ink-strong); vertical-align: middle; }
+
+/* ---------- Black Mirror material ---------- */
+.mirror { position: relative; isolation: isolate; background: var(--obsidian-material-black-mirror-opaque-fallback); }
+.mirror::before, .mirror::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  padding: var(--obsidian-material-black-mirror-edge-thickness);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.mirror::before, .mirror::after { display: none; }
+
+/* F2 and F3: static asymmetric edge lit from the upper left (-120 deg) */
+html[data-tier="F2"] .mirror::before, html[data-tier="F3"] .mirror::before {
+  display: block;
+  background: linear-gradient(150deg,
+    rgb(255 255 255 / var(--obsidian-material-black-mirror-edge-peak)) 0%,
+    rgb(255 255 255 / 0.06) 24%, transparent 46%, transparent 82%, rgb(255 255 255 / 0.04) 100%);
+}
+html[data-tier="F2"] .smoked, html[data-tier="F3"] .smoked {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / var(--obsidian-material-black-mirror-surface-highlight)), transparent 40%),
+    rgb(0 0 0 / var(--obsidian-material-black-mirror-smoked-opacity));
+  -webkit-backdrop-filter: blur(var(--obsidian-material-black-mirror-backdrop-blur));
+  backdrop-filter: blur(var(--obsidian-material-black-mirror-backdrop-blur));
+  box-shadow: var(--obsidian-material-black-mirror-shadow);
+}
+html[data-tier="F2"] .polished, html[data-tier="F3"] .polished {
+  background: linear-gradient(180deg, var(--obsidian-material-black-mirror-face-max), #030303);
+  box-shadow: var(--obsidian-material-black-mirror-shadow);
+}
+/* F3: responsive specular on the edge only, attached by JS for fine pointers */
+html[data-tier="F3"] .mirror::after {
+  display: block; opacity: 0;
+  background: radial-gradient(160px circle at var(--spec-x, 50%) var(--spec-y, 0),
+    rgb(255 255 255 / var(--obsidian-material-black-mirror-edge-peak)), transparent 70%);
+  transition: opacity var(--obsidian-motion-micro) var(--obsidian-motion-easing-standard);
+}
+html[data-tier="F3"] .mirror.is-lit::after { opacity: 1; }
+/* F0: high-contrast solid surface with a visible boundary */
+html[data-tier="F0"] .mirror { border: 1px solid var(--boundary); }
+
+/* ---------- Control layer: Mirror Dock + session ---------- */
+.control-layer {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; z-index: 5;
+}
+.dock { display: flex; gap: 4px; padding: var(--obsidian-spacing-xxs); border-radius: var(--obsidian-radius-container); view-transition-name: dock; }
+.dock-item {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 2px;
+  min-width: 72px; min-height: 52px; padding: 6px 12px; border-radius: var(--obsidian-radius-control);
+  color: var(--ink-2); text-decoration: none; font-size: var(--obsidian-typography-role-metadata-font-size); font-weight: 500;
+  transition: color var(--obsidian-motion-micro) var(--obsidian-motion-easing-standard);
+}
+.dock-item svg { width: var(--obsidian-icon-size-regular); height: var(--obsidian-icon-size-regular); fill: none; stroke: currentColor; stroke-width: var(--obsidian-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.dock-item[aria-current="page"] { color: var(--ink-strong); }
+.dock-item[aria-current="page"]::after {
+  content: ""; position: absolute; bottom: 3px; left: 50%; width: 16px; height: 2px; margin-left: -8px;
+  border-radius: var(--obsidian-radius-pill); background: var(--mark);
+}
+html[data-tier="F0"] .dock-item[aria-current="page"]::after { background: var(--ink-strong); }
+@media (hover: hover) { .dock-item:hover { color: var(--ink); } }
+
+.session { view-transition-name: session; }
+.action, .capsule button {
+  font: inherit; font-weight: 600; color: var(--ink-strong); border: 0; cursor: pointer;
+  transition: transform var(--obsidian-motion-feedback) var(--obsidian-motion-easing-standard);
+}
+.action { height: 60px; padding: 0 28px; border-radius: var(--obsidian-radius-control); font-size: 16px; }
+.action:active, .capsule button:active { transform: scale(var(--obsidian-motion-press-scale)); }
+html[data-tier="F0"] .action:active, html[data-tier="F1"] .action:active { background: var(--pressed); transform: none; }
+.capsule { display: flex; align-items: center; gap: 4px; height: 60px; padding: 4px 4px 4px 20px; border-radius: var(--obsidian-radius-pill); }
+.capsule[hidden], .action[hidden] { display: none; }
+.capsule .elapsed { font-size: 20px; color: var(--ink-strong); min-width: 5ch; margin-right: 8px; }
+.capsule[data-state="paused"] .elapsed { color: var(--ink-2); }
+.capsule button { height: 52px; padding: 0 18px; border-radius: var(--obsidian-radius-pill); background: transparent; }
+@media (hover: hover) { .capsule button:hover { background: var(--overlay); } }
+
+@media (max-width: 560px) {
+  :root { --dock-clearance: 200px; }
+  .control-layer { left: 16px; right: 16px; transform: none; flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+  .dock { justify-content: space-around; }
+  .dock-item { flex: 1; min-width: 0; }
+  .session { display: flex; justify-content: flex-end; }
+}
+
+/* ---------- Floating Sheet ---------- */
+.sheet {
+  width: min(560px, calc(100vw - 32px)); max-height: min(80dvh, 720px); padding: 0; border: 0;
+  color: var(--ink); background: var(--overlay); border-radius: var(--obsidian-radius-container);
+  box-shadow: var(--obsidian-material-black-mirror-shadow);
+}
+.sheet::backdrop { background: rgb(0 0 0 / 0.56); /* color.overlay.scrim */ }
+.sheet[open] { animation: sheet-in var(--obsidian-motion-standard) var(--obsidian-motion-easing-enter); }
+.sheet-inner { padding: 24px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+.sheet-head h2 { font-family: var(--display); font-size: var(--obsidian-typography-role-heading-font-size); letter-spacing: -0.02em; color: var(--ink-strong); }
+.close { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); background: var(--raised); border: 0; border-radius: 50%; cursor: pointer; }
+.close svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.75; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- View transitions ---------- */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: var(--obsidian-motion-standard); animation-timing-function: var(--obsidian-motion-easing-standard); }
+::view-transition-old(main) { animation: vt-out var(--obsidian-motion-exit) var(--obsidian-motion-easing-exit) both; }
+::view-transition-new(main) { animation: vt-in var(--obsidian-motion-standard) var(--obsidian-motion-easing-enter) both; }
+html[data-vt="morph"]::view-transition-group(session) { animation-duration: var(--obsidian-motion-morph); }
+html[data-vt="fade"]::view-transition-group(session) { animation: none; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(calc(-1 * var(--obsidian-motion-navigation-exit-offset))); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(var(--obsidian-motion-navigation-enter-offset)); } }
+
+/* ---------- Preferences override tiers ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-tier] *, html[data-tier] *::before, html[data-tier] *::after { transition-property: opacity, color; animation: none; }
+  html[data-tier] .action:active, html[data-tier] .capsule button:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-tier] .smoked { background: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  html[data-tier] .mirror { background: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--boundary); }
+  html[data-tier] .mirror::before, html[data-tier] .mirror::after { display: none; }
+  :root { --ink-2: var(--ink); }
+}
+@media (forced-colors: active) {
+  html[data-tier] .mirror { background: Canvas; border: 1px solid CanvasText; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-tier] .mirror::before, html[data-tier] .mirror::after { display: none; }
+  .bar > span { background: Highlight; }
+  .dock-item[aria-current="page"]::after { background: Highlight; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page">
+  <header class="masthead">
+    <span class="wordmark">Stride</span>
+    <div class="tier-control">
+      <label for="tier">Rendering tier</label>
+      <select id="tier">
+        <option value="auto">Auto</option>
+        <option value="F3">F3</option>
+        <option value="F2">F2</option>
+        <option value="F1">F1</option>
+        <option value="F0">F0</option>
+      </select>
+      <output id="tier-note" for="tier" aria-live="polite"></output>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Data-rich view -->
+    <section class="view" id="view-today" aria-labelledby="today-title">
+      <h1 id="today-title" class="visually-hidden view-title" tabindex="-1">Today</h1>
+      <div class="grid">
+        <div class="span-7 hero">
+          <p class="hero-value"><span class="num">42.6</span><span class="unit">km</span></p>
+          <p class="hero-label">Distance this week</p>
+          <p class="context">5 runs · 7.4 km to the 50 km goal · updated after Sunday's run</p>
+
+          <div class="instrument">
+            <div class="instrument-head"><span id="goal-label">Weekly goal</span><span class="mono">85%</span></div>
+            <div class="bar" role="progressbar" aria-labelledby="goal-label" aria-valuemin="0" aria-valuemax="50" aria-valuenow="42.6" aria-valuetext="42.6 of 50 kilometres"><span style="--v: 0.852"></span></div>
+          </div>
+        </div>
+
+        <section class="span-4" aria-labelledby="last-title">
+          <h2 class="section-title" id="last-title">Last run</h2>
+          <dl class="rows">
+            <div><dt>Distance</dt><dd>5.90<small>km</small></dd></div>
+            <div><dt>Time</dt><dd>28:42</dd></div>
+            <div><dt>Average pace</dt><dd>4:52<small>/km</small></dd></div>
+            <div><dt>Average heart rate</dt><dd>148<small>bpm</small></dd></div>
+            <div><dt>Elevation gain</dt><dd>64<small>m</small></dd></div>
+          </dl>
+          <button class="text-button" id="open-splits" type="button" aria-haspopup="dialog">Show splits</button>
+        </section>
+
+        <figure class="span-7 chart" aria-labelledby="chart-title">
+          <h2 class="section-title" id="chart-title">Daily distance</h2>
+          <svg viewBox="0 0 700 220" role="img" aria-label="Daily distance, Monday to Sunday: 8.2, rest, 10.4, 6.1, rest, 12.0, 5.9 kilometres.">
+            <line class="base" x1="0" y1="180" x2="700" y2="180"/>
+            <g>
+              <rect class="bar-mark" x="34"  y="57"  width="36" height="123" rx="3"/><text class="value" x="52"  y="47"  text-anchor="middle">8.2</text>
+              <rect class="rest"     x="134" y="178" width="36" height="2"/><text class="value" x="152" y="168" text-anchor="middle">–</text>
+              <rect class="bar-mark" x="234" y="24"  width="36" height="156" rx="3"/><text class="value" x="252" y="14"  text-anchor="middle">10.4</text>
+              <rect class="bar-mark" x="334" y="88.5" width="36" height="91.5" rx="3"/><text class="value" x="352" y="78.5" text-anchor="middle">6.1</text>
+              <rect class="rest"     x="434" y="178" width="36" height="2"/><text class="value" x="452" y="168" text-anchor="middle">–</text>
+              <rect class="bar-mark" x="534" y="0"   width="36" height="180" rx="3"/><text class="value" x="552" y="-10" text-anchor="middle">12.0</text>
+              <rect class="bar-mark" x="634" y="91.5" width="36" height="88.5" rx="3"/><text class="value" x="652" y="81.5" text-anchor="middle">5.9</text>
+            </g>
+            <g class="axis" text-anchor="middle">
+              <text x="52" y="204">Mon</text><text x="152" y="204">Tue</text><text x="252" y="204">Wed</text><text x="352" y="204">Thu</text>
+              <text x="452" y="204">Fri</text><text x="552" y="204">Sat</text><text x="652" y="204">Sun</text>
+            </g>
+          </svg>
+        </figure>
+
+        <section class="span-4" aria-labelledby="records-title">
+          <h2 class="section-title" id="records-title">Personal records</h2>
+          <dl class="rows">
+            <div><dt>5 km</dt><dd>21:48</dd></div>
+            <div><dt>10 km</dt><dd>45:31</dd></div>
+            <div><dt>Half marathon</dt><dd>1:41:07</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <!-- Content-rich view -->
+    <article class="view article" id="view-journal" aria-labelledby="journal-title" hidden>
+      <div class="grid">
+        <h1 id="journal-title" class="view-title" tabindex="-1">Negative splits, on purpose</h1>
+        <p class="lede">Sunday's 5.9 km started slower than planned and finished faster than any kilometre this month. The plan was patience; the result was a lesson in pacing.</p>
+        <p class="meta">Sunday · 5.9 km · 4 min read</p>
+        <figure class="pull">
+          <span class="num">4:47</span>
+          <figcaption>Fastest full kilometre, the fifth</figcaption>
+        </figure>
+        <div class="body">
+          <p>The first kilometre came in at 4:58, eight seconds slower than goal pace. On a tempo day that would feel like a failure. On a recovery week it was the point: heart rate stayed under 140 until the second turn along the river.</p>
+          <p>Each kilometre after that dropped by three or four seconds. Nothing about the effort felt dramatic. Cadence rose slightly, breathing settled into a three-two rhythm, and the last full kilometre landed at 4:47.</p>
+          <p>The average, 4:52 per kilometre, hides the shape of the run. Seen as splits, it is a staircase. That shape is what the next long run should copy: start below the goal, and let the second half do the work.</p>
+          <p>Next week adds one interval session and lengthens Saturday to 16 km. The weekly goal stays at 50 km.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="view plan" id="view-plan" aria-labelledby="plan-title" hidden>
+      <div class="grid">
+        <div class="span-7">
+          <h1 id="plan-title" class="section-title view-title" tabindex="-1">Next week</h1>
+          <dl class="rows">
+            <div><dt>Monday</dt><dd>Rest</dd></div>
+            <div class="today"><dt>Tuesday</dt><dd>Intervals · 6 × 800 m</dd></div>
+            <div><dt>Wednesday</dt><dd>Easy · 8 km</dd></div>
+            <div><dt>Thursday</dt><dd>Tempo · 10 km</dd></div>
+            <div><dt>Friday</dt><dd>Rest</dd></div>
+            <div><dt>Saturday</dt><dd>Long · 16 km</dd></div>
+            <div><dt>Sunday</dt><dd>Recovery · 6 km</dd></div>
+          </dl>
+          <p class="context" style="margin-top: 12px">Next session is marked. Total 46.8 km planned, including about 6.8 km of warm-up and cool-down.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="control-layer">
+  <nav class="dock mirror smoked" aria-label="Primary" data-specular>
+    <a class="dock-item" href="#today" data-view="today" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg>Today
+    </a>
+    <a class="dock-item" href="#journal" data-view="journal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></svg>Journal
+    </a>
+    <a class="dock-item" href="#plan" data-view="plan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plan
+    </a>
+  </nav>
+  <div class="session">
+    <button class="action mirror polished" id="start" type="button" data-specular>Start run</button>
+    <div class="capsule mirror smoked" id="capsule" role="group" aria-label="Run in progress" data-state="running" hidden>
+      <span class="elapsed mono" id="elapsed" role="timer" aria-label="Elapsed time">00:00</span>
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="end">End</button>
+    </div>
+  </div>
+</div>
+<p class="visually-hidden" id="announce" aria-live="polite"></p>
+
+<dialog class="sheet" id="splits" aria-labelledby="splits-title">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="splits-title">Splits</h2>
+      <button class="close" type="button" id="close-splits" aria-label="Close splits">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <dl class="rows">
+      <div><dt>Kilometre 1</dt><dd>4:58<small>/km</small></dd></div>
+      <div><dt>Kilometre 2</dt><dd>4:54<small>/km</small></dd></div>
+      <div><dt>Kilometre 3</dt><dd>4:51<small>/km</small></dd></div>
+      <div><dt>Kilometre 4</dt><dd>4:49<small>/km</small></dd></div>
+      <div><dt>Kilometre 5</dt><dd>4:47<small>/km</small></dd></div>
+      <div><dt>Last 0.9 km</dt><dd>4:52<small>/km</small></dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const TIERS = ["F0", "F1", "F2", "F3"];
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedTransparency = matchMedia("(prefers-reduced-transparency: reduce)");
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+  /* Capability probe. Unknown counts as unsupported, so the page starts at F1 (static HTML default). */
+  function probeTier() {
+    const blur = CSS.supports("backdrop-filter", "blur(1px)") || CSS.supports("-webkit-backdrop-filter", "blur(1px)");
+    const transitions = typeof document.startViewTransition === "function";
+    if (blur && transitions) return "F3";
+    if (blur) return "F2";
+    return "F1";
+  }
+  const probed = probeTier();
+  const tierIndex = () => TIERS.indexOf(root.dataset.tier);
+
+  /* Motion helpers: animate only on F2+, without reduced motion, and never for keyboard-driven navigation. */
+  const canAnimate = () => tierIndex() >= 2 && !reducedMotion.matches && typeof document.startViewTransition === "function";
+  function withTransition(kind, update) {
+    if (!canAnimate()) { update(); return; }
+    root.dataset.vt = kind;
+    const t = document.startViewTransition(update);
+    t.finished.finally(() => { if (root.dataset.vt === kind) delete root.dataset.vt; });
+  }
+
+  /* Responsive specular: edge-only light that follows a fine pointer. F3 only. */
+  function attachSpecular(el) {
+    let frame = 0, x = 0, y = 0;
+    const paint = () => { frame = 0; el.style.setProperty("--spec-x", `${x}px`); el.style.setProperty("--spec-y", `${y}px`); el.classList.add("is-lit"); };
+    const move = (e) => { const r = el.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top; if (!frame) frame = requestAnimationFrame(paint); };
+    const reset = () => { if (frame) cancelAnimationFrame(frame); frame = 0; el.classList.remove("is-lit"); };
+    const onVisibility = () => { if (document.hidden) reset(); };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", reset);
+    el.addEventListener("pointercancel", reset);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      reset();
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", reset);
+      el.removeEventListener("pointercancel", reset);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }
+  let detach = [];
+  function refreshSpecular() {
+    detach.forEach((f) => f());
+    detach = [];
+    if (root.dataset.tier !== "F3" || reducedMotion.matches || reducedTransparency.matches || !finePointer.matches) return;
+    document.querySelectorAll("[data-specular]").forEach((el) => detach.push(attachSpecular(el)));
+  }
+  [reducedMotion, reducedTransparency, finePointer].forEach((m) => m.addEventListener("change", refreshSpecular));
+
+  /* Tier selection: auto uses the probe; ?tier=F0..F3 forces a tier for review. */
+  const select = document.getElementById("tier");
+  const note = document.getElementById("tier-note");
+  function applyTier(choice) {
+    root.dataset.tier = choice === "auto" ? probed : choice;
+    note.value = choice === "auto" ? `${root.dataset.tier} probed` : `${root.dataset.tier} forced`;
+    refreshSpecular();
+  }
+  const requested = new URLSearchParams(location.search).get("tier");
+  select.value = TIERS.includes(requested) ? requested : "auto";
+  select.addEventListener("change", () => {
+    const url = new URL(location.href);
+    if (select.value === "auto") url.searchParams.delete("tier"); else url.searchParams.set("tier", select.value);
+    history.replaceState(null, "", url);
+    applyTier(select.value);
+  });
+  applyTier(select.value);
+
+  /* Routing between views through the Mirror Dock. */
+  const views = { today: "view-today", journal: "view-journal", plan: "view-plan" };
+  const titles = { today: "Today", journal: "Journal", plan: "Plan" };
+  let keyboardActivation = false;
+  document.querySelectorAll(".dock-item").forEach((a) => a.addEventListener("click", (e) => { keyboardActivation = e.detail === 0; }));
+  function route(initial) {
+    const name = Object.hasOwn(views, location.hash.slice(1)) ? location.hash.slice(1) : "today";
+    const update = () => {
+      for (const [key, id] of Object.entries(views)) document.getElementById(id).hidden = key !== name;
+      document.querySelectorAll(".dock-item").forEach((a) => {
+        if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      document.title = `${titles[name]} · Stride`;
+      if (!initial) {
+        window.scrollTo(0, 0);
+        document.querySelector(`#${views[name]} .view-title`).focus({ preventScroll: true });
+      }
+    };
+    if (initial || keyboardActivation) update(); else withTransition("nav", update);
+    keyboardActivation = false;
+  }
+  addEventListener("hashchange", () => route(false));
+  route(true);
+
+  /* Morph Capsule: Start -> running capsule -> End. Time is derived from the clock, not from ticks. */
+  const start = document.getElementById("start");
+  const capsule = document.getElementById("capsule");
+  const elapsed = document.getElementById("elapsed");
+  const pause = document.getElementById("pause");
+  const end = document.getElementById("end");
+  const announce = document.getElementById("announce");
+  let state = "idle", accumulated = 0, startedAt = 0, timer = 0;
+  const seconds = () => Math.floor((accumulated + (state === "running" ? Date.now() - startedAt : 0)) / 1000);
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  function render() { elapsed.textContent = fmt(seconds()); }
+
+  function setState(next, keyboard) {
+    const prev = state;
+    if (prev === "running") accumulated += Date.now() - startedAt;
+    state = next;
+    if (next === "running") startedAt = Date.now();
+    if (next === "idle") accumulated = 0;
+    clearInterval(timer);
+    if (next === "running") timer = setInterval(render, 250);
+    render();
+    announce.textContent = { running: prev === "paused" ? "Run resumed" : "Run started", paused: "Run paused", idle: "Run ended" }[next];
+
+    const update = () => {
+      start.hidden = next !== "idle";
+      capsule.hidden = next === "idle";
+      capsule.dataset.state = next;
+      pause.textContent = next === "paused" ? "Resume" : "Pause";
+      if (next === "idle") start.focus();
+      else if (prev === "idle") pause.focus();
+    };
+    const shapeChanges = (prev === "idle") !== (next === "idle");
+    if (!shapeChanges || keyboard) update();
+    else withTransition(tierIndex() >= 3 ? "morph" : "fade", update);
+  }
+  start.addEventListener("click", (e) => setState("running", e.detail === 0));
+  pause.addEventListener("click", () => setState(state === "running" ? "paused" : "running", true));
+  end.addEventListener("click", (e) => setState("idle", e.detail === 0));
+
+  /* Floating Sheet */
+  const sheet = document.getElementById("splits");
+  document.getElementById("open-splits").addEventListener("click", () => sheet.showModal());
+  document.getElementById("close-splits").addEventListener("click", () => sheet.close());
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+})();
+</script>
+</body>
+</html>

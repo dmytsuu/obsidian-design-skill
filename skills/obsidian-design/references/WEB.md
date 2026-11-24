@@ -83,3 +83,33 @@ Keep standard link behavior for new tabs, modifier keys, navigation errors, and 
 ## Tracker dock
 
 Use semantic route links and derive `aria-current="page"` from the real URL or route. Compose the markup from [Components](COMPONENTS.md) with the solid-first CSS in [Materials](MATERIALS.md). Test readable text and a visible current marker over typical and bright content. Reserve layout and scroll space for a fixed dock. Use an opaque surface when user preferences, backdrop contrast, or measured rendering cost require it.
+
+## Rails and Hotwire
+
+Obsidian works with server-rendered HTML first. Every link and form works without JavaScript; Turbo and Stimulus enhance.
+
+- **Persistent shell.** Mark the Mirror Dock and Morph Capsule containers with `data-turbo-permanent` and a stable `id` so they survive Turbo Drive visits without re-rendering or losing state.
+- **Current destination.** Render `aria-current="page"` on the server from the request path. A Stimulus controller updates it on `turbo:load` for client-driven visits.
+- **Navigation transitions.** Use same-origin cross-document View Transitions with `@view-transition { navigation: auto; }` in both documents, gated by `prefers-reduced-motion`. Give `view-transition-name` only to the one shared object per page.
+- **Refreshes.** For in-place updates after form submissions, use Turbo page refreshes with morphing (`<meta name="turbo-refresh-method" content="morph">`) and scroll preservation (`<meta name="turbo-refresh-scroll" content="preserve">`). Morphing keeps focus and form state where element identity is stable.
+- **Streams.** Turbo Stream updates to live values replace only the value element, keep tabular numerals, and never animate critical data.
+- **Stimulus.** One controller per behavior: `press` (pressed state and cancel), `specular` (optional F3 highlight), `sheet` (drag and dismissal), `fidelity` (sets `data-glass` and `data-fidelity` on `<html>` from probes and preferences). Disconnect cleans up listeners, timers, and animation frames.
+- **Forms.** Keep native validation messages associated with fields. Disable submit only while the request is in flight (`turbo:submit-start` / `turbo:submit-end`).
+
+Verify with JavaScript disabled, with a slow network, and with Back after a morph refresh.
+
+## Interface correctness checks
+
+Run these on every web audit in addition to [Accessibility](ACCESSIBILITY.md). They complement visual review.
+
+| Area | Check |
+| --- | --- |
+| Interaction | Every flow works by keyboard. No dead zones: anything that looks interactive is. `touch-action: manipulation` on controls. Drag disables text selection and makes the rest of the page inert while dragging. |
+| Links and state | Navigation uses real links. URL holds shareable state (filters, tabs, selection). Back and Forward restore scroll. |
+| Loading | Buttons keep their label while pending and add a progress cue. Menu items that open further input end with an ellipsis. Reserve space for async content to avoid layout shift. |
+| Overlays | `overscroll-behavior: contain` on sheets and dialogs. Focus contained and restored. |
+| Forms | Labels on every control. Submit enabled until submission starts. Errors next to fields; focus first error on submit. Inputs ≥16 CSS px on mobile. `autocomplete` and `spellcheck` set intentionally. Warn on unsaved changes. |
+| Content | Accurate `<title>`. Skip link and ordered headings. `scroll-margin-top` for anchored headings below a fixed header. Locale-aware number, date, and currency formats. `translate="no"` on product names and code. |
+| Theme | `<meta name="theme-color" content="#000000">` and `color-scheme: dark` so browser UI and form controls match Void Black. Native `<select>` has explicit background and text colors. Text selection, caret, scrollbars, and focus rings are themed from tokens. |
+| Performance | Explicit image dimensions. Preload critical fonts. Virtualize long lists. Animate transform and opacity; avoid animating blur radius or layout. Measure with CPU and network throttling. |
+| Contrast | WCAG 2.2 AA is the gate. APCA MAY be reported as advisory. |

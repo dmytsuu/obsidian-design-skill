@@ -1,0 +1,105 @@
+version: alpha
+name: Obsidian
+description: Void Black canvas, precision editorial typography, color as information, Black Mirror controls.
+colors:
+  primary: "#ededed"
+  on-primary: "#000000"
+  canvas: "#000000"
+  recessed: "#080808"
+  raised: "#101010"
+  overlay: "#181818"
+  text-strong: "#ffffff"
+  text-secondary: "#a0a0a0"
+  divider: "#242424"
+  control-boundary: "#666666"
+  focus: "#ffffff"
+  selected-face: "#101010"
+  accent: "#ff344e"
+  on-accent: "#000000"
+  semantic-success: "#8ee660"
+  semantic-warning: "#ffcd66"
+  semantic-danger: "#ff586e"
+  semantic-info: "#71b7ff"
+  semantic-o-tatus: "#000000"
+  data-series01: "#71b7ff"
+  data-series02: "#ffcd66"
+  data-series03: "#bba3ff"
+  data-series04: "#6ee7c1"
+  data-series05: "#ff8095"
+  data-series06: "#c8df78"
+typography:
+  hero:
+    fontFamily: Fixel Display
+    fontSize: 80px
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: -4.0px
+  display:
+    fontFamily: Fixel Display
+    fontSize: 48px
+    fontWeight: 700
+    lineHeight: 1.06
+    letterSpacing: -1.92px
+  heading:
+    fontFamily: Fixel Display
+    fontSize: 28px
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: -0.56px
+  body:
+    fontFamily: Fixel Text
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0px
+  secondary:
+    fontFamily: Fixel Text
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: 0px
+  metadata:
+    fontFamily: Fixel Text
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: 0.24px
+rounded:
+  none: 0px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  control: 20px
+  container: 24px
+  pill: 9999px
+spacing:
+  none: 0px
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 24px
+  xl: 32px
+  xxl: 48px
+  section: 64px
+motion:
+  feedback: 80ms
+  micro: 140ms
+  quick: 200ms
+  standard: 280ms
+  morph: 350ms
+  hero: 520ms
+  easing-standard: "cubic-bezier(0.2, 0, 0, 1)"
+  easing-enter: "cubic-bezier(0, 0, 0, 1)"
+  easing-exit: "cubic-bezier(0.3, 0, 1, 1)"
+components:
+  mirror-action:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.text-strong}"
+    rounded: "{rounded.control}"
+  open-data-row:
+    textColor: "{colors.primary}"
+    padding: "{spacing.md}"
+  floating-sheet:
+    backgroundColor: "{colors.overlay}"
+    rounded: "{rounded.container}"
