@@ -11,7 +11,7 @@ A color role MUST tell the implementation whether the value belongs to structure
 | Semantic | Success, warning, danger, information | Stable local meanings plus a word, icon, shape, or other non-color cue |
 | Data and content | Chart series, categories, weather scales, artwork, product photography | Assign colors by meaning. Preserve legends, values, units, and status across variants. |
 
-Use white or pale gray on the neutral foundation. The `#777777` muted token is limited to pairs that pass contrast, such as text on the pure black canvas. Use `text.secondary` if the backdrop may lighten. A decorative divider MUST NOT be the sole visible boundary of a control when that boundary is needed to identify it. Use the stronger control boundary and validate the composite. Use the dedicated on-accent foreground and test each override.
+Use white or pale gray on the neutral foundation. The `#777777` muted token is limited to pairs that pass contrast, such as text on the pure black canvas. Use `text.secondary` if the backdrop may lighten. Identify controls and states with readable labels, recognizable affordances, or a necessary boundary, and validate the composite. The `color.line.controlBoundary` token is for controls that require a boundary. The `color.line.glassSelection` value may color a compact selection mark. A full-perimeter stroke using either token is outside the normal [Black Mirror recipe](MATERIALS.md). Use the dedicated on-accent foreground and test each override.
 
 | Mode | Use | Color placement |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Four established combinations are Manrope + IBM Plex Mono for restrained luxury,
 | Secondary | 14–16 | 14–16 | 12–16 |
 | Metadata | 12–14 | 12–14 | 10–12 |
 
-Treat watch ranges as starting proportions. Measure glyph height, physical legibility, and clipping on each target. Scale with system text size or native font choices. The reference desktop hierarchy uses 80/700 for hero, 48/700 for display, 28/600 for heading, 16/400 for body, and 12/500 for metadata. Use tight tracking only on large Latin display type if it also works for the actual strings. Use sentence case for ordinary UI. Short uppercase labels MAY use moderate tracking in scripts where appropriate.
+Treat the ranges as starting points. A deliberate size outside them MAY serve a focal metric or editorial role. Document the reason and verify the longest formatted value, narrow and compact layouts, and larger text before signing off. On watches, measure glyph height and physical legibility. Scale with system text size or native font choices. The reference desktop hierarchy uses 80/700 for hero, 48/700 for display, 28/600 for heading, 16/400 for body, and 12/500 for metadata. Use tight tracking only on large Latin display type if it also works for the actual strings. Use sentence case for ordinary UI. Short uppercase labels MAY use moderate tracking in scripts where appropriate.
 
 - **Dominant numerals** use strong weight for the primary measurement. **Elegant numerals** use lighter display weight for calm clocks when legible. **Technical numerals** use stable-width digits for timers and telemetry.
 - Live values SHOULD use tabular numerals. If the font lacks them, reserve value width or use a supported monospace face. Keep values and units aligned at the baseline. Verify longest, negative, fractional, localized, and missing values.

@@ -1,5 +1,7 @@
 # Web and PWA
 
+For a redesign or mockup of an existing page, start from the shipped theme and shared components. Reuse the product's semantic CSS variables when they are available. Map Obsidian values to missing roles once in the theme or mockup. Check the [redesign inventory](DESIGN_REVIEW.md#before-redesigning-an-existing-screen) and [focus requirements](ACCESSIBILITY.md) before styling the states.
+
 | Need | Preferred implementation | Fallback |
 | --- | --- | --- |
 | Same-document navigation or state swap | View Transition API with an actual synchronous DOM update or an awaited framework commit | Immediate semantic DOM update |

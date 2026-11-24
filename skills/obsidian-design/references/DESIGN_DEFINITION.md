@@ -4,11 +4,11 @@ Obsidian is a dark interface system for products that benefit from instrument-li
 
 ## Normative language
 
-**MUST** and **MUST NOT** are requirements. **SHOULD** and **SHOULD NOT** are defaults with a documented reason for deviation. **MAY** marks an option. Examples show implementation patterns and require target-specific validation. Platform accessibility and safety requirements take precedence. Within Obsidian, favor correct data, usable interaction, and the user’s preferences before fidelity.
+**MUST** and **MUST NOT** are requirements. **SHOULD** and **SHOULD NOT** are defaults with a documented reason for deviation. **MAY** marks an option. Examples show implementation patterns and require target-specific validation. Platform accessibility and safety requirements take precedence. Preserve authorized product behavior, theme, and type roles on existing screens. Where an established product rule or explicit brief overrides a design default, record the actual conflict and resulting choice in the [redesign check](DESIGN_REVIEW.md#before-redesigning-an-existing-screen).
 
 | Principle | Requirement |
 | --- | --- |
-| Void Black | The default canvas MUST be achromatic `#000000`. Use near-black surface roles to distinguish functional layers. Honor system contrast or forced-color palettes where applicable. |
+| Void Black | Start new Obsidian themes with an achromatic `#000000` canvas. Reuse the established product canvas when an existing theme governs the screen. Use near-black surface roles to distinguish functional layers. Honor system contrast or forced-color palettes where applicable. |
 | Precision typography | Every view MUST make its primary information or action visually obvious. Material, motion, and brand color SHOULD reinforce that priority. |
 | Functional color | Product accent, semantic state, and data/content MUST have distinct roles. Essential meaning MUST survive without hue. |
 | Polished light | Black Mirror MUST read as deep polished black with thin, local edge reflections. F2 and below can express depth through static edges, shapes, spacing, and typography. |
@@ -32,7 +32,7 @@ Black automotive instrument panels and polished piano-black controls inform geom
 
 ## Example briefs
 
-**Ranking tracker.** Use Functional color. Place personal rank and performance on Void Black with quiet dividers, mark the user's row with a label and a thin accent, and render the floating dock in Smoked Glass. Give the selected item a pale label and a visible inner contour. Collapse to an opaque dock or a simple native list when effects are unavailable. Preserve route, focus, and history.
+**Ranking tracker.** Use Functional color. Place personal rank and performance on the product's dark canvas with quiet dividers and mark the user's row with a label and a thin accent. Render the floating dock in Smoked Glass with a calm edge. Give the current destination a readable label and a compact mark. Collapse to an opaque dock or a simple native list when effects are unavailable. Preserve route, focus, and history.
 
 **StudyPal.** Keep learning content on the black canvas. Allow a selected study card to bridge into its detail route. The recorder may grow from its action button into a panel on supported targets. Keep recording, pause, and stop explicit and give elapsed time immediately in tabular figures. A direct route or dialog MUST handle the same actions on the fallback path.
 

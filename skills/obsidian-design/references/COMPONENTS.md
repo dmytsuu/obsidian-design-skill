@@ -34,6 +34,8 @@ A component MUST have a semantic name, role, value or state where relevant, visi
 
 Use a button for an action and a link for a destination. Use ARIA tab semantics only for an actual tab interface with its matching keyboard behavior. Design a simple list or menu when the dock cannot fit without crowding. An icon's rendered size can be smaller than its hit area. Allow enough gap to distinguish neighboring targets reliably.
 
+For a user-configurable metric panel, use the product's saved visibility and ordering rules to find eligible metrics. Honor explicit promotion if the product supports it. If the promoted metric becomes hidden or unavailable, follow the product's fallback order or use a neutral layout. Preserve the valid formatted value, units, suffixes, and empty states from the existing data model.
+
 ## Worked pattern · Ranking dock
 
 ```html
@@ -45,7 +47,7 @@ Use a button for an action and a link for a destination. Use ARIA tab semantics 
 </nav>
 ```
 
-Set the current attribute from the actual route. Use [the dock CSS](MATERIALS.md) with appropriately dark content under the dock and place the shell inside a responsive safe area. Reserve scroll padding and bottom space if fixed. Current location uses the brighter label and an inset contour. Focus remains independently discernible. Increase opacity or use a solid shell for bright data, forced colors, or reduced transparency. On a narrow or constrained renderer, show destinations in a native list with a current mark. Back returns to the originating view with scroll, selection, and focus restored when feasible.
+Set the current attribute from the actual route. Use [the dock CSS](MATERIALS.md) with appropriately dark content under the dock and place the shell inside a responsive safe area. Reserve scroll padding and bottom space if fixed. Use a brighter label and a compact mark for the current destination. Keep keyboard focus independently discernible. Increase opacity or use a solid shell for bright data, forced colors, or reduced transparency. On a narrow or constrained renderer, show destinations in a native list with a current mark. Back returns to the originating view with scroll, selection, and focus restored when feasible.
 
 ## Worked pattern · Start, pause, stop
 

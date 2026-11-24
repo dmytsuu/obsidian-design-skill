@@ -16,7 +16,7 @@ A matte finish MAY be used on quiet secondary surfaces. Use a solid sheet or scr
 
 ## Black Mirror
 
-Black Mirror borrows the depth of smoked glass and the finish of polished automotive piano black. The center MUST remain deep and achromatic. Directional, asymmetric, thin reflections SHOULD describe curvature and thickness. Keep white highlights local. A grey face, frosted appearance, thick uniform metallic rim, large specular sweep, excessive bevel, pervasive glow, or decorative RGB lighting fails the material intent.
+Black Mirror borrows the depth of smoked glass and the finish of polished automotive piano black. The center MUST remain deep and achromatic at rest and while selected. On an already dark backdrop, start with central fills between `#030303` and `#101010`. Directional, asymmetric, thin reflections SHOULD describe curvature and thickness. Keep white highlights local. A continuous light perimeter, a grey face, frosted appearance, large specular sweep, excessive bevel, pervasive glow, or decorative RGB lighting fails the normal-mode material.
 
 | Parameter | Reference |
 | --- | --- |
@@ -30,7 +30,7 @@ Black Mirror borrows the depth of smoked glass and the finish of polished automo
 | Saturation | Neutral or inherited with optional restrained desaturation |
 | Shadow | Soft, local black separation. Minimal inner glow. No default outer glow. |
 
-The optical edge is decorative. A separate control boundary, selection mark, or focus ring MUST carry any necessary contrast. Verify the composite across the whole label region and across all expected backgrounds. Bright artwork MAY remain visible behind glass when treatment still passes readability and near-black checks.
+The optical edge is decorative. A readable label or symbol and a compact selection mark can supply contrast without brightening the entire border. Give keyboard focus its own visible indicator. If a particular control needs a contrast-bearing full boundary to be identified, prioritize that requirement or use an accessible solid treatment. A full outline MAY appear specifically for keyboard focus or forced colors. Check the actual composite across the label region and expected backgrounds. Use the opaque treatment where a bright backdrop compromises readability or the black face.
 
 ### State direction
 
@@ -40,7 +40,7 @@ The optical edge is decorative. A separate control boundary, selection mark, or 
 | Hover | Small local edge response on hover-capable input. Retain dark center. |
 | Pressed | Short 0.96–0.98 visual scale or state-fill response. Strengthen a local highlight without changing the hit area. |
 | Released | Return with controlled damping. Reconcile the visual position with the authoritative state. |
-| Selected | Quiet inset marker or contour, high-contrast label, and programmatic selected/current state |
+| Selected | Near-black fill, high-contrast label, compact mark, and programmatic selected/current state |
 | Focused | Separate visible keyboard or rotary focus geometry, including while selected |
 | Disabled | Static toned-down treatment, with reasons readable when provided |
 | Busy | Keep label or provide a stable progress label and block duplicate commits |
@@ -67,7 +67,7 @@ Combine with the navigation markup in [Components](COMPONENTS.md). This example 
   padding: 4px;
   color: #ededed;
   background: #101010;
-  border: 1px solid #343434;
+  border: 1px solid transparent;
   border-radius: 24px;
   box-shadow: 0 9px 32px rgb(0 0 0 / 60%);
 }
@@ -99,25 +99,43 @@ Combine with the navigation markup in [Components](COMPONENTS.md). This example 
 }
 
 .obsidian-dock a {
+  position: relative;
   display: inline-grid;
   align-items: center;
   min-inline-size: 44px;
   min-block-size: 44px;
   padding-inline: 12px;
-  border: 1px solid transparent;
   border-radius: 20px;
   color: #a0a0a0;
   text-decoration: none;
 }
 .obsidian-dock a[aria-current="page"] {
   color: #fff;
-  background: #181818;
-  border-color: #a0a0a0;
+  background: #101010;
   font-weight: 650;
 }
+.obsidian-dock a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 4px;
+  margin-inline: auto;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+}
+.obsidian-dock[data-focus-indicator="underline"] {
+  --obsidian-focus-outline-style: none;
+  --obsidian-focus-decoration: underline;
+}
 .obsidian-dock a:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px var(--obsidian-focus-outline-style, solid) #fff;
   outline-offset: 2px;
+  text-decoration-line: var(--obsidian-focus-decoration, none);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -130,7 +148,8 @@ Combine with the navigation markup in [Components](COMPONENTS.md). This example 
 }
 
 @media (forced-colors: active) {
-  .obsidian-dock[data-glass] {
+  .obsidian-dock,
+  .obsidian-dock[data-glass="smoked"] {
     color: CanvasText;
     background: Canvas;
     border-color: CanvasText;
@@ -141,16 +160,18 @@ Combine with the navigation markup in [Components](COMPONENTS.md). This example 
   .obsidian-dock[data-glass]::before { content: none; }
   .obsidian-dock a { color: LinkText; }
   .obsidian-dock a[aria-current="page"] {
-    forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
-    border-color: Highlight;
   }
-  .obsidian-dock a:focus-visible { outline-color: CanvasText; }
+  .obsidian-dock a[aria-current="page"]::after {
+    forced-color-adjust: none;
+    background: HighlightText;
+  }
+  .obsidian-dock a:focus-visible { outline: 2px solid CanvasText; }
 }
 ```
 
-A product-level opaque setting SHOULD remove the `data-glass` attribute so it works independent of media query support. Add positioning to the enclosing layout, reserve space for the dock, and verify focus visibility. The `68%` tint is an example for a dark backdrop. Test and increase it before using the dock over brighter content.
+A product-level opaque setting SHOULD remove the `data-glass` attribute so it works independent of media query support. Use `data-focus-indicator="underline"` when it matches the product and passes focus checks. That cue remains separate from the current destination's dot. Add positioning to the enclosing layout, reserve space for the dock, and verify focus visibility. The `68%` tint is an example for a dark backdrop. Test and increase it before using the dock over brighter content.
 
 ## Web reference · Polished Black action
 
@@ -172,20 +193,34 @@ Keep the button's input rectangle genuine and move only its visual child. This f
   font: inherit;
 }
 .polished-action__face {
+  position: relative;
   display: grid;
   place-items: center;
   min-block-size: 44px;
   min-inline-size: 44px;
   padding-inline: 20px;
-  border: 1px solid #666;
   border-radius: inherit;
-  background: #101010;
-  background-image: linear-gradient(168deg, #151515, #030303 28%, #080808 82%, #101010);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+  background: #090909;
+  background-image: linear-gradient(168deg, #101010, #030303 28%, #080808 82%, #0D0D0D);
   transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
 }
+@supports (mask-composite: exclude) {
+  .polished-action__face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(132deg,
+      rgb(255 255 255 / 25%), rgb(255 255 255 / 4%) 32%,
+      transparent 65%, rgb(255 255 255 / 11%));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
 .polished-action:active:not(:disabled) .polished-action__face {
-  background-color: #181818;
+  background-color: #101010;
   background-image: none;
   transform: scale(0.97);
   transition-duration: 80ms;
@@ -201,8 +236,13 @@ Keep the button's input rectangle genuine and move only its visual child. This f
   .polished-action:active:not(:disabled) .polished-action__face { transform: none; }
 }
 @media (prefers-contrast: more), (forced-colors: active) {
-  .polished-action__face { background-image: none; box-shadow: none; }
+  .polished-action__face { background-image: none; }
+  .polished-action__face::before { content: none; }
+}
+@media (forced-colors: active) {
+  .polished-action__face { border: 1px solid ButtonText; }
+  .polished-action:focus-visible { outline-color: CanvasText; }
 }
 ```
 
-Wire the button to a single confirmed recorder action. Use the pending, error, and retry contract in [Components](COMPONENTS.md). Solid Black keeps the same dimensions and shape by removing the gradient and inner shadow. For the watch analogue, use one native control with normal and pressed treatments.
+Wire the button to a single confirmed recorder action. Use the pending, error, and retry contract in [Components](COMPONENTS.md). Solid Black keeps the same dimensions and shape by removing the gradient and optical edge. For the watch analogue, use one native control with normal and pressed treatments.
