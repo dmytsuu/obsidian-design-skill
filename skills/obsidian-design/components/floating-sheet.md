@@ -22,7 +22,7 @@ Portrait: bottom sheet inset 8 px from edges where the platform allows, detents 
 Title Fixel Display 20–24 px weight 600; body Fixel Text 16 px.
 
 ## Material
-Large sheets SHOULD be Solid Black overlay; Smoked Glass only when the sheet is small and content behind is dark. Scrim: black at 48–64%.
+Large sheets SHOULD be an opaque Solid Black overlay; their controls (close, segmented controls, primary action) carry Polished Black Mirror. Smoked Black Mirror only when the sheet is small, content behind is dark, and it holds the live region. Scrim: black at 48–64%.
 
 ## Interaction
 Drag to resize or dismiss with velocity and distance; close button always present; Escape and Back close; unsaved changes prompt before dismissal. `overscroll-behavior: contain`.

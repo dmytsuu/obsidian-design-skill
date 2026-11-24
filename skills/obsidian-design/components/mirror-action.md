@@ -61,7 +61,7 @@ No layout-affecting animation. Optional F3 specular coalesced per frame.
 | Tier | Implementation |
 | --- | --- |
 | F0 | Native button with text label and system pressed state |
-| F1 | Solid Black `#101010`, pressed `#303030` or native highlight, no edge asset unless budgeted |
+| F1 | Polished face gradient `#101010 → #030303` with static asymmetric edge where gradients are verified; otherwise a baked face within the bitmap budget; solid `#101010` only when neither exists |
 | F2 | Polished face gradient `#101010 → #030303`, static asymmetric masked edge |
 | F3 | Polished face with pointer-responsive specular on the edge only |
 

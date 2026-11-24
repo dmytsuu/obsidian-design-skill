@@ -31,7 +31,7 @@ SCHEMAS = SKILL / "schemas"
 PROFILES = SKILL / "profiles"
 NS = "io.obsidian"
 TIERS = ["F0", "F1", "F2", "F3"]
-DIALS = ["compositionVariance", "motionIntensity", "informationDensity", "opticalDepth",
+DIALS = ["compositionVariance", "motionIntensity", "informationDensity", "materialPresence", "opticalDepth",
          "reflectivity", "colorIntensity", "typographyEmphasis"]
 
 
@@ -419,6 +419,53 @@ def validate_tokens(rep: Report) -> Tokens | None:
 
 
 # --------------------------------------------------------------------------- profiles
+def cap_state(caps: dict, name: str) -> str:
+    return caps.get(name, {}).get("state", "unknown")
+
+
+def is_verified(caps: dict, name: str) -> bool:
+    return cap_state(caps, name) == "verified"
+
+
+def is_probeable(caps: dict, name: str) -> bool:
+    c = caps.get(name, {})
+    return c.get("state") == "unknown" and bool(c.get("probe"))
+
+
+def live_region_budget(budgets: dict, blur_ok: bool) -> tuple[int, str]:
+    """Live backdrop regions allowed. A null budget with verified blur gets the initial budget of one region."""
+    b = budgets.get("maxLiveBlurRegions")
+    if b is None:
+        if blur_ok:
+            return load_json(PRESETS)["material"]["defaultLiveRegionsWhenBlurVerified"], "initial"
+        return 0, "none"
+    return int(b), "profile"
+
+
+def tier_for(profile: dict, ceiling: int, ok) -> tuple[str, list[str]]:
+    """Highest tier at or below ceiling whose prerequisites pass the predicate ok(name)."""
+    budgets = profile["budgets"]
+    reasons = []
+    f1 = ok("solidFills") and ok("nativeText") and (ok("gradients") or ok("bitmaps"))
+    f2 = f1 and ok("gradients") and ok("transparency") and ok("animation")
+    blur_ok = ok("backdropBlur") and live_region_budget(budgets, True)[0] >= 1
+    f3 = f2 and ok("interruptibleMotion") and (blur_ok or ok("dynamicReflections"))
+    reach = 3 if f3 else 2 if f2 else 1 if f1 else 0
+    if not f1:
+        reasons.append("F1 needs solidFills, nativeText, and gradients or bitmaps")
+    elif not f2:
+        reasons.append("F2 needs gradients, transparency, and animation")
+    elif not f3:
+        reasons.append("F3 needs interruptibleMotion plus backdropBlur with a live region, or dynamicReflections")
+    if ceiling < reach:
+        reasons.append(f"ceiling {TIERS[ceiling]} applied")
+    return TIERS[min(reach, ceiling)], reasons
+
+
+def resolve_tier(p: dict, ceiling: int):
+    return tier_for(p, ceiling, lambda n: is_verified(p["capabilities"], n))
+
+
 def profile_checks(p: dict, rep: Report):
     errs = schema("capability-profile.schema.json").errors(p)
     for e in errs:
@@ -426,39 +473,23 @@ def profile_checks(p: dict, rep: Report):
     if errs:
         return
     caps, budgets = p["capabilities"], p["budgets"]
-    v = lambda name: caps.get(name, {}).get("state") == "verified"  # noqa: E731
-    if v("backdropBlur") and not budgets.get("maxLiveBlurRegions"):
-        rep.warn("backdropBlur verified but maxLiveBlurRegions is 0 or null: blur stays off")
-    if (budgets.get("maxLiveBlurRegions") or 0) > 0 and not v("backdropBlur"):
+    if is_verified(caps, "backdropBlur") and budgets.get("maxLiveBlurRegions") == 0:
+        rep.warn("backdropBlur verified but maxLiveBlurRegions is 0: live sampling stays off; static polished material remains")
+    if (budgets.get("maxLiveBlurRegions") or 0) > 0 and not is_verified(caps, "backdropBlur"):
         rep.warn("live blur budget set but backdropBlur is not verified: the budget authorizes nothing")
-    if v("refraction") and not v("backdropBlur"):
+    if is_verified(caps, "refraction") and not is_verified(caps, "backdropBlur"):
         rep.warn("refraction verified without backdropBlur: refraction needs a sampled backdrop")
+    for name, c in caps.items():
+        if c.get("probe") and c["state"] != "unknown":
+            rep.warn(f"{name}: probe is only used while the state is unknown")
     tier = resolve_tier(p, TIERS.index(p["maxFidelity"]))[0]
     if tier != p["maxFidelity"]:
-        rep.warn(f"maxFidelity {p['maxFidelity']} but verified prerequisites only reach {tier}")
+        cond = tier_for(p, TIERS.index(p["maxFidelity"]),
+                        lambda n: is_verified(caps, n) or is_probeable(caps, n))[0]
+        extra = f"; {cond} when runtime probes pass" if cond != tier else ""
+        rep.warn(f"maxFidelity {p['maxFidelity']} but verified prerequisites reach {tier}{extra}")
     if p.get("illustrative"):
         rep.note("illustrative profile: never release evidence")
-
-
-def resolve_tier(p: dict, ceiling: int):
-    caps, budgets = p["capabilities"], p["budgets"]
-    v = lambda name: caps.get(name, {}).get("state") == "verified"  # noqa: E731
-    reasons = []
-    f1 = v("solidFills") and v("nativeText") and (v("gradients") or v("bitmaps"))
-    f2 = f1 and v("gradients") and v("transparency") and v("animation")
-    blur_ok = v("backdropBlur") and (budgets.get("maxLiveBlurRegions") or 0) >= 1
-    f3 = f2 and v("interruptibleMotion") and (blur_ok or v("dynamicReflections"))
-    reach = 3 if f3 else 2 if f2 else 1 if f1 else 0
-    if not f1:
-        reasons.append("F1 needs solidFills, nativeText, and gradients or bitmaps verified")
-    elif not f2:
-        reasons.append("F2 needs gradients, transparency, animation verified")
-    elif not f3:
-        reasons.append("F3 needs interruptibleMotion plus backdropBlur with a live blur budget, or dynamicReflections")
-    tier = min(reach, ceiling)
-    if ceiling < reach:
-        reasons.append(f"ceiling {TIERS[ceiling]} applied")
-    return TIERS[tier], reasons
 
 
 # --------------------------------------------------------------------------- product context
@@ -468,6 +499,8 @@ ALWAYS_FORBIDDEN = ("material.blackMirror.faceMax", "material.blackMirror.tint",
                     "color.interaction.selectedSurface", "color.interaction.focus", "accessibility.")
 PLATFORM_FORBIDDEN = ("color.brand.", "color.semantic.", "color.data.", "typography.numeric")
 LOCAL_ALLOWED = ("dial.", "component.", "layout.", "density.")
+STACK_REASON = re.compile(r"\b(framework|stack|library|server[- ]rendered|single[- ]page|spa|client[- ]side|"
+                          r"rails|hotwire|turbo|stimulus|react|vue|angular|svelte|flutter)\b", re.I)
 
 
 def read_product(path: Path):
@@ -514,9 +547,17 @@ def product_checks(cfg: dict, base: Path, rep: Report):
                 rep.error(f"override {oid}: unknown dial {tgt[5:]}")
             if not (isinstance(val, int) and 0 <= val <= 10):
                 rep.error(f"override {oid}: dial value must be an integer 0-10")
+            if tgt[5:] in MATERIAL_DIALS and STACK_REASON.search(o["reason"]):
+                rep.error(f"override {oid}: a technology stack is not a reason to lower material ambition")
         if not o["approved"]:
             rep.note(f"override {oid} is a proposal (approved: false) and is not applied")
     for t in cfg["targets"]:
+        fc = t.get("fidelityConstraint")
+        if fc and STACK_REASON.search(fc["reason"]):
+            rep.error(f"target {t['targetId']}: fidelityConstraint cites a technology stack; "
+                      "use a measured limitation, accessibility requirement, or explicit product decision")
+        if fc and TIERS.index(fc["tier"]) >= TIERS.index(t["desiredFidelity"]):
+            rep.warn(f"target {t['targetId']}: fidelityConstraint {fc['tier']} does not lower desiredFidelity")
         if t.get("profile"):
             pp = (base / t["profile"]).resolve()
             if not pp.exists():
@@ -533,7 +574,8 @@ def product_checks(cfg: dict, base: Path, rep: Report):
                 if prof["platform"] != t["platform"]:
                     rep.error(f"target {t['targetId']}: profile platform {prof['platform']} != {t['platform']}")
         else:
-            rep.note(f"target {t['targetId']}: no capability profile, effective tier is F0 until verified")
+            rep.note(f"target {t['targetId']}: no capability profile; the design concept still targets "
+                     f"{t['desiredFidelity']}; runtime renders the verified or probed tier")
     if cfg["brand"].get("accent") is None:
         rep.note("brand.accent is null: use achromatic actions until a product accent is chosen")
     elif cfg["brand"].get("onAccent"):
@@ -547,13 +589,142 @@ def product_checks(cfg: dict, base: Path, rep: Report):
 # --------------------------------------------------------------------------- resolve
 PREF_MAP = {"reduced-motion": "reducedMotion", "reduced-transparency": "reducedTransparency",
             "increased-contrast": "increasedContrast", "forced-colors": "forcedColors"}
+MATERIAL_DIALS = ("materialPresence", "opticalDepth", "reflectivity")
+MIRROR = ("liquid-obsidian", "smoked-mirror", "dynamic-mirror", "polished-mirror", "baked-mirror")
 
 
-def resolve(profile: dict, product: dict | None, target_id: str | None, prefs: list[str]):
-    presets = load_json(PRESETS)
+def _dials(presets, product, target_id, tier, ok, pref_keys, layout, out_caps):
+    preset_name = (product or {}).get("dials", {}).get("preset", "default")
+    dials = dict(presets["presets"][preset_name])
+    for d, x in ((product or {}).get("dials", {}).get("values") or {}).items():
+        dials[d] = x
+    for o in (product or {}).get("overrides", []):
+        if o["approved"] and o["target"].startswith("dial.") and o["scope"] in ("product", f"target:{target_id}"):
+            dials[o["target"][5:]] = o["value"]
     caps_cfg = presets["caps"]
-    out = {"targetId": profile["targetId"], "caps": [], "notes": []}
-    ceiling = TIERS.index(profile["maxFidelity"])
+
+    def cap(limits: dict, why: str):
+        for d, mx in limits.items():
+            if dials[d] > mx:
+                out_caps.append({"dial": d, "from": dials[d], "to": mx, "reason": why})
+                dials[d] = mx
+
+    cap(caps_cfg["tier"][tier], f"tier {tier}")
+    for capname, limits in caps_cfg["capabilityMissing"].items():
+        if not ok(capname):
+            cap(limits, f"{capname} not verified")
+    for rule in caps_cfg["capabilityMissingAll"]:
+        if not any(ok(n) for n in rule["capabilities"]):
+            cap(rule["caps"], f"none of {', '.join(rule['capabilities'])} verified")
+    for k in pref_keys:
+        cap(caps_cfg["preference"][k], f"preference {k}")
+    mode = (product or {}).get("brand", {}).get("colorMode")
+    if mode:
+        cap(caps_cfg["colorMode"][mode], f"colorMode {mode}")
+    if layout in caps_cfg["layoutProfile"]:
+        cap(caps_cfg["layoutProfile"][layout], f"layout {layout}")
+    return dials, preset_name
+
+
+def plan_material(tier: str, ok, dials: dict, pref_keys: list[str], budgets: dict, degrade: int = 0):
+    """Assign one technique per interactive role and report each material property separately."""
+    mcfg = load_json(PRESETS)["material"]
+    th = mcfg["thresholds"]
+    t = TIERS.index(tier)
+    forced = "forcedColors" in pref_keys
+    opaque_pref = any(k in pref_keys for k in ("reducedTransparency", "increasedContrast", "forcedColors"))
+    reduced_motion = "reducedMotion" in pref_keys
+    presence = dials["materialPresence"]
+    roles = [r for g in mcfg["presenceRoles"] if presence >= g["min"] for r in g["roles"]]
+    steps = mcfg["degradationOrder"][:max(0, min(degrade, 7))]
+
+    gradients = ok("gradients")
+    baked_ok = ok("bitmaps") and (budgets.get("maxDecodedBitmapBytes") or 0) > 0
+    if t >= 1 and gradients and dials["reflectivity"] + dials["opticalDepth"] > 0:
+        static = "polished-mirror"
+    elif t >= 1 and baked_ok and dials["reflectivity"] + dials["opticalDepth"] > 0:
+        static = "baked-mirror"
+    else:
+        static = "solid-black"
+    blur_ok = ok("transparency") and ok("backdropBlur")
+    budget, budget_source = live_region_budget(budgets, blur_ok)
+    sampling = t >= 2 and blur_ok and dials["opticalDepth"] >= th["liveSamplingMinOpticalDepth"] and not opaque_pref
+    slots = budget if sampling else 0
+    dynamic = (t >= 3 and ok("dynamicReflections") and dials["reflectivity"] >= th["dynamicReflectionMinReflectivity"]
+               and not reduced_motion and not forced)
+    refraction = (t >= 3 and ok("refraction") and dials["opticalDepth"] >= th["refractionMinOpticalDepth"]
+                  and not opaque_pref)
+    displacement = refraction and not reduced_motion
+
+    if "refraction" in steps:
+        refraction = False
+    if "dynamicBackdropDisplacement" in steps:
+        displacement = False
+    if "trackedReflections" in steps:
+        dynamic = False
+    if "reduceLiveRegions" in steps and slots > 1:
+        slots = 1
+    if "liveBlurToStaticPolished" in steps:
+        slots = 0
+    if "staticToBaked" in steps and static == "polished-mirror" and baked_ok:
+        static = "baked-mirror"
+    if "solidOrNative" in steps:
+        static, slots, dynamic, refraction, displacement = "solid-black", 0, False, False, False
+
+    order = [r for r in mcfg["liveSamplingPriority"] if r in roles] + \
+            [r for r in roles if r not in mcfg["liveSamplingPriority"]]
+    assigned, used = {}, 0
+    for role in order:
+        if forced:
+            assigned[role] = {"technique": "system-colors", "liveSampling": False, "dynamicReflection": False,
+                              "refraction": False}
+            continue
+        live = role in mcfg["liveSamplingPriority"] and used < slots
+        if live:
+            used += 1
+            tech = "liquid-obsidian" if (dynamic or refraction) else "smoked-mirror"
+        elif static == "polished-mirror" and dynamic:
+            tech = "dynamic-mirror"
+        else:
+            tech = static
+        assigned[role] = {
+            "technique": tech,
+            "liveSampling": live,
+            "dynamicReflection": dynamic and tech in ("liquid-obsidian", "dynamic-mirror"),
+            "refraction": live and refraction,
+        }
+    any_mirror = any(a["technique"] in MIRROR for a in assigned.values())
+    return {
+        "roles": assigned,
+        "techniques": sorted({a["technique"] for a in assigned.values()}),
+        "properties": {
+            "presence": roles,
+            "darkness": "face #000000-#101010 over black (fixed by identity)",
+            "staticReflectivity": dials["reflectivity"] if any_mirror else 0,
+            "opticalDepth": dials["opticalDepth"] if any_mirror else 0,
+            "dynamicReflectivity": any(a["dynamicReflection"] for a in assigned.values()),
+            "backdropSampling": {"regions": used, "budget": budget, "budgetSource": budget_source},
+            "refraction": any(a["refraction"] for a in assigned.values()),
+            "displacement": displacement and any(a["refraction"] for a in assigned.values()),
+            "boundary": "required" if ("increasedContrast" in pref_keys or forced or t == 0) else "optional",
+        },
+        "degradation": steps,
+    }
+
+
+def _motion(tier, pref_keys):
+    motion = "none" if tier == "F0" else "native-minimal" if tier == "F1" else "full"
+    if "reducedMotion" in pref_keys and motion == "full":
+        motion = "reduced"
+    return motion
+
+
+def resolve(profile: dict, product: dict | None, target_id: str | None, prefs: list[str], degrade: int = 0):
+    """Resolve desired, effective, conditional, and fallback fidelity plus dials and materials.
+    The product's implementation stack is never read."""
+    presets = load_json(PRESETS)
+    caps = profile["capabilities"]
+    out = {"targetId": profile["targetId"], "notes": []}
     target = None
     if product:
         targets = product["targets"]
@@ -563,73 +734,179 @@ def resolve(profile: dict, product: dict | None, target_id: str | None, prefs: l
             target = targets[0]
         if target is None:
             raise ValueError(f"no target {tid!r} in product context")
-        ceiling = min(ceiling, TIERS.index(target["maxFidelity"]))
+    desired = (target or {}).get("desiredFidelity", "F3")
+    ceiling = min(TIERS.index(desired), TIERS.index(profile["maxFidelity"]))
+    fc = (target or {}).get("fidelityConstraint")
+    if fc:
+        ceiling = min(ceiling, TIERS.index(fc["tier"]))
+        out["notes"].append(f"product constraint {fc['tier']}: {fc['reason']}")
     if "always-on" in prefs or "low-power" in prefs:
         ceiling = 0
         out["notes"].append("always-on/low-power scene: minimal F0 view")
-    tier, reasons = resolve_tier(profile, ceiling)
-    out["tier"], out["tierReasons"] = tier, reasons
+    verified = lambda n: is_verified(caps, n)  # noqa: E731
+    with_probes = lambda n: is_verified(caps, n) or is_probeable(caps, n)  # noqa: E731
+    effective, reasons = tier_for(profile, ceiling, verified)
+    conditional, _ = tier_for(profile, ceiling, with_probes)
+    f1_ok = TIERS.index(effective) >= 1
+    fallback = "F1" if f1_ok else "F0"
+    out["fidelity"] = {"desired": desired, "effective": effective, "conditional": conditional, "fallback": fallback}
+    out["tierReasons"] = reasons
     if profile.get("illustrative"):
         out["notes"].append("illustrative profile: not release evidence")
 
-    c = profile["capabilities"]
-    v = lambda n: c.get(n, {}).get("state") == "verified"  # noqa: E731
     pref_keys = [PREF_MAP[p] for p in prefs if p in PREF_MAP]
-    blur_budget = profile["budgets"].get("maxLiveBlurRegions") or 0
-    opaque_required = any(k in pref_keys for k in ("reducedTransparency", "forcedColors", "increasedContrast"))
-    if TIERS.index(tier) >= 2 and v("transparency") and v("backdropBlur") and blur_budget > 0 and not opaque_required:
-        material = "smoked-black-mirror"
-    elif TIERS.index(tier) >= 1 and not opaque_required and (
-            v("gradients") or (v("bitmaps") and (profile["budgets"].get("maxDecodedBitmapBytes") or 0) > 0)):
-        material = "static-mirror"
-    else:
-        material = "solid-black"
-    out["material"] = material
-    motion = "none" if tier == "F0" else "native-minimal" if tier == "F1" else "full"
-    if "reducedMotion" in pref_keys and motion == "full":
-        motion = "reduced"
-    out["motion"] = motion
-    out["enhancements"] = {
-        "specular": tier == "F3" and v("interruptibleMotion") and "reducedMotion" not in pref_keys and not opaque_required,
-        "refraction": tier == "F3" and v("refraction") and blur_budget > 0 and not opaque_required,
-        "sharedTransitions": TIERS.index(tier) >= 2 and v("sharedTransitions") and "reducedMotion" not in pref_keys,
-        "shapeMorph": TIERS.index(tier) >= 2 and v("shapeMorph") and "reducedMotion" not in pref_keys,
-    }
-
-    preset_name = (product or {}).get("dials", {}).get("preset", "default")
-    dials = dict(presets["presets"][preset_name])
-    src = {d: f"preset {preset_name}" for d in dials}
-    for d, x in ((product or {}).get("dials", {}).get("values") or {}).items():
-        dials[d], src[d] = x, "product dials.values"
-    for o in (product or {}).get("overrides", []):
-        if o["approved"] and o["target"].startswith("dial.") and o["scope"] in ("product", f"target:{out['targetId']}"):
-            dials[o["target"][5:]], src[o["target"][5:]] = o["value"], f"override {o['id']}"
-
-    def cap(limits: dict, why: str):
-        for d, mx in limits.items():
-            if dials[d] > mx:
-                out["caps"].append({"dial": d, "from": dials[d], "to": mx, "reason": why})
-                dials[d] = mx
-
-    cap(caps_cfg["tier"][tier], f"tier {tier}")
-    for capname, limits in caps_cfg["capabilityMissing"].items():
-        if not v(capname):
-            cap(limits, f"{capname} not verified")
-    for rule in caps_cfg["capabilityMissingAll"]:
-        if not any(v(n) for n in rule["capabilities"]):
-            cap(rule["caps"], f"none of {', '.join(rule['capabilities'])} verified")
-    for k in pref_keys:
-        cap(caps_cfg["preference"][k], f"preference {k}")
-    mode = (product or {}).get("brand", {}).get("colorMode")
-    if mode:
-        cap(caps_cfg["colorMode"][mode], f"colorMode {mode}")
     layout = (target or {}).get("layoutProfile") or profile.get("layoutProfile")
     if "always-on" in prefs:
         layout = "always-on"
-    if layout in caps_cfg["layoutProfile"]:
-        cap(caps_cfg["layoutProfile"][layout], f"layout {layout}")
-    out["dials"], out["dialSources"] = dials, src
+
+    # Design concept: the intended experience at the desired tier, before runtime limits.
+    concept_caps: list = []
+    concept_dials, preset_name = _dials(presets, product, profile["targetId"], desired, lambda n: True, [],
+                                        layout if layout in ("always-on",) else None, concept_caps)
+    out["preset"] = preset_name
+    out["design"] = {"tier": desired, "dials": concept_dials,
+                     "material": plan_material(desired, lambda n: True, concept_dials, [], {})}
+
+    runtime_caps: list = []
+    dials, _ = _dials(presets, product, profile["targetId"], effective, verified, pref_keys, layout, runtime_caps)
+    out["runtime"] = {"tier": effective, "dials": dials, "caps": runtime_caps, "motion": _motion(effective, pref_keys),
+                      "material": plan_material(effective, verified, dials, pref_keys, profile["budgets"], degrade)}
+    probes = sorted(n for n in caps if is_probeable(caps, n))
+    if probes:
+        cond_caps: list = []
+        cdials, _ = _dials(presets, product, profile["targetId"], conditional, with_probes, pref_keys, layout, cond_caps)
+        out["ifProbesPass"] = {"probes": probes, "tier": conditional, "dials": cdials, "caps": cond_caps,
+                               "motion": _motion(conditional, pref_keys),
+                               "material": plan_material(conditional, with_probes, cdials, pref_keys,
+                                                         profile["budgets"], degrade)}
+    else:
+        out["ifProbesPass"] = None
     return out
+
+
+def check_invariants(r: dict, profile: dict, prefs: list[str], degrade: int = 0) -> list[str]:
+    """Contradictions the resolver must never produce."""
+    bad = []
+    caps = profile["capabilities"]
+    pref_keys = [PREF_MAP[p] for p in prefs if p in PREF_MAP]
+    th = load_json(PRESETS)["material"]["thresholds"]
+    blocks = [("runtime", r["runtime"], lambda n: is_verified(caps, n))]
+    if r.get("ifProbesPass"):
+        blocks.append(("ifProbesPass", r["ifProbesPass"],
+                       lambda n: is_verified(caps, n) or is_probeable(caps, n)))
+    order = TIERS.index
+    if not (order(r["fidelity"]["effective"]) <= order(r["fidelity"]["conditional"]) <= order(r["fidelity"]["desired"])):
+        bad.append("fidelity order must be effective <= conditional <= desired")
+    if order(r["fidelity"]["fallback"]) > order(r["fidelity"]["effective"]):
+        bad.append("fallback above effective")
+    for name, b, ok in blocks:
+        m, d, t = b["material"], b["dials"], order(b["tier"])
+        props = m["properties"]
+        for role, a in m["roles"].items():
+            tech = a["technique"]
+            if a["liveSampling"]:
+                if t < 2 or not (ok("backdropBlur") and ok("transparency")):
+                    bad.append(f"{name}.{role}: live sampling without verified blur at F2+")
+                if any(k in pref_keys for k in ("reducedTransparency", "increasedContrast", "forcedColors")):
+                    bad.append(f"{name}.{role}: live sampling despite an opacity preference")
+                if d["opticalDepth"] < th["liveSamplingMinOpticalDepth"]:
+                    bad.append(f"{name}.{role}: live sampling below the optical depth threshold")
+            if a["dynamicReflection"]:
+                if not ok("dynamicReflections") or t < 3 or "reducedMotion" in pref_keys:
+                    bad.append(f"{name}.{role}: dynamic reflection without verified dynamicReflections at F3")
+                if d["reflectivity"] < th["dynamicReflectionMinReflectivity"]:
+                    bad.append(f"{name}.{role}: dynamic reflection below the reflectivity threshold")
+            if a["refraction"] and not (a["liveSampling"] and ok("refraction")):
+                bad.append(f"{name}.{role}: refraction without live sampling and verified refraction")
+            if tech in MIRROR and t == 0:
+                bad.append(f"{name}.{role}: mirror technique at F0")
+            if tech == "solid-black" and t >= 1 and degrade < 7 and "forcedColors" not in pref_keys \
+                    and (ok("gradients") or (ok("bitmaps") and (profile["budgets"].get("maxDecodedBitmapBytes") or 0) > 0)) \
+                    and d["reflectivity"] + d["opticalDepth"] > 0:
+                bad.append(f"{name}.{role}: flat solid black although static Black Mirror is available")
+        if props["backdropSampling"]["regions"] > props["backdropSampling"]["budget"]:
+            bad.append(f"{name}: live regions exceed budget")
+        if any(a["technique"] in MIRROR for a in m["roles"].values()) and props["staticReflectivity"] == 0 \
+                and props["opticalDepth"] == 0:
+            bad.append(f"{name}: mirror technique with no static reflectivity or depth")
+        if "forcedColors" in pref_keys and any(a["technique"] != "system-colors" for a in m["roles"].values()):
+            bad.append(f"{name}: forced colors must use system colors")
+    return bad
+
+
+# --------------------------------------------------------------------------- scenarios
+SCENARIOS = SKILL / "evals" / "regression" / "scenarios.json"
+
+
+def product_from_shorthand(s: dict, profile: dict) -> dict:
+    cfg = read_product(SKILL / "assets" / "OBSIDIAN.template.md")
+    cfg["product"]["name"] = s.get("name", "Synthetic product")
+    t = cfg["targets"][0]
+    t.update(targetId=profile["targetId"], platform=profile["platform"], appType=profile["appType"],
+             layoutProfile=s.get("layoutProfile", profile["layoutProfile"]),
+             desiredFidelity=s.get("desiredFidelity", "F3"), stack=s.get("stack"))
+    if "fidelityConstraint" in s:
+        t["fidelityConstraint"] = s["fidelityConstraint"]
+    cfg["brand"]["colorMode"] = s.get("colorMode", "functional")
+    cfg["dials"] = {"preset": s.get("preset", "default"), "values": s.get("dials", {})}
+    return cfg
+
+
+def get_path(obj, path: str):
+    for part in path.split("."):
+        if isinstance(obj, dict):
+            obj = obj[part]
+        elif isinstance(obj, list):
+            obj = obj[int(part)]
+        else:
+            raise KeyError(path)
+    return obj
+
+
+OPS = {
+    "eq": lambda a, b: a == b, "ne": lambda a, b: a != b,
+    "gte": lambda a, b: a >= b, "lte": lambda a, b: a <= b,
+    "in": lambda a, b: a in b, "notIn": lambda a, b: a not in b,
+    "contains": lambda a, b: b in a, "notContains": lambda a, b: b not in a,
+    "noneEq": lambda a, b: all(v != b for v in a),
+    "allIn": lambda a, b: all(v in b for v in a),
+}
+
+
+def run_scenarios(path: Path, rep: Report):
+    data = load_json(path)
+    results = {}
+    for s in data["scenarios"]:
+        sid = s["id"]
+        profile = load_json(SKILL / s["profile"])
+        product = product_from_shorthand(s["product"], profile) if "product" in s else None
+        if product:
+            sub = Report(sid)
+            product_checks(product, SKILL, sub)
+            for e in sub.errors:
+                rep.error(f"{sid}: invalid product shorthand: {e}")
+        prefs, degrade = s.get("prefs", []), s.get("degrade", 0)
+        r = resolve(profile, product, None, prefs, degrade)
+        results[sid] = r
+        for v in check_invariants(r, profile, prefs, degrade):
+            rep.error(f"{sid}: invariant: {v}")
+        for a in s.get("assert", []):
+            try:
+                actual = get_path(r, a["path"])
+            except (KeyError, IndexError, ValueError, TypeError):
+                rep.error(f"{sid}: {a['path']} not found")
+                continue
+            if not OPS[a["op"]](actual, a["value"]):
+                rep.error(f"{sid}: expected {a['path']} {a['op']} {a['value']!r}, got {actual!r}")
+        if "sameAs" in s:
+            other = results.get(s["sameAs"])
+            strip = lambda x: {k: v for k, v in x.items() if k != "notes"}  # noqa: E731
+            if other is None:
+                rep.error(f"{sid}: sameAs {s['sameAs']} must come earlier")
+            elif strip(other) != strip(r):
+                rep.error(f"{sid}: result differs from {s['sameAs']}")
+    rep.note(f"{len(data['scenarios'])} scenarios")
+    return results
 
 
 # --------------------------------------------------------------------------- budgets
@@ -735,7 +1012,7 @@ def css_rules(css: str):
 def lint_file(path: Path, rep: Report):
     text = path.read_text(encoding="utf-8")
     css_parts = []
-    if path.suffix.lower() in (".html", ".htm", ".erb", ".svelte", ".vue"):
+    if path.suffix.lower() != ".css":  # any markup or template file
         h = _HTML()
         h.feed(text)
         css_parts = h.css + h.inline
@@ -841,10 +1118,29 @@ def headings(md: str, level=2):
     return [m.group(1).strip() for m in re.finditer(rf"^{'#' * level}\s+(.+)$", strip_code(md), re.M)]
 
 
+# Obsidian is technology-agnostic: skill guidance must not prescribe or embed an application framework.
+# The source register (provenance) and the changelog (history) are exempt.
+FRAMEWORK_RE = re.compile(r"\b(rails|hotwire|turbo(?:[ -](?:drive|frames?|streams?))?|stimulus|"
+                          r"react(?:[ -]native)?|next\.js|nuxt|angular(?![ -](?:or|gradient|velocity))|svelte(?:kit)?|vue(?:\.js)?|htmx|"
+                          r"tailwind|gsap|reanimated)\b", re.I)
+FRAMEWORK_EXEMPT = {"SOURCE_REGISTER.md", "CHANGELOG.md"}
+
+
+def framework_mentions(text: str) -> list[str]:
+    return sorted({m.group(0) for m in FRAMEWORK_RE.finditer(text)})
+
+
 def check_docs(rep: Report, root: Path):
     skip = {"generated", "node_modules", ".git"}
     files = sorted(p for p in root.rglob("*.md") if not skip & set(p.parts))
     cache = {}
+    guarded = [p for p in sorted(SKILL.rglob("*")) if p.suffix in (".md", ".json", ".html", ".js")
+               and not skip & set(p.parts) and p.name not in FRAMEWORK_EXEMPT and p.is_file()]
+    for f in guarded:
+        found = framework_mentions(f.read_text(encoding="utf-8"))
+        if found:
+            rep.error(f"{f.relative_to(SKILL)}: framework-specific guidance ({', '.join(found)}); "
+                      "describe criteria and non-exclusive platform techniques instead")
     for f in files:
         md = f.read_text(encoding="utf-8")
         for link in LINK_RE.findall(strip_code(md)):
@@ -1251,12 +1547,12 @@ def cmd_validate(_a) -> bool:
     rep = Report("tokens/dial-presets.json")
     pres = load_json(PRESETS)
     if pres["dials"] != DIALS:
-        rep.error("dial list differs from the canonical seven dials")
+        rep.error("dial list differs from the canonical eight dials")
     for name, vals in pres["presets"].items():
         if set(vals) != set(DIALS) or not all(isinstance(x, int) and 0 <= x <= 10 for x in vals.values()):
-            rep.error(f"preset {name}: needs all seven dials as integers 0-10")
-    if [pres["presets"]["default"][d] for d in DIALS] != [6, 7, 5, 7, 7, 3, 7]:
-        rep.error("default preset must be 6, 7, 5, 7, 7, 3, 7")
+            rep.error(f"preset {name}: needs all eight dials as integers 0-10")
+    if [pres["presets"]["default"][d] for d in DIALS] != [6, 7, 5, 7, 7, 7, 3, 7]:
+        rep.error("default preset must be 6, 7, 5, 7, 7, 7, 3, 7")
     enum = load_json(SCHEMAS / "product-context.schema.json")["properties"]["dials"]["properties"]["preset"]["enum"]
     if sorted(enum) != sorted(pres["presets"]):
         rep.error("product schema preset enum differs from dial-presets.json")
@@ -1309,21 +1605,51 @@ def cmd_resolve(a) -> bool:
     if unknown:
         print(f"unknown prefs: {unknown}", file=sys.stderr)
         return False
-    out = resolve(profile, product, a.target, prefs)
+    out = resolve(profile, product, a.target, prefs, a.degrade)
+    bad = check_invariants(out, profile, prefs, a.degrade)
     if a.json:
         print(json.dumps(out, indent=2))
-        return True
-    print(f"target       {out['targetId']}")
-    print(f"tier         {out['tier']}" + (f"  ({'; '.join(out['tierReasons'])})" if out["tierReasons"] else ""))
-    print(f"material     {out['material']}")
-    print(f"motion       {out['motion']}")
-    print("enhancements " + ", ".join(f"{k}={'on' if v else 'off'}" for k, v in out["enhancements"].items()))
-    print("dials        " + ", ".join(f"{d}={out['dials'][d]}" for d in DIALS))
-    for c in out["caps"]:
-        print(f"  cap {c['dial']}: {c['from']} -> {c['to']} ({c['reason']})")
+        return not bad
+    f = out["fidelity"]
+    print(f"target       {out['targetId']}  (preset {out['preset']})")
+    print(f"fidelity     desired {f['desired']}, effective {f['effective']}, "
+          f"if probes pass {f['conditional']}, fallback {f['fallback']}")
+    for r in out["tierReasons"]:
+        print(f"  reason: {r}")
+
+    def block(label, b):
+        m = b["material"]
+        pr = m["properties"]
+        print(f"{label} tier {b['tier']}, motion {b.get('motion', 'design')}")
+        print("  dials      " + ", ".join(f"{d}={b['dials'][d]}" for d in DIALS))
+        for c in b.get("caps", []):
+            print(f"  cap        {c['dial']}: {c['from']} -> {c['to']} ({c['reason']})")
+        for role, x in m["roles"].items():
+            flags = [k for k in ("liveSampling", "dynamicReflection", "refraction") if x[k]]
+            print(f"  {role:<18} {x['technique']}" + (f"  [{', '.join(flags)}]" if flags else ""))
+        bs = pr["backdropSampling"]
+        print(f"  material   static reflectivity {pr['staticReflectivity']}, optical depth {pr['opticalDepth']}, "
+              f"dynamic {pr['dynamicReflectivity']}, live regions {bs['regions']}/{bs['budget']} ({bs['budgetSource']}), "
+              f"refraction {pr['refraction']}, boundary {pr['boundary']}")
+        if m["degradation"]:
+            print("  degraded   " + " > ".join(m["degradation"]))
+
+    block("design", out["design"])
+    block("runtime", out["runtime"])
+    if out["ifProbesPass"]:
+        print(f"probes       {', '.join(out['ifProbesPass']['probes'])}")
+        block("if probes pass", out["ifProbesPass"])
     for n in out["notes"]:
         print(f"note: {n}")
-    return True
+    for v in bad:
+        print(f"INVARIANT VIOLATED: {v}")
+    return not bad
+
+
+def cmd_scenarios(a) -> bool:
+    rep = Report(f"scenarios {a.file or SCENARIOS.relative_to(SKILL)}")
+    run_scenarios(Path(a.file) if a.file else SCENARIOS, rep)
+    return rep.print()
 
 
 def cmd_check_budget(a) -> bool:
@@ -1374,7 +1700,10 @@ def main(argv=None) -> int:
     s = sub.add_parser("resolve")
     s.add_argument("--profile", required=True); s.add_argument("--product"); s.add_argument("--target")
     s.add_argument("--prefs", help="comma list: " + ", ".join([*PREF_MAP, "always-on", "low-power"]))
+    s.add_argument("--degrade", type=int, default=0, choices=range(0, 8),
+                   help="apply the first N steps of the material degradation order (measured pressure)")
     s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_resolve)
+    s = sub.add_parser("scenarios"); s.add_argument("file", nargs="?"); s.set_defaults(fn=cmd_scenarios)
     s = sub.add_parser("check-budget"); s.add_argument("--profile", required=True); s.add_argument("--usage", required=True)
     s.set_defaults(fn=cmd_check_budget)
     s = sub.add_parser("lint"); s.add_argument("files", nargs="+"); s.set_defaults(fn=cmd_lint)

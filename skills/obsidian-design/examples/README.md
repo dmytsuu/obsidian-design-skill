@@ -4,7 +4,7 @@ Three small, linked references built around one fictional product, a running jou
 
 | Example | Covers | Strongest evidence |
 | --- | --- | --- |
-| [web-f3](web-f3/README.md) | Web F3, data-rich and content-rich views, fallbacks to F0, Rails/Hotwire notes | Rendered and exercised in Chromium |
+| [web-f3](web-f3/README.md) | Web F3, data-rich and content-rich views, fallbacks to F0, architecture-neutral integration notes | Rendered and exercised in Chromium |
 | [native-mobile](native-mobile/README.md) | SwiftUI and Compose Morph Capsule | Not compiled |
 | [wearable-f0](wearable-f0/README.md) | Zepp OS F1/F0 and a Garmin F0 data field | Syntax check, budget check, browser layout preview |
 

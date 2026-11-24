@@ -9,10 +9,10 @@ For a redesign or mockup of an existing page, start from the shipped theme and s
 | Control state, interruption | CSS transitions and Web Animations API (WAAPI) for sequences; use transforms and opacity | Native focus, press style, and immediate state |
 | Context layer | Popover API for appropriate nonmodal UI, HTML dialog for modal interaction, CSS Anchor Positioning where supported | Native layout or positioned solid element, with equivalent keyboard and dismissal semantics |
 | Drag and scrolling | Pointer Events, pointer capture after intent where appropriate, CSS Scroll Snap where it helps | Native scroll and labeled alternatives for drag actions |
-| Glass and charts | CSS backdrop filter and masks, SVG for data or contained vector effects, variable fonts as verified | Opaque shell, simple primitives, system fonts |
-| Complex choreography | Motion or GSAP when native tools would materially complicate a justified interaction | Direct state changes and a reduced-motion path |
+| Black Mirror and charts | CSS gradients and masks for the polished mirror; backdrop filter for the live region; SVG for data or contained vector effects; variable fonts as verified | Opaque polished shell, simple primitives, system fonts |
+| Complex choreography | Native APIs first; an animation library when native tools would materially complicate a justified interaction | Direct state changes and a reduced-motion path |
 
-Do not intercept ordinary links solely for animation. Skip cross-origin transitions and respect browser and framework lifecycle. Enable same-document View Transitions only if the feature exists and motion is wanted. For normal same-origin multi-document navigation where appropriate, CSS can opt in using `@view-transition { navigation: auto; }` in participating documents. Named elements MUST be unique within each captured state. When both sides share a name, match the same logical object. Avoid naming every row by default. [CSS View Transitions Level 2](https://www.w3.org/TR/css-view-transitions-2/) · [CSS View Transitions Level 1](https://www.w3.org/TR/css-view-transitions-1/).
+Do not intercept ordinary links solely for animation. Skip cross-origin transitions and respect the browser's and the application's lifecycle. Enable same-document View Transitions only if the feature exists and motion is wanted. For normal same-origin multi-document navigation where appropriate, CSS can opt in using `@view-transition { navigation: auto; }` in participating documents. Named elements MUST be unique within each captured state. When both sides share a name, match the same logical object. Avoid naming every row by default. [CSS View Transitions Level 2](https://www.w3.org/TR/css-view-transitions-2/) · [CSS View Transitions Level 1](https://www.w3.org/TR/css-view-transitions-1/).
 
 For custom transitions, resolve accessibility focus and updates in the real DOM. The snapshot layer is visual feedback. Gate effects with CSS support, user preferences, and the profile. Preserve no-JS or unsupported-browser navigation when the product has such a baseline. A service worker or offline route MUST maintain correct error and stale states.
 
@@ -82,21 +82,22 @@ Keep standard link behavior for new tabs, modifier keys, navigation errors, and 
 
 ## Tracker dock
 
-Use semantic route links and derive `aria-current="page"` from the real URL or route. Compose the markup from [Components](COMPONENTS.md) with the solid-first CSS in [Materials](MATERIALS.md). Test readable text and a visible current marker over typical and bright content. Reserve layout and scroll space for a fixed dock. Use an opaque surface when user preferences, backdrop contrast, or measured rendering cost require it.
+Use semantic route links and derive `aria-current="page"` from the real URL or route. Compose the markup from [Components](COMPONENTS.md) with the polished-first CSS in [Materials](MATERIALS.md#web-reference--smoked-glass-dock). Test readable text and a visible current marker over typical and bright content. Reserve layout and scroll space for a fixed dock. Use the opaque polished surface when user preferences, backdrop contrast, or measured rendering cost require it; never a flat fill on a capable target.
 
-## Rails and Hotwire
+## Architecture-neutral integration
 
-Obsidian works with server-rendered HTML first. Every link and form works without JavaScript; Turbo and Stimulus enhance.
+Obsidian's criteria are the same for server-rendered pages, client-rendered applications, hybrid rendering, and web views inside native shells. No architecture changes the material, tier, or dials; only verified capability and measurement do.
 
-- **Persistent shell.** Mark the Mirror Dock and Morph Capsule containers with `data-turbo-permanent` and a stable `id` so they survive Turbo Drive visits without re-rendering or losing state.
-- **Current destination.** Render `aria-current="page"` on the server from the request path. A Stimulus controller updates it on `turbo:load` for client-driven visits.
-- **Navigation transitions.** Use same-origin cross-document View Transitions with `@view-transition { navigation: auto; }` in both documents, gated by `prefers-reduced-motion`. Give `view-transition-name` only to the one shared object per page.
-- **Refreshes.** For in-place updates after form submissions, use Turbo page refreshes with morphing (`<meta name="turbo-refresh-method" content="morph">`) and scroll preservation (`<meta name="turbo-refresh-scroll" content="preserve">`). Morphing keeps focus and form state where element identity is stable.
-- **Streams.** Turbo Stream updates to live values replace only the value element, keep tabular numerals, and never animate critical data.
-- **Stimulus.** One controller per behavior: `press` (pressed state and cancel), `specular` (optional F3 highlight), `sheet` (drag and dismissal), `fidelity` (sets `data-glass` and `data-fidelity` on `<html>` from probes and preferences). Disconnect cleans up listeners, timers, and animation frames.
-- **Forms.** Keep native validation messages associated with fields. Disable submit only while the request is in flight (`turbo:submit-start` / `turbo:submit-end`).
+- **Persistent shell.** The Mirror Dock and Morph Capsule keep their state, focus, and live region across navigation. Whatever renders the page, give them a stable identity so a navigation or partial update does not recreate them.
+- **Current destination.** Derive `aria-current="page"` from the real route on first render and update it on every client-driven navigation.
+- **Navigation transitions.** The View Transition API (same-document or cross-document with `@view-transition { navigation: auto; }`) is one technique; the Web Animations API or a native animation layer are others. Give a shared transition name only to the one object that moves between pages, and gate on `prefers-reduced-motion`.
+- **In-place updates.** Any partial update, patch, or DOM diff keeps focus, selection, form state, and scroll position where element identity is stable.
+- **Live values.** Update only the value element, keep tabular numerals, and never animate critical data.
+- **Behaviors.** Pressed state, optional specular, sheet drag, and the fidelity probe (which sets `data-glass` and `data-tier` from probes and preferences) are small, independent behaviors. Each cleans up its listeners, timers, and animation frames when its element leaves.
+- **Forms.** Keep native validation messages associated with fields. Block duplicate submission only while the request is in flight.
+- **Progressive enhancement.** Links and forms that can work without script SHOULD keep working without it; the polished static mirror needs no script.
 
-Verify with JavaScript disabled, with a slow network, and with Back after a morph refresh.
+Verify with script disabled where the product supports it, with a slow network, with Back after an in-place update, and with an interrupted transition.
 
 ## Interface correctness checks
 

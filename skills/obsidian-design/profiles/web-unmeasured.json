@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "2.1.0",
+  "targetId": "web-unmeasured",
+  "platform": "web",
+  "appType": "webApp",
+  "model": "Any current browser, no device measurements yet",
+  "osVersion": "Unspecified",
+  "maxFidelity": "F3",
+  "layoutProfile": "wide",
+  "illustrative": true,
+  "display": {
+    "shape": "rectangular",
+    "technology": "unknown",
+    "widthPx": null,
+    "heightPx": null,
+    "colorFormat": "rgba8888",
+    "colorDepthBits": 24,
+    "refreshHz": 60,
+    "variableRefresh": null,
+    "safeArea": null
+  },
+  "inputs": {
+    "touch": {
+      "state": "unknown",
+      "probe": "matchMedia('(pointer: coarse)').matches"
+    },
+    "pointer": {
+      "state": "unknown",
+      "probe": "matchMedia('(pointer: fine)').matches"
+    },
+    "keyboard": {
+      "state": "verified",
+      "method": "device-test"
+    },
+    "rotary": {
+      "state": "unsupported"
+    },
+    "crown": {
+      "state": "unsupported"
+    },
+    "hardwareButtons": {
+      "state": "unsupported"
+    },
+    "assistiveSwitch": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "OS switch access maps to keyboard"
+    }
+  },
+  "capabilities": {
+    "solidFills": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "nativeText": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "nativeWidgets": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "bitmaps": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "customFonts": {
+      "state": "unknown"
+    },
+    "variableFonts": {
+      "state": "unknown"
+    },
+    "vectorDrawing": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "gradients": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "transparency": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "clipping": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "canvasRendering": {
+      "state": "unknown"
+    },
+    "backdropBlur": {
+      "state": "unknown",
+      "probe": "CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')"
+    },
+    "dynamicReflections": {
+      "state": "unknown",
+      "probe": "matchMedia('(hover: hover) and (pointer: fine)').matches"
+    },
+    "refraction": {
+      "state": "unknown",
+      "probe": "CSS.supports('backdrop-filter', 'url(#f)')"
+    },
+    "animation": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "interruptibleMotion": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "sharedTransitions": {
+      "state": "unknown",
+      "probe": "typeof document.startViewTransition === 'function'"
+    },
+    "shapeMorph": {
+      "state": "unknown",
+      "probe": "typeof document.startViewTransition === 'function'"
+    },
+    "haptics": {
+      "state": "unsupported"
+    },
+    "systemAccessibility": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Baseline CSS and HTML"
+    },
+    "alwaysOnDisplay": {
+      "state": "unsupported"
+    },
+    "backgroundExecution": {
+      "state": "unsupported"
+    }
+  },
+  "glyphCoverage": {
+    "latin": {
+      "state": "verified",
+      "method": "device-test",
+      "evidence": "Fixel WOFF2 subset rendered"
+    },
+    "cyrillic": {
+      "state": "verified",
+      "method": "device-test"
+    },
+    "ukrainian": {
+      "state": "verified",
+      "method": "device-test",
+      "evidence": "І Ї Є Ґ rendered in Fixel Text and Display"
+    },
+    "tabularDigits": {
+      "state": "verified",
+      "method": "device-test",
+      "evidence": "font-variant-numeric: tabular-nums"
+    }
+  },
+  "budgets": {
+    "maxLiveBlurRegions": null,
+    "maxNativeWidgets": null,
+    "maxActiveElements": null,
+    "maxAssetStorageBytes": null,
+    "maxDecodedBitmapBytes": null,
+    "maxFontStorageBytes": null,
+    "maxPeakMemoryBytes": null,
+    "maxConcurrentAnimations": null,
+    "maxFrameTimeMs": null,
+    "maxRedrawTimeMs": null,
+    "maxStartupMs": null,
+    "backgroundActivity": "limited",
+    "budgetEvidence": "Not measured yet. One live backdrop region is the initial budget once blur is verified by probe."
+  },
+  "evidence": "Illustrative. Typical of a new web product before any device testing: baseline CSS is documented; optical features are probed at runtime."
+}

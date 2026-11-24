@@ -103,10 +103,14 @@
   --obsidian-material-black-mirror-tint: #000000;
   --obsidian-material-black-mirror-opaque-fallback: #101010;
   --obsidian-material-black-mirror-face-max: #101010;
+  --obsidian-material-black-mirror-polished-face-top: #101010;
+  --obsidian-material-black-mirror-polished-face-bottom: #030303;
   --obsidian-material-black-mirror-smoked-opacity: 0.68;
   --obsidian-material-black-mirror-polished-opacity: 0.96;
   --obsidian-material-black-mirror-surface-highlight: 0.04;
   --obsidian-material-black-mirror-edge-peak: 0.3;
+  --obsidian-material-black-mirror-edge-counter-peak: 0.06;
+  --obsidian-material-black-mirror-internal-reflection: 0.06;
   --obsidian-material-black-mirror-edge-thickness: 1px;
   --obsidian-material-black-mirror-backdrop-blur: 16px;
   --obsidian-material-black-mirror-light-angle: -120;

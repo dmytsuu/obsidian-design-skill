@@ -28,6 +28,9 @@ Keep prose and config consistent. If they disagree, the config block wins and th
 | `data` | Visualization needs, series count, critical live values | Data palette, update rules |
 | `constraints` | Performance, resource, regulatory, offline | Budgets, fallbacks |
 | `dials` | Preset plus explicit dial overrides | [Design dials](DESIGN_DIALS.md) |
+| `targets[].desiredFidelity` | The design ambition for that target (default F3). Concepts use it; it is never lowered for missing measurements. | [Adaptive fidelity](ADAPTIVE_FIDELITY.md#three-fidelities) |
+| `targets[].fidelityConstraint` | Optional lower ceiling with a measured, accessibility, or product reason. A technology stack is never a reason. | [Adaptive fidelity](ADAPTIVE_FIDELITY.md#three-fidelities) |
+| `targets[].stack` | Informational only. Never read by the resolver and never a reason to change fidelity. | [Constitution](../CONSTITUTION.md#design-drives-implementation) |
 | `overrides` | Scoped, reasoned exceptions | [Overrides](OVERRIDES.md) |
 
 ## How to collect it

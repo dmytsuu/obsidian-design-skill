@@ -104,10 +104,14 @@ object ObsidianTokens {
     val materialBlackMirrorTint = Color(0xFF000000)
     val materialBlackMirrorOpaqueFallback = Color(0xFF101010)
     val materialBlackMirrorFaceMax = Color(0xFF101010)
+    val materialBlackMirrorPolishedFaceTop = Color(0xFF101010)
+    val materialBlackMirrorPolishedFaceBottom = Color(0xFF030303)
     const val materialBlackMirrorSmokedOpacity: Float = 0.68f
     const val materialBlackMirrorPolishedOpacity: Float = 0.96f
     const val materialBlackMirrorSurfaceHighlight: Float = 0.04f
     const val materialBlackMirrorEdgePeak: Float = 0.3f
+    const val materialBlackMirrorEdgeCounterPeak: Float = 0.06f
+    const val materialBlackMirrorInternalReflection: Float = 0.06f
     val materialBlackMirrorEdgeThickness = 1.dp
     val materialBlackMirrorBackdropBlur = 16.dp
     const val materialBlackMirrorLightAngle: Float = -120.0f

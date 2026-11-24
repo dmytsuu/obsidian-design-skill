@@ -1036,6 +1036,32 @@
         },
         "$description": "Brightest allowed Black Mirror face before highlights, at rest and selected"
       },
+      "polishedFaceTop": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0627,
+            0.0627,
+            0.0627
+          ],
+          "hex": "#101010"
+        },
+        "$description": "Top stop of the static polished face gradient (never brighter than faceMax)"
+      },
+      "polishedFaceBottom": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0118,
+            0.0118,
+            0.0118
+          ],
+          "hex": "#030303"
+        },
+        "$description": "Bottom stop of the static polished face gradient"
+      },
       "smokedOpacity": {
         "$type": "number",
         "$value": 0.68,
@@ -1084,6 +1110,32 @@
             "range": [
               0.15,
               0.35
+            ]
+          }
+        }
+      },
+      "edgeCounterPeak": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "White alpha of the faint counter edge opposite the key light",
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              0.03,
+              0.1
+            ]
+          }
+        }
+      },
+      "internalReflection": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "Peak white alpha of the soft internal reflection band across the upper face",
+        "$extensions": {
+          "io.obsidian": {
+            "range": [
+              0.03,
+              0.08
             ]
           }
         }

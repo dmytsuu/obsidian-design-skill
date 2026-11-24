@@ -97,8 +97,14 @@ Orbitron, Audiowide, or similar sci-fi faces; monospace for prose as a "tech" co
 ### `glass-everywhere`
 Glass on content, rows, cards, or the canvas; glass on glass.
 - **Why.** Destroys the content/control layer distinction; costs blur budget.
-- **Correction.** One glass group on the control layer; content opaque.
+- **Correction.** Black Mirror on interactive controls only; one live region by default; content opaque.
 - **Exception.** None.
+
+### `flat-identity-loss`
+Interactive controls rendered as flat black boxes on a target that can draw gradients or a budgeted bitmap; or controls flattened because one live glass region already exists.
+- **Why.** Removes the signature material without evidence. Obsidian becomes a generic dark theme.
+- **Correction.** [Polished Black Mirror](MATERIAL_RECIPES.md#1-polished-black-mirror-without-blur) on every control role the `materialPresence` dial assigns. Static mirror controls coexist with the live region.
+- **Exception.** F0, forced colors, an always-on scene, or the last step of the measured [degradation order](ADAPTIVE_FIDELITY.md#material-degradation-order), each recorded.
 
 ### `indiscriminate-animation` · lint (partial)
 Entrance animation on every section, hover lift on every card, stagger on every list, infinite loops, bounce easing.
@@ -121,15 +127,21 @@ A desktop layout shrunk to a watch or band.
 - **Exception.** None.
 
 ### `unsupported-effect`
-Blur, gradients, custom fonts, or animation on a target where the capability is unknown or unsupported.
+Blur, gradients, custom fonts, or animation on a target where the capability is unsupported, or unknown and not gated by a runtime probe.
 - **Why.** Breaks rendering or performance on real devices.
-- **Correction.** Resolve the tier from the capability profile; use the fallback.
+- **Correction.** Resolve the tier from the capability profile; gate unknown capabilities behind their probe; keep the fallback.
+- **Exception.** None.
+
+### `speculative-degradation`
+Lowering fidelity, material presence, optical depth, or reflectivity because of the implementation technology (a framework, language, rendering architecture, navigation library, or operating system name) or an unmeasured performance worry.
+- **Why.** A technology name is not evidence. The same product would look different depending on how it was built, and the concept loses its identity before anything was measured.
+- **Correction.** Design at the desired fidelity. Lower the runtime only from verified capability state, measured budgets, user preferences, or runtime measurement. Record a real limit as `fidelityConstraint` with a measured reason.
 - **Exception.** None.
 
 ### `asset-heavy-workaround`
 Emulating glass, gradients, or text with many bitmaps or a baked screen.
 - **Why.** Decoded memory and storage cost; text and interaction lose fidelity.
-- **Correction.** Native solid controls; at most one small shared edge asset within budget.
+- **Correction.** Native controls with one small baked Black Mirror face per control size within budget; live labels on top.
 - **Exception.** Bitmap digits on a specialized display, measured.
 
 ### `incomplete-states`

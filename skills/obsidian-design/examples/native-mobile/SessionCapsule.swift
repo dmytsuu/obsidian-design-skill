@@ -51,20 +51,37 @@ struct SessionCapsule: View {
         .foregroundStyle(ObsidianTokens.colorTextStrong)
     }
 
-    // Black Mirror: system blur darkened toward black so the face over #000000 stays within #000000-#101010.
-    // A plain .ultraThinMaterial reads grey and is not Obsidian. Reduced transparency or increased contrast
-    // falls back to Solid Black.
+    // Black Mirror. Smoked: system blur darkened toward black so the face over #000000 stays within
+    // #000000-#101010 (a plain .ultraThinMaterial reads grey and is not Obsidian). Reduced transparency or
+    // increased contrast removes live sampling only: the Polished face, internal reflection, and asymmetric
+    // edge stay. Increased contrast adds a visible boundary.
     @ViewBuilder
-    private func mirror<S: Shape>(_ shape: S) -> some View {
-        if reduceTransparency || contrast == .increased {
-            shape.fill(ObsidianTokens.materialBlackMirrorOpaqueFallback)
-        } else {
-            ZStack {
+    private func mirror<S: InsettableShape>(_ shape: S) -> some View {
+        let opaque = reduceTransparency || contrast == .increased
+        ZStack {
+            if opaque {
+                shape.fill(LinearGradient(colors: [ObsidianTokens.materialBlackMirrorPolishedFaceTop,
+                                                   ObsidianTokens.materialBlackMirrorPolishedFaceBottom],
+                                          startPoint: .top, endPoint: .bottom))
+            } else {
                 shape.fill(.ultraThinMaterial)
                 shape.fill(Color.black.opacity(ObsidianTokens.materialBlackMirrorSmokedOpacity))
             }
-            .shadow(color: .black.opacity(0.6), radius: 16, y: 9)
+            // Internal reflection: soft band across the upper face.
+            shape.fill(LinearGradient(colors: [.white.opacity(ObsidianTokens.materialBlackMirrorInternalReflection), .clear],
+                                      startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.42)))
+            // Key edge at the upper-left (-120 degrees), faint counter edge at the lower-right.
+            shape.strokeBorder(LinearGradient(stops: [
+                .init(color: .white.opacity(ObsidianTokens.materialBlackMirrorEdgePeak), location: 0),
+                .init(color: .white.opacity(0.04), location: 0.36),
+                .init(color: .white.opacity(0.025), location: 0.65),
+                .init(color: .white.opacity(ObsidianTokens.materialBlackMirrorEdgeCounterPeak), location: 1),
+            ], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: ObsidianTokens.materialBlackMirrorEdgeThickness)
+            if contrast == .increased {
+                shape.strokeBorder(ObsidianTokens.colorLineControlBoundary, lineWidth: 1)
+            }
         }
+        .shadow(color: .black.opacity(0.6), radius: 16, y: 9)
     }
 
     private func transition(to next: RunState) {

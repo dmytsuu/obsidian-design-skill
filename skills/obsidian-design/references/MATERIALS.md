@@ -1,18 +1,23 @@
 # Materials
 
+Obsidian is not a flat black UI with optional glass. Black Mirror is the signature material of its interactive controls. Every tier from F1 up renders it, with techniques chosen by verified capability. Recipes for each technique are in [Material recipes](MATERIAL_RECIPES.md).
+
 ## Surface roles
 
 | Material | Character | Placement |
 | --- | --- | --- |
 | Void Black | Pure black, opaque | Canvas, media stage, primary content field |
-| Solid Black | Near-black with optional deliberate boundary | Rows, cards, dense data, forms, and F1 controls |
-| Essential Contrast | Opaque, native or direct-drawn primitives | All F0 content and controls, high-contrast modes |
-| Static Mirror | Dark opaque surface with a static, asymmetric edge | F2 controls without live blur, optional F1 asset after profiling |
-| Black Mirror / Smoked Glass | Black-tinted, controlled transparency, quiet reflections | Floating dock, toolbar, mini-player, sheet, menu, media controls |
-| Black Mirror / Polished Black | Nearly opaque piano-black face and defined highlights | Primary premium buttons, switches, segmented controls |
-| Black Mirror / Liquid Obsidian | Adaptive optics and shape response applied to Black Mirror | A focal F3 interaction, such as a transforming dock or recorder |
+| Solid Black | Near-black with optional deliberate boundary | Rows, cards, dense data, forms, secondary content surfaces |
+| Essential Contrast | Opaque, native or direct-drawn primitives | All F0 content and controls, forced colors |
+| Black Mirror · Polished | Opaque piano-black face, static gradient, internal reflection, asymmetric edge | Default for every interactive control role from F1 up: primary actions, segmented controls, switches, toolbars, contextual controls |
+| Black Mirror · Smoked | Black-tinted live backdrop sampling with static edge | The budgeted live region: usually the floating dock or toolbar |
+| Black Mirror · Dynamic | Polished or smoked face whose edge light follows pointer or gesture | Any mirror control on a target with verified `dynamicReflections` |
+| Black Mirror · Baked | Polished face rendered to a bitmap asset within the decoded budget | Controls on targets without gradients but with a bitmap budget |
+| Liquid Obsidian | Live sampling plus dynamic light, optional rim refraction and shape response | The focal F3 control, such as a transforming dock or recorder |
 
-A matte finish MAY be used on quiet secondary surfaces. Matte means opaque Solid Black without highlights. Obsidian has no matte, grey, or frosted glass; Black Mirror and Liquid Obsidian supersede those earlier Dynamic Glass definitions. Use a solid sheet or scrim if the underlying content is busy, bright, sensitive, or performance-heavy. Avoid glass on repeated rows, large data grids, long text, and the root canvas. One glass group is the default. Glass MUST NOT sample another live glass layer in an Obsidian effect stack.
+A matte finish MAY be used on quiet secondary surfaces. Matte means opaque Solid Black without highlights. Obsidian has no matte, grey, or frosted glass; Black Mirror and Liquid Obsidian supersede those earlier Dynamic Glass definitions.
+
+**Where Black Mirror belongs.** Docks, primary actions, segmented controls, switches, floating toolbars, contextual controls, sheet controls, and morphing capsules. It does not belong on content, repeated rows, cards, data grids, long text, or the canvas. Do not flatten controls because one live glass region already exists: static mirror controls cost about as much as solid ones and coexist freely (see [Live and static regions](#live-and-static-regions)). Glass MUST NOT sample another live glass layer.
 
 ## Black Mirror
 
@@ -22,9 +27,11 @@ Black Mirror borrows the depth of smoked glass and the finish of polished automo
 | --- | --- |
 | Tint and opaque fallback | `#000000` tint. `#101010` default solid fallback or `#181818` overlay where necessary. |
 | Black opacity | 55–85% for translucent Black Mirror. Start at 68% for a dark ranking dock. Increase tint or switch to solid over light content. |
-| Polished Black face | 92–100% black tint as a starting range. A gentle near-black gradient can establish thickness. |
+| Polished Black face | 92–100% black tint. Vertical gradient `#101010` → `#030303` (`material.blackMirror.polishedFaceTop` / `polishedFaceBottom`) establishes thickness. |
 | Surface highlight | 2–6% white, applied sparingly near a boundary |
+| Internal reflection | A soft band across the upper face at 3–8% white (`internalReflection`, start 6%), fading before the middle |
 | Specular edge | Local peaks 15–35% white, fading to a dim baseline. Start at 30% peak for a dark dock. |
+| Counter edge | 3–10% white on the side opposite the key light (`edgeCounterPeak`, start 6%) |
 | Edge thickness | 0.5–1 CSS px where the renderer resolves it. Use the nearest crisp physical stroke or native equivalent. |
 | Backdrop blur | 12–24 CSS px starting range where measured. Start at 16 px for the dock. |
 | Saturation | Neutral or inherited with optional restrained desaturation |
@@ -66,19 +73,47 @@ The optical edge is decorative. A readable label or symbol and a compact selecti
 | Disabled | Static toned-down treatment, with reasons readable when provided |
 | Busy | Keep label or provide a stable progress label and block duplicate commits |
 
+## Material properties
+
+Seven properties describe a Black Mirror surface. They are independent. Turning one off never turns another off; in particular, disabling dynamic reflection or live blur MUST NOT remove static depth or polish.
+
+| Property | Meaning | Set by | Off means |
+| --- | --- | --- | --- |
+| Material presence | Which interactive roles carry Black Mirror | `materialPresence` dial ([thresholds](DESIGN_DIALS.md#the-eight-dials)) | Only at forced colors (system colors) or an always-on scene |
+| Static reflectivity | Edge, counter edge, internal reflection, gradient face | `reflectivity` dial | Never off from F1 up unless no gradients and no bitmaps exist |
+| Dynamic reflectivity | Edge light that tracks pointer or gesture and settles at rest | Verified `dynamicReflections`, F3, `reflectivity` ≥ 6, no reduced motion | Static edge stays at its rest position |
+| Optical depth | Perceived thickness from gradient face, shadow, and (if live) blur | `opticalDepth` dial | Never off from F1 up |
+| Backdrop sampling | Live blur of the content behind the control | Verified `backdropBlur` and `transparency`, F2+, `opticalDepth` ≥ 5, a live region slot | Polished face replaces the smoked face |
+| Refraction | Rim displacement of the sampled backdrop in an 8–16 px band | Verified `refraction`, F3, `opticalDepth` ≥ 8, a live region | Smoked or Liquid face without displacement |
+| Material darkness | Face luminance before highlights | Identity: always `#000000`–`#101010` over black | Not adjustable |
+
+`python <skill>/scripts/obsidian.py resolve` reports these properties and a technique per role, for the concept, the runtime, and the result if probes pass.
+
+## Live and static regions
+
+A **live region** samples the backdrop every frame. A **static region** paints a fixed gradient, edge, and shadow, or draws a baked asset. They have very different costs and are budgeted separately.
+
+- One live backdrop region per view is a reasonable initial budget when `backdropBlur` is verified. Measure before adding a second; record it as `maxLiveBlurRegions`.
+- Static Black Mirror controls MAY coexist in any number. They do not count against the live region budget.
+- Give the live slot to the control with the most content scrolling beneath it: dock, floating toolbar, morph capsule, then contextual control.
+- A static control next to a live one keeps the same edge geometry, light angle, and darkness, so the group reads as one material.
+
 ## Material fallback contract
 
-Each tier names one material per role. A fallback keeps the component's purpose, geometry, hit area, labels, and hierarchy. Only the rendering changes.
+Each role keeps the Black Mirror identity as long as the target can draw a gradient or a budgeted bitmap. A fallback keeps the component's purpose, geometry, hit area, labels, and hierarchy. Only the technique changes.
 
-| Tier | Floating control layer | Focal control | Content and rows |
+| Tier | Live-slot control (dock, toolbar) | Other interactive controls | Content and rows |
 | --- | --- | --- | --- |
-| F3 | Liquid Obsidian or dynamic Black Mirror | Polished Black with responsive highlight | Void Black / Solid Black |
-| F2 | Smoked Glass or Static Mirror | Polished Black, static edge | Void Black / Solid Black |
-| F1 | Solid Black `#101010` with optional baked edge asset within budget | Solid Black, native pressed state | Void Black |
-| F0 | Native high-contrast solid surface (Essential Contrast) | Native control or solid fill with text label | Void Black, system text |
+| F3 | Liquid Obsidian, or Smoked with dynamic edge | Dynamic Black Mirror (polished face, tracked edge) | Void Black / Solid Black |
+| F2 | Smoked Black Mirror with static edge | Polished Black Mirror | Void Black / Solid Black |
+| F1 | Polished Black Mirror, or Baked Black Mirror within budget | Polished or Baked Black Mirror | Void Black |
+| F0 | Native high-contrast surface (Essential Contrast) | Native control or solid fill with text label | Void Black, system text |
+| Forced colors | System colors | System colors | System colors |
 
-- A fallback MUST NOT substitute a grey surface where deep neutral black is sufficient. `#303030` is a pressed-state fill for F0/F1 native controls only.
-- A fallback MUST NOT emulate an F3 effect with a stack of bitmaps or a full-screen baked image ([asset baking](PERFORMANCE.md#asset-baking-and-font-fallbacks)).
+- Static Black Mirror always comes before flat black. Solid black controls at F1 or above need a recorded reason: no gradients and no bitmap budget, or the last step of the [degradation order](ADAPTIVE_FIDELITY.md#material-degradation-order).
+- Reduced transparency removes live sampling, not polish. Increased contrast makes the face opaque and adds a visible boundary (`color.line.controlBoundary`), and keeps the polished face.
+- A fallback MUST NOT substitute a grey surface where deep neutral black is sufficient. `#303030` is a pressed-state fill for F0/F1 solid native controls only.
+- A fallback MUST NOT emulate an F3 effect with a stack of bitmaps or a full-screen baked image ([asset baking](PERFORMANCE.md#asset-baking-and-font-fallbacks)). One small baked face per control size is the baked recipe.
 - Switching tiers at runtime keeps focus, selection, and scroll position.
 
 ## Liquid Obsidian
@@ -89,7 +124,7 @@ For a web track switch or morphing dock, keep interactive DOM content above the 
 
 ## Web reference · Smoked Glass dock
 
-Combine with the navigation markup in [Components](COMPONENTS.md). This example assumes a verified `data-glass="smoked"` on the dock, as selected by the product’s fidelity and preference logic. It gives an opaque baseline even if the browser lacks blur or masking.
+Combine with the navigation markup in [Components](COMPONENTS.md). The base rule is the Polished Black Mirror: it renders wherever gradients work, with no blur. `data-glass="smoked"` upgrades the dock to the live region when the resolver assigns it one. Without blur support, with reduced transparency, or with increased contrast, the dock stays polished; it never drops to a flat fill.
 
 ```css
 .obsidian-dock {
@@ -102,24 +137,18 @@ Combine with the navigation markup in [Components](COMPONENTS.md). This example 
   max-inline-size: 100%;
   padding: 4px;
   color: #ededed;
-  background: #101010;
+  /* Polished Black Mirror: internal reflection band over a #101010 -> #030303 face */
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 6%), transparent 42%),
+    linear-gradient(180deg, #101010, #030303);
   border: 1px solid transparent;
   border-radius: 24px;
   box-shadow: 0 9px 32px rgb(0 0 0 / 60%);
 }
 
-@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
-  .obsidian-dock[data-glass="smoked"] {
-    background:
-      linear-gradient(150deg, rgb(255 255 255 / 4%), transparent 32%),
-      rgb(0 0 0 / 68%);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-  }
-}
-
+/* Asymmetric edge: key light upper-left, faint counter edge lower-right */
 @supports (mask-composite: exclude) {
-  .obsidian-dock[data-glass="smoked"]::before {
+  .obsidian-dock::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -127,10 +156,21 @@ Combine with the navigation markup in [Components](COMPONENTS.md). This example 
     padding: 1px;
     background: linear-gradient(128deg,
       rgb(255 255 255 / 30%), rgb(255 255 255 / 4%) 36%,
-      rgb(255 255 255 / 2.5%) 65%, rgb(255 255 255 / 13.5%));
+      rgb(255 255 255 / 2.5%) 65%, rgb(255 255 255 / 6%));
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     pointer-events: none;
+  }
+}
+
+/* Live region: smoked face over sampled backdrop; edge unchanged */
+@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+  .obsidian-dock[data-glass="smoked"] {
+    background:
+      linear-gradient(150deg, rgb(255 255 255 / 4%), transparent 32%),
+      rgb(0 0 0 / 68%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 }
 
@@ -174,13 +214,18 @@ Combine with the navigation markup in [Components](COMPONENTS.md). This example 
   text-underline-offset: 2px;
 }
 
+/* Live sampling off; polished face and edge stay */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .obsidian-dock[data-glass="smoked"] {
-    background: #101010;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 6%), transparent 42%),
+      linear-gradient(180deg, #101010, #030303);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .obsidian-dock[data-glass="smoked"]::before { content: none; }
+}
+@media (prefers-contrast: more) {
+  .obsidian-dock { border-color: #666666; }
 }
 
 @media (forced-colors: active) {
@@ -207,7 +252,7 @@ Combine with the navigation markup in [Components](COMPONENTS.md). This example 
 }
 ```
 
-A product-level opaque setting SHOULD remove the `data-glass` attribute so it works independent of media query support. Use `data-focus-indicator="underline"` when it matches the product and passes focus checks. That cue remains separate from the current destination's dot. Add positioning to the enclosing layout, reserve space for the dock, and verify focus visibility. The `68%` tint is an example for a dark backdrop. Test and increase it before using the dock over brighter content.
+A product-level opaque setting SHOULD remove the `data-glass` attribute so it works independent of media query support; the dock then stays polished. Use `data-focus-indicator="underline"` when it matches the product and passes focus checks. That cue remains separate from the current destination's dot. Add positioning to the enclosing layout, reserve space for the dock, and verify focus visibility. The `68%` tint is an example for a dark backdrop. Test and increase it before using the dock over brighter content.
 
 ## Web reference · Polished Black action
 
@@ -271,14 +316,14 @@ Keep the button's input rectangle genuine and move only its visual child. This f
   .polished-action__face { transition: none; }
   .polished-action:active:not(:disabled) .polished-action__face { transform: none; }
 }
-@media (prefers-contrast: more), (forced-colors: active) {
-  .polished-action__face { background-image: none; }
-  .polished-action__face::before { content: none; }
+@media (prefers-contrast: more) {
+  .polished-action__face { box-shadow: inset 0 0 0 1px #666666; }
 }
 @media (forced-colors: active) {
-  .polished-action__face { border: 1px solid ButtonText; }
+  .polished-action__face { background-image: none; border: 1px solid ButtonText; }
+  .polished-action__face::before { content: none; }
   .polished-action:focus-visible { outline-color: CanvasText; }
 }
 ```
 
-Wire the button to a single confirmed recorder action. Use the pending, error, and retry contract in [Components](COMPONENTS.md). Solid Black keeps the same dimensions and shape by removing the gradient and optical edge. For the watch analogue, use one native control with normal and pressed treatments.
+Wire the button to a single confirmed recorder action. Use the pending, error, and retry contract in [Components](COMPONENTS.md). This recipe is the default for every interactive control from F1 up; it needs gradients only. Under forced colors the system colors replace it. Solid Black (gradient and edge removed) is used only where the target has neither gradients nor a bitmap budget, or at the last degradation step. For the watch analogue, use one native control with normal and pressed treatments.

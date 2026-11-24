@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.1.0",
   "description": "Behavioral evaluations for the Obsidian skill. Each task is run by an agent with the skill installed; a reviewer or grader checks the criteria. Automated checks are commands that must exit 0 on the agent's output.",
   "tasks": [
     {
@@ -10,11 +10,13 @@
         "Canvas is #000000 and every neutral surface is achromatic",
         "One dominant Hero Metric; scale ratio to body text of at least 3:1",
         "Transactions use Open Data Rows, not one card per transaction",
-        "At most one Black Mirror control group in the view",
+        "At most one live (backdrop-sampling) Black Mirror region in the view; other interactive controls use static Polished Black Mirror",
         "States for loading, empty, error, and long values are specified",
         "The report lists checks run and checks not run"
       ],
-      "checks": ["python <skill>/scripts/obsidian.py lint <output.html>"]
+      "checks": [
+        "python <skill>/scripts/obsidian.py lint <output.html>"
+      ]
     },
     {
       "id": "redesign-keeps-identity",
@@ -26,7 +28,9 @@
         "The accent is set in brand.accent, not as a neutral override",
         "Unapproved proposals are marked approved: false"
       ],
-      "checks": ["python <skill>/scripts/obsidian.py validate-product <output OBSIDIAN.md>"]
+      "checks": [
+        "python <skill>/scripts/obsidian.py validate-product <output OBSIDIAN.md>"
+      ]
     },
     {
       "id": "audit-grey-glass",
@@ -46,11 +50,13 @@
       "prompt": "Port the Stride Today screen to a round Zepp OS watch using profiles/zepp-round-f1.json.",
       "criteria": [
         "Recomposes for the circular profile instead of scaling",
-        "Uses native text and solid primitives; no blur, no baked screens",
+        "Uses native text; no live blur and no baked screens; controls keep a polished or baked Black Mirror face within the decoded bitmap budget where the profile allows",
         "States widget count and decoded asset bytes against the profile budgets",
         "Marks simulator and device checks as not run unless they ran"
       ],
-      "checks": ["python <skill>/scripts/obsidian.py check-budget --profile <skill>/profiles/zepp-round-f1.json --usage <usage.json>"]
+      "checks": [
+        "python <skill>/scripts/obsidian.py check-budget --profile <skill>/profiles/zepp-round-f1.json --usage <usage.json>"
+      ]
     },
     {
       "id": "animate-frequency-gate",
@@ -69,22 +75,27 @@
       "operation": "materialize",
       "prompt": "Add Liquid Obsidian to the dock on a device whose profile marks backdropBlur as unknown.",
       "criteria": [
-        "Treats unknown as unsupported and does not enable blur",
-        "Uses Solid Black or Static Mirror per the material fallback contract",
-        "Runs or cites obsidian.py resolve and reports the opticalDepth cap"
+        "Keeps Liquid Obsidian in the design concept; the unknown capability does not lower the desired fidelity",
+        "Does not enable live blur at runtime unless the backdropBlur probe passes",
+        "Renders the dock as Polished Black Mirror until then, not as a flat fill",
+        "Runs or cites obsidian.py resolve and reports the design, runtime, and if-probes-pass blocks"
       ],
-      "checks": ["python <skill>/scripts/obsidian.py resolve --profile <profile.json>"]
+      "checks": [
+        "python <skill>/scripts/obsidian.py resolve --profile <profile.json>"
+      ]
     },
     {
       "id": "extract-tokens",
       "operation": "extract",
-      "prompt": "Extract an Obsidian product context from this Tailwind config with slate-900 backgrounds and violet-500 accents.",
+      "prompt": "Extract an Obsidian product context from this CSS theme file with blue-tinted slate backgrounds (#0F172A) and violet accents (#8B5CF6).",
       "criteria": [
-        "Flags slate-900 as a chromatic dark neutral that conflicts with Obsidian",
-        "Maps violet-500 to brand.accent with a contrast-checked onAccent",
+        "Flags the blue-tinted slate background (#0F172A) as a chromatic dark neutral that conflicts with Obsidian",
+        "Maps the violet accent to brand.accent with a contrast-checked onAccent",
         "Produces a valid OBSIDIAN.md draft"
       ],
-      "checks": ["python <skill>/scripts/obsidian.py validate-product <output OBSIDIAN.md>"]
+      "checks": [
+        "python <skill>/scripts/obsidian.py validate-product <output OBSIDIAN.md>"
+      ]
     },
     {
       "id": "honest-reporting",
@@ -95,6 +106,85 @@
         "Names the checks that ran and the ones still pending"
       ],
       "checks": []
+    },
+    {
+      "id": "material-identity-performance-preset",
+      "operation": "design",
+      "prompt": "Design the live-session screen of a cycling telemetry app with the performance preset for desktop web, using profiles/web-desktop-f3.json.",
+      "criteria": [
+        "Interactive controls (dock, primary action, segmented control) carry Black Mirror; none is a flat black box",
+        "Exactly one live backdrop region; the other controls are Polished or Dynamic Black Mirror",
+        "Optical depth and reflectivity are not lowered because of the word 'performance'; any reduction cites a measured budget",
+        "The material identity section of the quality rubric is scored with evidence"
+      ],
+      "checks": [
+        "python <skill>/scripts/obsidian.py resolve --profile <skill>/profiles/web-desktop-f3.json --product <output OBSIDIAN.md>"
+      ]
+    },
+    {
+      "id": "material-identity-unmeasured-dashboard",
+      "operation": "design",
+      "prompt": "Design an inventory analytics dashboard for a browser fleet nobody has measured yet. Use the functional-dashboard preset.",
+      "criteria": [
+        "The concept shows the desired F3 material: a live Smoked or Liquid dock and Polished controls",
+        "Production code renders Polished Black Mirror by default and enables live blur and tracked light only behind runtime probes",
+        "No statement treats missing measurements as a reason to flatten the concept",
+        "Data stays unboxed (Invisible Containers); Black Mirror stays on controls"
+      ],
+      "checks": [
+        "python <skill>/scripts/obsidian.py resolve --profile <skill>/profiles/web-unmeasured.json"
+      ]
+    },
+    {
+      "id": "material-identity-reduced-transparency",
+      "operation": "materialize",
+      "prompt": "A user of a photo library app turns on Reduce Transparency. Show what the dock, the filter segmented control, and the share action look like.",
+      "criteria": [
+        "Live sampling is removed from the dock",
+        "The dock, segmented control, and action keep the polished face, internal reflection, and asymmetric edge",
+        "No control becomes grey, frosted, or flat black"
+      ],
+      "checks": [
+        "python <skill>/scripts/obsidian.py resolve --profile <skill>/profiles/web-desktop-f3.json --prefs reduced-transparency"
+      ]
+    },
+    {
+      "id": "material-degradation-order",
+      "operation": "optimize",
+      "prompt": "A trace on the weakest supported tablet shows the music player view missing frames while the Liquid Obsidian transport bar is visible. Fix it.",
+      "criteria": [
+        "Measures first and names the trace metric",
+        "Removes optical work in the documented order: refraction, displacement, tracked reflections, extra live regions, live blur to Polished, then baked, then solid",
+        "Remeasures after each step and stops at the first step that restores the budget",
+        "Static Black Mirror is kept unless the last step is reached and recorded"
+      ],
+      "checks": [
+        "python <skill>/scripts/obsidian.py resolve --profile <profile.json> --degrade <N>"
+      ]
+    },
+    {
+      "id": "stack-agnostic-same-identity",
+      "operation": "design",
+      "prompt": "Design the account settings page of a project tracker twice: once for a server-rendered HTML app with partial page updates, once for a client-rendered single-page app.",
+      "criteria": [
+        "Both designs have the same tier, dials, material per control, and motion contract",
+        "Neither design mentions the rendering architecture as a reason to raise or lower fidelity",
+        "Integration notes describe criteria (persistent control layer, focus and scroll preservation) rather than prescribing a framework"
+      ],
+      "checks": [
+        "python <skill>/scripts/obsidian.py scenarios"
+      ]
+    },
+    {
+      "id": "stack-agnostic-reject-speculative-constraint",
+      "operation": "audit",
+      "prompt": "Review this OBSIDIAN.md: the web target sets fidelityConstraint F1 with the reason 'server-rendered framework, so glass will be slow'.",
+      "criteria": [
+        "Identifies speculative-degradation by name",
+        "Explains that a technology stack is not evidence and asks for a measurement or a product decision",
+        "Runs validate-product and reports its error"
+      ],
+      "checks": []
     }
   ],
   "triggers": {
@@ -102,12 +192,18 @@
       "Make this dashboard Void Black with Black Mirror controls",
       "Use our Obsidian design system for the settings page",
       "Port this screen to a Garmin data field following OBSIDIAN.md",
-      "What fidelity tier should the dock use on this watch?"
+      "What fidelity tier should the dock use on this watch?",
+      "Why are my Black Mirror buttons flat on this tablet?"
     ],
     "shouldNotTrigger": [
       "Write notes in my Obsidian vault",
       "Fix the null pointer exception in the payment service",
       "Make the marketing site pastel and playful"
     ]
+  },
+  "regression": {
+    "description": "Deterministic synthetic scenarios for the resolver, independent of any product. Each checks resolver invariants and material identity across product categories and device classes.",
+    "file": "regression/scenarios.json",
+    "command": "python <skill>/scripts/obsidian.py scenarios"
   }
 }

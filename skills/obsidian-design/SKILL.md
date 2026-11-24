@@ -5,14 +5,14 @@ description: Apply the Obsidian Design System to design, redesign, audit, polish
 
 # Obsidian Design System
 
-Obsidian is a dark, editorial, capability-adaptive design system. It is a framework, not a theme: identity is fixed, product context and capability decide how much of it a target renders.
+Obsidian is a dark, editorial, capability-adaptive design system with a premium optical material, Black Mirror, on its interactive controls. Identity is fixed; verified capability decides how each target renders it. Optimize the implementation, not the design ambition. Obsidian never prescribes or penalizes an implementation technology: the same request yields the same identity whether server-rendered, client-rendered, or native.
 
 Work within the user's requested scope and the product's existing conventions. Preserve working routes, data, states, and controls unless the task changes them.
 
 ## Start every task
 
 1. **Product context.** Read the project's `OBSIDIAN.md` if it exists and validate it: `python <skill>/scripts/obsidian.py validate-product OBSIDIAN.md`. If it does not exist and the task is larger than a single component, draft one from [assets/OBSIDIAN.template.md](assets/OBSIDIAN.template.md) using [Product context](references/PRODUCT_CONTEXT.md). Ask at most three questions; infer and record the rest.
-2. **Target.** For each target, find or write a capability profile ([schema](schemas/capability-profile.schema.json), [examples](profiles/)). Resolve the tier and dials: `python <skill>/scripts/obsidian.py resolve --profile P [--product OBSIDIAN.md] [--prefs reduced-motion]`. No profile means F0.
+2. **Target.** For each target, find or write a capability profile ([schema](schemas/capability-profile.schema.json), [examples](profiles/)). Resolve desired, effective, and fallback fidelity, dials, and a material technique per control: `python <skill>/scripts/obsidian.py resolve --profile P [--product OBSIDIAN.md] [--prefs reduced-motion]`. Design the concept at the desired fidelity. Missing measurements never lower the concept; start from a documented profile such as [web-unmeasured](profiles/web-unmeasured.json) and gate unknown capabilities behind runtime probes.
 3. **Operation.** Pick the operation below and follow its playbook.
 4. **Verify.** Run the [verification loop](references/VERIFICATION.md) and report each result as verified, unverified, or blocked.
 
@@ -27,9 +27,9 @@ Full text, normative terms, and precedence: [CONSTITUTION.md](CONSTITUTION.md).
 3. Color communicates meaning: accent, semantic, and data color are separate; meaning survives without hue.
 4. Typography establishes hierarchy: one obvious primary per view; Fixel Display, Fixel Text, IBM Plex Mono.
 5. Motion explains interaction: immediate, interruptible, never delays data; no perpetual decoration.
-6. Capability determines fidelity: F0–F3 from verified capability, never from a platform name; unknown is unsupported.
-7. Performance takes precedence over spectacle.
-8. Simplicity preserves identity: space groups before containers do (Invisible Containers).
+6. Capability determines rendered fidelity: from verified capability, never from a platform or technology name; unknown is off at runtime until verified or probed, and never lowers the design.
+7. Performance shapes the implementation, not the ambition: degrade live optics in order; static Black Mirror before flat black.
+8. Simplicity preserves identity: space groups before containers do; one live optical region, any number of static mirror controls.
 9. Accessibility and functional correctness are mandatory.
 10. Verification requires evidence.
 
@@ -75,10 +75,10 @@ Contracts with anatomy, tokens, states, motion, accessibility, and an F0–F3 ta
 | --- | --- |
 | Hierarchy, color, type, geometry | [Visual identity](references/VISUAL_IDENTITY.md), [Composition](references/COMPOSITION.md), [Design definition](references/DESIGN_DEFINITION.md), [tokens](tokens/obsidian.tokens.json) |
 | Dials and presets | [Design dials](references/DESIGN_DIALS.md), [dial-presets.json](tokens/dial-presets.json) |
-| Glass, reflection, refraction | [Materials](references/MATERIALS.md), [Optical engine](references/OPTICAL_ENGINE.md) |
+| Black Mirror, glass, reflection, refraction | [Materials](references/MATERIALS.md), [Material recipes](references/MATERIAL_RECIPES.md), [Optical engine](references/OPTICAL_ENGINE.md), [visual references](assets/visual-references/README.md) |
 | Motion | [Motion](references/MOTION.md), [Interaction](references/INTERACTION.md) |
 | Tiers, budgets, layout | [Adaptive fidelity](references/ADAPTIVE_FIDELITY.md), [Performance](references/PERFORMANCE.md), [Layout profiles](references/LAYOUT_PROFILES.md) |
-| Web, PWA, Rails/Hotwire | [Web](references/WEB.md) |
+| Web, PWA | [Web](references/WEB.md) |
 | iOS, Android, desktop, cross-platform | [Native](references/NATIVE.md) |
 | Watch, band, embedded, LVGL | [Wearables](references/WEARABLES.md), [Zepp OS](references/ZEPP_OS.md), [Garmin Connect IQ](references/GARMIN_CONNECT_IQ.md) |
 | Review and scoring | [Anti-patterns](references/ANTI_PATTERNS.md), [Quality rubric](references/QUALITY_RUBRIC.md), [Accessibility](references/ACCESSIBILITY.md), [Design review](references/DESIGN_REVIEW.md) |
@@ -86,7 +86,7 @@ Contracts with anatomy, tokens, states, motion, accessibility, and an F0–F3 ta
 
 ## Dials
 
-Seven dials, 0–10: composition variance, motion intensity, information density, optical depth, reflectivity, color intensity, typography emphasis. Default preset: 6, 7, 5, 7, 7, 3, 7. The product picks a preset in `OBSIDIAN.md`; tier, missing capability, user preferences, color mode, and layout profile only lower values. `resolve` reports every cap it applied.
+Eight dials, 0–10: composition variance, motion intensity, information density, material presence, optical depth, reflectivity, color intensity, typography emphasis. Default preset: 6, 7, 5, 7, 7, 7, 3, 7. Presets set ambition only; resource limits come from capability and measured budgets. Material presence decides which controls carry Black Mirror; missing blur or dynamic reflection changes the technique, not the dial. `resolve` reports every cap it applied.
 
 ## Tokens
 
@@ -98,7 +98,8 @@ Seven dials, 0–10: composition variance, motion intensity, information density
 python <skill>/scripts/obsidian.py validate                 # tokens, schemas, profiles, presets, generated files
 python <skill>/scripts/obsidian.py validate-product OBSIDIAN.md
 python <skill>/scripts/obsidian.py validate-profile profile.json
-python <skill>/scripts/obsidian.py resolve --profile profile.json [--product OBSIDIAN.md] [--prefs a,b] [--json]
+python <skill>/scripts/obsidian.py resolve --profile profile.json [--product OBSIDIAN.md] [--prefs a,b] [--degrade N] [--json]
+python <skill>/scripts/obsidian.py scenarios                # synthetic regression scenarios and resolver invariants
 python <skill>/scripts/obsidian.py check-budget --profile profile.json --usage usage.json
 python <skill>/scripts/obsidian.py lint page.html styles.css  # heuristic anti-pattern checks
 python <skill>/scripts/obsidian.py contrast color.text.secondary color.surface.raised
@@ -110,7 +111,7 @@ python <skill>/scripts/obsidian.py check-docs
 
 ## Examples
 
-[examples/](examples/README.md): a web F3 reference with data-rich and content-rich views and Hotwire notes, native SwiftUI and Compose snippets, and a constrained wearable F0/F1 implementation. Each states what was and was not verified.
+[examples/](examples/README.md): a web F3 reference with data-rich and content-rich views and every tier switchable, native SwiftUI and Compose snippets, and a constrained wearable F0/F1 implementation. Each states what was and was not verified.
 
 ## Honest reporting
 

@@ -32,7 +32,7 @@ Group by proximity, alignment, and type before adding a boundary. A container mu
 | Separate list items | 1 px divider `color.line.divider` or spacing | — | Boxed rows |
 | Separate regions | A larger gap or a tonal step (`#000` → `#080808`) | — | Borders on every side |
 | Show an interactive object | The object itself is the hit target, with hover/press feedback | The object is a single clickable thing (a product, a track) | Nested interactive elements inside a card |
-| Float a control layer | Black Mirror or Solid Black | The layer floats above scrolling content | Glass on content |
+| Float a control layer | Black Mirror (smoked for the live region, polished otherwise) | The layer floats above scrolling content | Glass on content |
 
 Rules:
 

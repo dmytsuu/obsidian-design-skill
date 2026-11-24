@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "2.1.0",
+  "description": "Synthetic, product-neutral regression scenarios for fidelity resolution and material identity. Run: python scripts/obsidian.py scenarios. Each scenario resolves a capability profile with a product shorthand, checks every resolver invariant, then checks its assertions. Paths index the resolve output (see references/ADAPTIVE_FIDELITY.md).",
+  "scenarios": [
+    {
+      "id": "telemetry-performance-capable-web",
+      "intent": "A performance preset on a capable target keeps a fully expressive Black Mirror; resource limits come from capability, not the preset.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Cycling telemetry console", "preset": "performance", "colorMode": "functional" },
+      "assert": [
+        { "path": "fidelity.effective", "op": "eq", "value": "F3" },
+        { "path": "runtime.material.roles.navigationDock.technique", "op": "eq", "value": "liquid-obsidian" },
+        { "path": "runtime.material.roles.primaryAction.technique", "op": "in", "value": ["dynamic-mirror", "polished-mirror"] },
+        { "path": "runtime.material.techniques", "op": "notContains", "value": "solid-black" },
+        { "path": "runtime.material.properties.staticReflectivity", "op": "gte", "value": 6 },
+        { "path": "runtime.material.properties.opticalDepth", "op": "gte", "value": 6 },
+        { "path": "runtime.dials.materialPresence", "op": "gte", "value": 7 }
+      ]
+    },
+    {
+      "id": "analytics-dashboard-unmeasured-device",
+      "intent": "Missing device measurements never lower the concept. Runtime renders static polish now and the live tier once probes pass.",
+      "profile": "profiles/web-unmeasured.json",
+      "product": { "name": "Logistics analytics dashboard", "preset": "functional-dashboard", "colorMode": "functional" },
+      "assert": [
+        { "path": "fidelity.desired", "op": "eq", "value": "F3" },
+        { "path": "design.tier", "op": "eq", "value": "F3" },
+        { "path": "design.material.roles.navigationDock.liveSampling", "op": "eq", "value": true },
+        { "path": "fidelity.effective", "op": "eq", "value": "F2" },
+        { "path": "fidelity.conditional", "op": "eq", "value": "F3" },
+        { "path": "runtime.material.techniques", "op": "eq", "value": ["polished-mirror"] },
+        { "path": "ifProbesPass.material.roles.navigationDock.liveSampling", "op": "eq", "value": true },
+        { "path": "ifProbesPass.probes", "op": "contains", "value": "backdropBlur" },
+        { "path": "runtime.dials.opticalDepth", "op": "gte", "value": 6 }
+      ]
+    },
+    {
+      "id": "media-library-mobile-no-live-budget",
+      "intent": "A phone without a live blur budget renders polished Black Mirror controls, not flat black, and keeps full optical depth.",
+      "profile": "profiles/android-phone-f2.json",
+      "product": { "name": "Podcast and video library", "preset": "content-focused", "colorMode": "stealth" },
+      "assert": [
+        { "path": "fidelity.effective", "op": "eq", "value": "F2" },
+        { "path": "runtime.material.techniques", "op": "eq", "value": ["polished-mirror"] },
+        { "path": "runtime.material.properties.backdropSampling.regions", "op": "eq", "value": 0 },
+        { "path": "runtime.dials.opticalDepth", "op": "eq", "value": 6 },
+        { "path": "runtime.material.roles", "op": "contains", "value": "navigationDock" }
+      ]
+    },
+    {
+      "id": "reading-app-reduced-transparency",
+      "intent": "Reduced transparency removes live sampling only. Static depth and polish stay.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Long-form reading app", "preset": "premium-editorial" },
+      "prefs": ["reduced-transparency"],
+      "assert": [
+        { "path": "runtime.material.properties.backdropSampling.regions", "op": "eq", "value": 0 },
+        { "path": "runtime.material.techniques", "op": "notContains", "value": "solid-black" },
+        { "path": "runtime.material.techniques", "op": "notContains", "value": "smoked-mirror" },
+        { "path": "runtime.material.properties.staticReflectivity", "op": "gte", "value": 8 },
+        { "path": "runtime.material.properties.opticalDepth", "op": "gte", "value": 8 }
+      ]
+    },
+    {
+      "id": "reduced-motion-keeps-static-reflection",
+      "intent": "Reduced motion turns off tracked reflections and displacement, never the static edge.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Calendar and scheduling", "preset": "default" },
+      "prefs": ["reduced-motion"],
+      "assert": [
+        { "path": "runtime.material.properties.dynamicReflectivity", "op": "eq", "value": false },
+        { "path": "runtime.material.roles.navigationDock.technique", "op": "eq", "value": "smoked-mirror" },
+        { "path": "runtime.material.roles.primaryAction.technique", "op": "eq", "value": "polished-mirror" },
+        { "path": "runtime.material.properties.staticReflectivity", "op": "eq", "value": 7 }
+      ]
+    },
+    {
+      "id": "increased-contrast-boundary",
+      "intent": "Increased contrast makes surfaces opaque and requires a visible boundary while keeping the polished face.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Banking statements viewer", "preset": "stealth" },
+      "prefs": ["increased-contrast"],
+      "assert": [
+        { "path": "runtime.material.properties.boundary", "op": "eq", "value": "required" },
+        { "path": "runtime.material.properties.backdropSampling.regions", "op": "eq", "value": 0 },
+        { "path": "runtime.material.techniques", "op": "eq", "value": ["polished-mirror"] },
+        { "path": "runtime.dials.reflectivity", "op": "lte", "value": 4 }
+      ]
+    },
+    {
+      "id": "forced-colors-system",
+      "intent": "Forced colors hands every control to system colors; roles stay so structure stays.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Public-sector forms portal", "preset": "functional-dashboard" },
+      "prefs": ["forced-colors"],
+      "assert": [
+        { "path": "runtime.material.techniques", "op": "eq", "value": ["system-colors"] },
+        { "path": "runtime.material.properties.boundary", "op": "eq", "value": "required" }
+      ]
+    },
+    {
+      "id": "round-wearable-baked-mirror",
+      "intent": "A round wearable without gradients keeps the Black Mirror as a baked asset within its decoded-bitmap budget.",
+      "profile": "profiles/zepp-round-f1.json",
+      "product": { "name": "Swim lap counter", "preset": "wearable" },
+      "assert": [
+        { "path": "fidelity.effective", "op": "eq", "value": "F1" },
+        { "path": "runtime.material.roles.primaryAction.technique", "op": "in", "value": ["polished-mirror", "baked-mirror"] },
+        { "path": "runtime.material.techniques", "op": "notContains", "value": "solid-black" },
+        { "path": "runtime.dials.compositionVariance", "op": "lte", "value": 3 }
+      ]
+    },
+    {
+      "id": "mip-datafield-solid-justified",
+      "intent": "Solid rendering appears only when the verified tier is F0, and the reasons say why.",
+      "profile": "profiles/garmin-mip-datafield-f0.json",
+      "product": { "name": "Trail run data field", "preset": "constrained-embedded" },
+      "assert": [
+        { "path": "fidelity.effective", "op": "eq", "value": "F0" },
+        { "path": "fidelity.desired", "op": "eq", "value": "F3" },
+        { "path": "design.material.techniques", "op": "notContains", "value": "solid-black" },
+        { "path": "runtime.material.techniques", "op": "allIn", "value": ["solid-black"] },
+        { "path": "tierReasons", "op": "ne", "value": [] }
+      ]
+    },
+    {
+      "id": "pressure-step-5-static-polish",
+      "intent": "Measured pressure follows the ladder: after live blur is replaced, controls are static polished, never flat.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Retail checkout", "preset": "default" },
+      "degrade": 5,
+      "assert": [
+        { "path": "runtime.material.degradation", "op": "eq", "value": ["refraction", "dynamicBackdropDisplacement", "trackedReflections", "reduceLiveRegions", "liveBlurToStaticPolished"] },
+        { "path": "runtime.material.techniques", "op": "eq", "value": ["polished-mirror"] },
+        { "path": "runtime.material.properties.staticReflectivity", "op": "eq", "value": 7 }
+      ]
+    },
+    {
+      "id": "pressure-step-3-keeps-live-sampling",
+      "intent": "Turning off tracked reflections keeps the live region and its static edge.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Music production timeline", "preset": "default" },
+      "degrade": 3,
+      "assert": [
+        { "path": "runtime.material.roles.navigationDock.technique", "op": "eq", "value": "smoked-mirror" },
+        { "path": "runtime.material.properties.backdropSampling.regions", "op": "eq", "value": 1 },
+        { "path": "runtime.material.properties.dynamicReflectivity", "op": "eq", "value": false }
+      ]
+    },
+    {
+      "id": "high-presence-one-live-many-static",
+      "intent": "Many Black Mirror controls coexist; only one samples the backdrop.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Photo editing workspace", "preset": "premium-editorial", "dials": { "materialPresence": 9 } },
+      "assert": [
+        { "path": "runtime.material.properties.backdropSampling.regions", "op": "eq", "value": 1 },
+        { "path": "runtime.material.roles.sheetControl.technique", "op": "in", "value": ["dynamic-mirror", "polished-mirror"] },
+        { "path": "runtime.material.roles.segmentedControl.technique", "op": "in", "value": ["dynamic-mirror", "polished-mirror"] },
+        { "path": "runtime.material.roles.floatingToolbar.liveSampling", "op": "eq", "value": false }
+      ]
+    },
+    {
+      "id": "stack-server-rendered",
+      "intent": "Baseline for the stack-agnostic pair.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Project tracker", "preset": "functional-dashboard", "stack": "server-rendered HTML with partial page updates" },
+      "assert": [
+        { "path": "runtime.material.roles.navigationDock.technique", "op": "eq", "value": "liquid-obsidian" }
+      ]
+    },
+    {
+      "id": "stack-client-rendered",
+      "intent": "The same request built as a client-rendered single-page app resolves identically.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Project tracker", "preset": "functional-dashboard", "stack": "client-rendered single-page application" },
+      "sameAs": "stack-server-rendered"
+    },
+    {
+      "id": "stack-native-unknown",
+      "intent": "An unspecified stack also resolves identically.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "Project tracker", "preset": "functional-dashboard", "stack": null },
+      "sameAs": "stack-server-rendered"
+    },
+    {
+      "id": "measured-constraint-keeps-polish",
+      "intent": "A measured product constraint lowers the runtime tier but the static mirror remains.",
+      "profile": "profiles/web-desktop-f3.json",
+      "product": { "name": "In-store kiosk catalogue", "preset": "default", "fidelityConstraint": { "tier": "F1", "reason": "Measured: kiosk GPU drops below 50 fps with any live blur region." } },
+      "assert": [
+        { "path": "fidelity.effective", "op": "eq", "value": "F1" },
+        { "path": "fidelity.desired", "op": "eq", "value": "F3" },
+        { "path": "runtime.material.techniques", "op": "eq", "value": ["polished-mirror"] }
+      ]
+    },
+    {
+      "id": "narrow-band-f0",
+      "intent": "A narrow fitness band at F0 uses solid controls and a required boundary.",
+      "profile": "profiles/band-narrow-f0.json",
+      "product": { "name": "Sleep tracker band", "preset": "wearable" },
+      "assert": [
+        { "path": "fidelity.effective", "op": "eq", "value": "F0" },
+        { "path": "runtime.material.properties.boundary", "op": "eq", "value": "required" },
+        { "path": "design.material.techniques", "op": "notContains", "value": "solid-black" }
+      ]
+    }
+  ]
+}

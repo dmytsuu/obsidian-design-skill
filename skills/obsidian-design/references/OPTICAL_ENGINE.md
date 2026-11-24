@@ -1,6 +1,6 @@
 # Optical engine · Liquid Obsidian
 
-Liquid Obsidian is the F3 optical extension of [Black Mirror](MATERIALS.md#black-mirror). Every capability here is optional. The component MUST be complete and correct with all of them disabled.
+Liquid Obsidian is the F3 optical extension of [Black Mirror](MATERIALS.md#black-mirror). Every live capability here is optional. The component MUST be complete and correct with all of them disabled, and with them disabled it still renders the static Polished Black Mirror wherever gradients or a baked asset are available. Recipes: [Material recipes](MATERIAL_RECIPES.md).
 
 ## Reference layer model
 
@@ -19,18 +19,20 @@ Layer 6 always sits above the optical plane in hit testing and in paint order. R
 
 ## Capability ladder
 
-Each step requires the previous one, its own verified capability flags, budget, and preference checks. Stop at the first failure and use the fallback.
+Each step requires the previous one, its own verified capability flags, budget, and preference checks. Stop at the first failure and use the fallback. O1 is the identity floor for every interactive control from F1 up; only O2 and above are budgeted as live work.
 
 | Step | Effect | Requires | Fallback |
 | --- | --- | --- | --- |
 | O0 | Solid Black face, label, focus | `solidFills` | — |
-| O1 | Static asymmetric edge (Static Mirror) | `gradients` or a budgeted baked asset | O0 |
-| O2 | Smoked tint + backdrop blur | `transparency`, `backdropBlur`, `maxLiveBlurRegions ≥ 1`, no reduced transparency | O1 |
+| O1 | Polished Black Mirror: gradient face, internal reflection, asymmetric key and counter edge | `gradients` or a budgeted baked asset | O0 |
+| O2 | Smoked tint + backdrop blur on the live region | `transparency`, `backdropBlur`, a live region slot (initial budget 1), no reduced transparency or increased contrast | O1 |
 | O3 | Responsive specular: highlight follows pointer or gesture, settles at rest | `dynamicReflections`, fine pointer or direct touch, no reduced motion | O2 with static edge |
 | O4 | Rim refraction in a band of 8–16 px at the edge | `refraction`, measured frame budget, small surface area | O3 |
 | O5 | Shape morph between states (capsule ↔ panel) | `shapeMorph`, `interruptibleMotion` | Crossfade or instant swap |
 
-O4 and O5 are reserved for one focal control per view, such as a Mirror Dock or a Morph Capsule.
+O2 applies to the live region only (one per view by default). O3 MAY apply to every mirror control, because only the hovered or touched control repaints its edge. O4 and O5 are reserved for one focal control per view, such as a Mirror Dock or a Morph Capsule.
+
+Under measured pressure, step down in the [material degradation order](ADAPTIVE_FIDELITY.md#material-degradation-order): O4 off, displacement off, O3 off, fewer O2 regions, O2 to O1, O1 to a baked O1 asset, and only then O0.
 
 ## Web implementation
 
@@ -97,9 +99,9 @@ A WebGL backend MAY render glass over video or large media at F3 when profiling 
 | Platform | Approach | Check |
 | --- | --- | --- |
 | Apple (iOS/iPadOS/macOS with system glass APIs) | Use the system glass effect on the control layer with a black tint and grouped containers. Verify that the result keeps the Black Mirror face dark over light content; increase tint or use a solid surface if it greys. | Availability check against the installed SDK. Reduce Transparency and Increase Contrast paths. |
-| Android (Compose) | No system backdrop material. Default to Static Mirror (gradient edge on solid black). Live blur requires a verified library or `RenderEffect` on a captured layer; measure on the weakest device. | Frame time trace, API level. |
+| Android | No system backdrop material. Default to Polished Black Mirror (O1) on every control. Live blur needs verified `RenderEffect` blur on a captured layer or an equivalent; measure on the weakest device before assigning a live region. | Frame time trace, API level. |
 | Windows | Mica or Acrylic only where the dark result stays near-black; otherwise solid. | Contrast and focus under high contrast mode. |
-| Wearables and embedded | O0–O1 only. Optional baked edge asset within budget. | Decoded memory, redraw time. |
+| Wearables and embedded | O1 where gradients or a baked asset fit the budget; O0 otherwise. | Decoded memory, redraw time. |
 
 ## Acceptance
 
@@ -107,3 +109,4 @@ A WebGL backend MAY render glass over video or large media at F3 when profiling 
 - Over the brightest expected content, label contrast passes 4.5:1 at the least favorable sample point, or the surface switches to opaque.
 - At rest for 1 s, no optical property changes (no idle repaint).
 - With all optical steps disabled, the component behaves identically.
+- With live steps (O2 and above) disabled on an F1+ target, the control still shows the O1 polished face, key edge, and counter edge.

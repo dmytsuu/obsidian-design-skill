@@ -26,7 +26,7 @@ Shell (material surface) → destination items (link, label, optional icon) → 
 Fixel Text 14–16 px, weight 500 idle, 650 current. Sentence case. Labels always visible on wide and portrait; icon-only only on landscape-compact with accessible names.
 
 ## Material
-F3: Liquid Obsidian shell with responsive specular. F2: Smoked Glass. F1: Solid Black `#101010`. F0: native tab bar or solid list. Current item face stays near-black (`#101010` max).
+F3: Liquid Obsidian shell with responsive specular. F2: Smoked Black Mirror when it holds the live region, otherwise Polished. F1: Polished or Baked Black Mirror. F0: native tab bar or solid list. Current item face stays near-black (`#101010` max).
 
 ## Interaction
 Links, not buttons. Current destination set from the real route. Activation navigates; Back returns with scroll and focus restored. The dock never captures gestures meant for content scrolling.
@@ -62,12 +62,12 @@ One live blur region. No idle repaint. Specular updates ≤1 per frame and stop 
 | Tier | Implementation |
 | --- | --- |
 | F0 | Native tab bar or a solid list of links with a check mark for current |
-| F1 | Solid Black shell, static current mark, no blur |
+| F1 | Polished Black Mirror shell (gradient face, static edge), static current mark, no blur |
 | F2 | Smoked Glass shell, static asymmetric edge, sliding mark |
 | F3 | Liquid Obsidian shell, responsive specular, optional scroll-linked compaction |
 
 ## Platforms
-Web: [dock CSS](../references/MATERIALS.md#web-reference--smoked-glass-dock). iOS: system tab bar with glass on the control layer where it stays dark; otherwise solid. Android: Navigation Bar with Obsidian theme or floating toolbar. Hotwire: `data-turbo-permanent` shell.
+Web: [dock CSS](../references/MATERIALS.md#web-reference--smoked-glass-dock). iOS: system tab bar with glass on the control layer where it stays dark; otherwise solid. Android: Navigation Bar with Obsidian theme or floating toolbar. Keep the shell persistent across page or view changes so its state and focus survive navigation, whatever the rendering architecture.
 
 ## Acceptance
 - Current destination identifiable without color and announced as current.

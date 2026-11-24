@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
@@ -21,6 +22,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -39,7 +43,8 @@ fun SessionCapsule(state: RunState, elapsed: String, onChange: (RunState) -> Uni
     val reduceMotion = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     val morphMs = if (reduceMotion) 0 else ObsidianTokens.motionMorph
 
-    // F2: solid #101010 face; Compose has no backdrop blur before API 31 RenderEffect, so the dock stays solid here.
+    // F2 Polished Black Mirror: the illustrative Android profile has no verified backdrop blur, so this control
+    // uses the static polished face, internal reflection, and asymmetric edge. No live sampling is needed.
     AnimatedContent(
         targetState = state == RunState.Idle,
         transitionSpec = {
@@ -53,7 +58,7 @@ fun SessionCapsule(state: RunState, elapsed: String, onChange: (RunState) -> Uni
                 onClick = { onChange(RunState.Running) },
                 modifier = Modifier
                     .heightIn(min = 56.dp)
-                    .background(ObsidianTokens.colorSurfaceRaised, RoundedCornerShape(ObsidianTokens.radiusControl)),
+                    .polishedMirror(RoundedCornerShape(ObsidianTokens.radiusControl)),
             ) {
                 Text("Start run", color = ObsidianTokens.colorTextStrong, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
             }
@@ -61,7 +66,7 @@ fun SessionCapsule(state: RunState, elapsed: String, onChange: (RunState) -> Uni
             Row(
                 modifier = Modifier
                     .heightIn(min = 56.dp)
-                    .background(ObsidianTokens.colorSurfaceRaised, RoundedCornerShape(50))
+                    .polishedMirror(RoundedCornerShape(50))
                     .padding(start = 20.dp, end = 4.dp)
                     .semantics { contentDescription = "Run in progress" },
                 verticalAlignment = Alignment.CenterVertically,
@@ -84,3 +89,28 @@ fun SessionCapsule(state: RunState, elapsed: String, onChange: (RunState) -> Uni
         }
     }
 }
+
+// Polished Black Mirror: #101010 -> #030303 face, soft internal reflection, 1 dp asymmetric edge
+// (key at the upper-left, faint counter edge at the lower-right).
+fun Modifier.polishedMirror(shape: Shape): Modifier = this
+    .background(
+        Brush.verticalGradient(listOf(ObsidianTokens.materialBlackMirrorPolishedFaceTop, ObsidianTokens.materialBlackMirrorPolishedFaceBottom)),
+        shape,
+    )
+    .background(
+        Brush.verticalGradient(
+            0f to Color.White.copy(alpha = ObsidianTokens.materialBlackMirrorInternalReflection),
+            0.42f to Color.Transparent,
+        ),
+        shape,
+    )
+    .border(
+        ObsidianTokens.materialBlackMirrorEdgeThickness,
+        Brush.linearGradient(
+            0f to Color.White.copy(alpha = ObsidianTokens.materialBlackMirrorEdgePeak),
+            0.36f to Color.White.copy(alpha = 0.04f),
+            0.65f to Color.White.copy(alpha = 0.025f),
+            1f to Color.White.copy(alpha = ObsidianTokens.materialBlackMirrorEdgeCounterPeak),
+        ),
+        shape,
+    )

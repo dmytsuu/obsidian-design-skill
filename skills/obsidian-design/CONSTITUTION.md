@@ -6,6 +6,17 @@
 
 This file sets the identity that every Obsidian surface shares and the order in which conflicting instructions resolve. Product configuration, dials, platform guides, and external skills operate inside it. They MUST NOT silently replace it.
 
+Obsidian is not a flat black UI system with optional glass. It is a premium optical material language whose implementation adapts responsibly to accessibility, capability, and verified performance limits. **Optimize the implementation, not the design ambition.**
+
+## Design drives implementation
+
+Obsidian defines appearance, material, interaction, motion, function, accessibility, capability, fallback, and acceptance criteria. It does not prescribe a framework, language, state management approach, DOM reconciliation strategy, or navigation library, and no implementation technology may lower fidelity or ambition.
+
+- The same request MUST produce the same visual identity whether it is server-rendered, client-rendered, or native.
+- The name of a technology, framework, operating system, or architecture is not evidence of insufficient performance. Only verified capability, measured budgets, user preferences, and runtime measurement lower what renders.
+- Platform techniques (view transitions, native animation APIs, shaders, vector graphics, backdrop filters, system materials) are documented as non-exclusive ways to meet the criteria, never as requirements.
+- Concepts show the desired fidelity. Production renders the verified tier and keeps a defined fallback. Missing measurements never reduce the concept.
+
 ## Normative terms
 
 | Term | Meaning |
@@ -22,9 +33,9 @@ This file sets the identity that every Obsidian surface shares and the order in 
 3. **Color communicates meaning.** Brand accent, semantic state, and data color are separate roles. Color MUST NOT tint neutral surfaces without a documented accessibility or platform reason. Essential meaning MUST survive without hue.
 4. **Typography establishes hierarchy.** Every view has one obvious primary value, object, or action, set by scale, weight, and position (Precision Editorial). Fixel Display, Fixel Text, and IBM Plex Mono are the default voice. Custom fonts MUST NOT block deployment to a target that cannot render them.
 5. **Motion explains interaction.** Motion answers a cause: input, a change of place, or a change of state. It is immediate, interruptible, and never delays data or input (Precision Fluidity). Perpetual decorative motion MUST NOT appear.
-6. **Capability determines fidelity.** F0–F3 is chosen from verified capability, preferences, and measured budgets, never from a platform name or OS version. Unknown means unsupported. Every tier carries the same meaning, actions, and data.
-7. **Performance takes precedence over spectacle.** An effect that misses its budget is removed before anything essential degrades.
-8. **Simplicity preserves identity.** Space and alignment group information before any container does (Invisible Containers). One focal material, one dominant movement, and one accent per view are the defaults.
+6. **Capability determines rendered fidelity.** The effective F0–F3 tier is chosen from verified capability, preferences, and measured budgets, never from a platform name, OS version, or implementation technology. Unknown is off at runtime until verified, including by a runtime probe; it never lowers the desired design. Every tier carries the same meaning, actions, and data.
+7. **Performance shapes the implementation, not the ambition.** An effect that misses its measured budget is replaced by its cheaper equivalent, in the [degradation order](references/ADAPTIVE_FIDELITY.md#material-degradation-order), before anything essential degrades. Static Black Mirror comes before flat black.
+8. **Simplicity preserves identity.** Space and alignment group information before any container does (Invisible Containers). One live optical region, one dominant movement, and one accent per view are the defaults; static Black Mirror controls coexist freely.
 9. **Accessibility and functional correctness are mandatory.** Platform accessibility requirements and WCAG 2.2 AA on the web override visual fidelity. A design that looks right and behaves wrong fails.
 10. **Verification requires evidence.** A claim of rendering, interaction, accessibility, or performance quality names the check that produced it. Unexecuted checks are reported as unverified.
 
@@ -35,7 +46,7 @@ This file sets the identity that every Obsidian surface shares and the order in 
 | Void Black | Pure achromatic black canvas | [Visual identity](references/VISUAL_IDENTITY.md) |
 | Precision Editorial | Typographic hierarchy, asymmetry, editorial composition | [Composition](references/COMPOSITION.md) |
 | Color as Information | Color reserved for accent, state, data, and content | [Visual identity](references/VISUAL_IDENTITY.md) |
-| Black Mirror | Deep polished black surface with local reflections | [Materials](references/MATERIALS.md) |
+| Black Mirror | Signature material of interactive controls: deep polished black with local reflections | [Materials](references/MATERIALS.md), [Material recipes](references/MATERIAL_RECIPES.md) |
 | Liquid Obsidian | F3 optical extension of Black Mirror | [Optical engine](references/OPTICAL_ENGINE.md) |
 | Precision Fluidity | Immediate, physical, interruptible, meaningful motion | [Motion](references/MOTION.md) |
 | Adaptive Fidelity | F0 Core, F1 Lite, F2 Standard, F3 Ultra | [Adaptive fidelity](references/ADAPTIVE_FIDELITY.md) |

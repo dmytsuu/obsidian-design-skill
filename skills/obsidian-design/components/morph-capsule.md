@@ -23,7 +23,7 @@ Collapsed: pill, min 44 px tall, anchored to a safe edge (bottom above the dock 
 Label Fixel Text 14–15 px; elapsed time IBM Plex Mono or tabular Fixel Text.
 
 ## Material
-F3 Liquid Obsidian with shape morph; F2 Smoked or Polished Black with crossfade; F1/F0 solid native screen or dialog.
+F3 Liquid Obsidian with shape morph; F2 Smoked or Polished Black Mirror with crossfade; F1 Polished capsule with instant expansion; F0 native screen or dialog.
 
 ## Interaction
 State machine is authoritative: `idle → starting → active ⇄ paused → stopping → done | error`. The capsule reflects confirmed state only; provisional states show pending. Expand and collapse are reversible mid-transition.
@@ -59,7 +59,7 @@ Elapsed updates once per second, only the text node. Morph uses transform/clip-p
 | Tier | Implementation |
 | --- | --- |
 | F0 | Native screen or dialog with Start, Pause/Resume, Stop, and time |
-| F1 | Solid capsule, instant expand to a solid panel |
+| F1 | Polished Black Mirror capsule, instant expand to an opaque panel with polished controls |
 | F2 | Smoked capsule, crossfade expansion |
 | F3 | Liquid Obsidian capsule morphing into the panel |
 

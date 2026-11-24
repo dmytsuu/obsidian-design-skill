@@ -35,7 +35,7 @@ Primary actions that are never more than one step away: <list>.
 
 ```json obsidian-config
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
   "product": {
     "name": "Example Tracker",
     "purpose": null,
@@ -53,7 +53,7 @@ Primary actions that are never more than one step away: <list>.
       "platform": "web",
       "appType": "webApp",
       "layoutProfile": "wide",
-      "maxFidelity": "F3",
+      "desiredFidelity": "F3",
       "profile": null,
       "stack": null
     }
