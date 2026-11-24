@@ -157,10 +157,14 @@ export declare const tokens: {
       readonly tint: string;
       readonly opaqueFallback: string;
       readonly faceMax: string;
+      readonly polishedFaceTop: string;
+      readonly polishedFaceBottom: string;
       readonly smokedOpacity: number;
       readonly polishedOpacity: number;
       readonly surfaceHighlight: number;
       readonly edgePeak: number;
+      readonly edgeCounterPeak: number;
+      readonly internalReflection: number;
       readonly edgeThickness: number;
       readonly backdropBlur: number;
       readonly lightAngle: number;

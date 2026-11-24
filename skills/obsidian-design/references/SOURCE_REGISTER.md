@@ -108,7 +108,7 @@ Verification levels: **read** = source files or docs read directly · **partial*
 
 - **Findings.** Base UI dialog: focus moves in on open, Tab loops, Esc requests close, `initialFocus` and `finalFocus` props, `data-starting-style` and `data-ending-style` for enter/exit. React Aria: `data-pressed` behaves like `:active` but clears when the pointer drags off, hover is not applied on touch, focus is contained in overlays and restored on close. Motion: springs take stiffness/damping/mass or duration/bounce. `MotionConfig reducedMotion="user"` disables transform and layout animation but keeps opacity and color. GSAP lists `gsap.matchMedia()` under accessibility. Rive runtimes offer state machines and semantics for screen readers.
 - **Adopted.** Framework-independent contracts in [Interaction](INTERACTION.md): press, cancel on drag-off, no hover on touch, focus containment and restoration, enter/exit attributes, reduced-motion behavior that keeps opacity cues.
-- **Not adopted as dependencies.** None is required. Motion and GSAP stay optional for justified choreography. Rive MAY drive an F3 illustrative asset only with a static F0 equivalent.
+- **Not adopted as dependencies.** None is required. No library is recommended or required; these entries record where findings came from. Rive MAY drive an F3 illustrative asset only with a static F0 equivalent.
 
 ## Native and constrained platforms
 

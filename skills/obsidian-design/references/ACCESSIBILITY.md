@@ -8,7 +8,7 @@ Web implementations MUST meet WCAG 2.2 AA. Native and constrained platforms MUST
 | --- | --- |
 | Text contrast | At least 4.5:1 for ordinary text and 3:1 for WCAG large text. Large text is at least 18 pt regular or 14 pt bold, approximately 24 or 18.67 CSS px. Use the required ratios without rounding up. |
 | Non-text contrast | At least 3:1 for visual information needed to identify controls, their states, and meaningful graphics against adjacent colors, subject to WCAG exceptions. |
-| Glass | Measure the actual composite at the least favorable position behind text, icons, states, and focus. Test light content, media, scrolling, and overlays at rest and during movement. Raise opacity, add an opaque underlay, or select Solid Black when a state fails. |
+| Glass | Measure the actual composite at the least favorable position behind text, icons, states, and focus. Test light content, media, scrolling, and overlays at rest and during movement. Raise opacity, add an opaque underlay, or select the opaque Polished Black Mirror when a state fails. |
 | Focus | Show a clear indicator on every keyboard or rotary path. Obsidian targets at least 3:1 against relevant adjacent colors. A 2 CSS px outline with a gap is one option. Use a tested underline, bar, or equivalent independent cue where full outlines conflict with the product. Ensure focused controls remain visible around fixed docks, sheets, and scrolling areas. |
 | Targets | Obsidian targets 44 × 44 CSS px for interactive web controls and 44 × 44 pt on Apple mobile or 48 × 48 dp on Android. For WCAG AA, apply the 24 × 24 CSS px criterion with applicable spacing or other exceptions. For watches use the device's physical dimensions and native guidance. |
 | Color and motion cues | Communicate status, selection, and live data with text, icons, shape, pattern, position, or other redundant means. |
@@ -30,8 +30,8 @@ Disabled components have WCAG contrast exceptions. Reasons, status, and instruct
 | Preference or situation | Required behavior |
 | --- | --- |
 | Reduced motion | Apply `prefers-reduced-motion` on web and platform settings on native. Bypass spatial route motion, morphs, parallax, reactive light motion, and decorative interpolation. Preserve instant state feedback. A brief opacity cue MAY be used when it remains comfortable and useful. |
-| Reduced transparency | Honor supported system settings and provide a solid surface mode when platform signals are unavailable or user control is needed. On web use `prefers-reduced-transparency` where supported, plus a product-level opaque setting. |
-| Higher contrast or forced colors | Disable decorative overlays and use contrast-tested solid or system surfaces. Preserve independent focus and current selection. |
+| Reduced transparency | Honor supported system settings and provide an opaque (Polished Black Mirror) surface mode when platform signals are unavailable or user control is needed. Removing transparency does not remove the static edge or face gradient. On web use `prefers-reduced-transparency` where supported, plus a product-level opaque setting. |
+| Higher contrast or forced colors | Higher contrast: opaque faces with a visible `color.line.controlBoundary` boundary. Forced colors: system surfaces. Disable decorative overlays in both. Preserve independent focus and current selection. |
 | Touch-only or unavailable haptics | Keep all actions and status via visible controls and labels. Haptics MAY reinforce a meaningful result. |
 | Auto-updating content | Keep critical data truthful. Provide pause, stop, hide, or update control where WCAG requires it and the update is not essential. Honor user control and avoid flashing content. |
 

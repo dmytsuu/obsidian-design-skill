@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
   "targetId": "android-phone-f2",
   "platform": "android",
   "appType": "mobileApp",
@@ -54,57 +54,57 @@
     "solidFills": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "nativeText": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "nativeWidgets": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "bitmaps": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "customFonts": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "variableFonts": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "vectorDrawing": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "gradients": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "transparency": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "clipping": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "canvasRendering": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "backdropBlur": {
       "state": "unsupported"
@@ -118,32 +118,32 @@
     "animation": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "interruptibleMotion": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "sharedTransitions": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "shapeMorph": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "haptics": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "systemAccessibility": {
       "state": "verified",
       "method": "platform-docs",
-      "evidence": "Compose + Material3 on the minimum supported API level"
+      "evidence": "Platform UI toolkit on the minimum supported API level"
     },
     "alwaysOnDisplay": {
       "state": "unsupported"

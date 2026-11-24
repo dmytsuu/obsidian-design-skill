@@ -15,4 +15,14 @@ cd <skill>
 python -m unittest discover -s tests
 ```
 
-Status: the unit tests run in this repository. The behavioral tasks are specified but have not been run against an agent.
+## Synthetic regression scenarios
+
+[regression/scenarios.json](regression/scenarios.json) holds product-neutral scenarios (telemetry, analytics, media, reading, scheduling, banking, public forms, wearables, kiosks, and more) across every capability profile. Each resolves a profile with a product shorthand, checks every resolver invariant, and then checks its own assertions:
+
+```sh
+python <skill>/scripts/obsidian.py scenarios
+```
+
+They guard against classes of failure, not one application: flat controls on capable targets, presets used as resource limits, live sampling or tracked light without verified capability, degradation out of order, and identity that changes with the implementation stack. Add a scenario whenever a new class of failure is found.
+
+Status: the unit tests and the regression scenarios run in this repository. The behavioral tasks are specified but have not been run against an agent.

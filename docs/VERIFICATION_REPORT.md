@@ -1,4 +1,4 @@
-# Verification report — 2.0.0
+# Verification report — 2.1.0
 
 Date: 2026-11-24. Environment: Windows 11, Python 3.10, Node 24, Chromium-based browser pane. No Swift, Kotlin, Java, Dart, C compiler, TypeScript compiler, Zeus CLI, Connect IQ SDK, or physical device was available.
 
@@ -8,22 +8,19 @@ Every status below is one of: **verified** (the check ran and passed), **impleme
 
 | Check | Command or method | Result |
 | --- | --- | --- |
-| Tokens, schemas, profiles, presets, template, generated files | `python scripts/obsidian.py validate` | 10 of 10 sections pass |
-| Links, anchors, SKILL.md limits, contract structure, token paths in docs | `python scripts/obsidian.py check-docs` | Pass, 59 Markdown files; SKILL.md body 114 lines |
-| Unit tests for the tool | `python -m unittest discover -s tests` | 30 tests pass |
-| Stdlib schema validator agrees with a reference implementation | 4,014 mutated profile and product documents checked by the repo validator and `jsonschema` 4.26 (Draft 2020-12) | 0 disagreements |
-| Generated JavaScript | `node --check` and a dynamic `import()` of `obsidian.tokens.js` and `obsidian.zepp.js` | Pass; values read back correctly |
-| Wearable page syntax | `node --check examples/wearable-f0/zepp/page.js` | Pass |
-| Heuristic lint | `obsidian.py lint` on both example pages and `obsidian.css` | No findings |
-| Wearable budget | `obsidian.py check-budget` with the illustrative Zepp profile | 4 of 12 widgets, 0 bitmap bytes |
-| Tier resolution | `obsidian.py resolve` on all five profiles, and on the web profile with reduced motion and reduced transparency | F3, F2, F1, F0, F0 as expected; caps reported |
-| Web example render | Screenshots at 1280 × 860 (Today, Journal, F0 forced, sheet open) and 375 × 812 (Today) | Layout as designed; no horizontal overflow at 375 px |
-| Web example material | Computed styles at F3 | Blur 16 px, smoked alpha 0.68, static edge present, polished gradient `#101010 → #030303` |
-| Web example interaction | Pointer hover, Start/Pause/Resume/End, dock navigation, sheet with Escape | Specular attaches; timer freezes while paused; focus moves to Pause then back to Start; sheet traps focus and returns it to the opener |
-| Selected + keyboard focus | Tab to the current dock item; screenshot | 2 px white ring plus the compact selection mark; face stays black |
-| Preference rules parse | CSSOM inspection | Reduced motion, reduced transparency, increased contrast, and forced colors blocks parse |
+| Tokens, schemas, profiles, presets, template, generated files | `python scripts/obsidian.py validate` | 11 of 11 sections pass (110 tokens, six profiles) |
+| Links, anchors, SKILL.md limits, contract structure, token paths, framework guard | `python scripts/obsidian.py check-docs` | Pass, 61 Markdown files; SKILL.md body 115 lines |
+| Unit tests for the tool | `python -m unittest discover -s tests` | 45 tests pass |
+| Resolver invariants across every profile × preset × 7 preference sets × degradation steps 0–7 | `test_invariants_hold_everywhere` | No violations |
+| Synthetic regression scenarios | `python scripts/obsidian.py scenarios` | 17 of 17 pass; an injected wrong assertion, a stack-dependent preset, and a stack-based constraint reason were each reported as failures |
+| Generated JavaScript | `node --check` on the extracted web example script | Pass |
+| Heuristic lint | `obsidian.py lint` on the web example and `obsidian.css` | No findings |
+| Web example material at F1 | Computed styles in Chromium | Dock and action use the polished gradient `#101010 → #030303` with the 6% reflection band; edge pseudo-element displayed; no backdrop filter |
+| Web example live regions at F3 | Computed styles in Chromium | Exactly one element (`.dock`) has a backdrop filter |
+| Segmented control and switch | DOM interaction in Chromium | Segmented control switches pace and split times and updates `aria-pressed`; switch toggles `aria-checked` and is named by its label |
+| Visual references | Local headless Chromium at device scale factor 1, cropped to 640 × 360 | Seven PNGs; sampled polished face `#090909` mid, `#030303` bottom; smoked over black `#000000`; incorrect grey glass `#9DA3A3` |
 
-The validator also caught a real defect during development: two material tokens without `$type`. It was fixed in the source.
+During 2.1.0 the first visual references exposed that 68% smoke over near-white media lifts the face to grey. The recipe now raises the tint to 85% over bright content and switches to the polished face beyond that; the references were regenerated.
 
 ## Deliverables
 
@@ -43,12 +40,14 @@ The validator also caught a real defect during development: two material tokens 
 | Generated Swift, Kotlin, Monkey C, C header | Implemented, not verified | No compilers |
 | DESIGN.md | Implemented, not verified | Structure follows the alpha spec; `npx @google/design.md lint` needs a package download that was not approved |
 | Dart and QML token outputs | Deferred | No toolchain to verify; add when a Flutter or Qt target exists |
-| Validators and resolver | Verified | Unit tests and cross-check |
+| Validators and resolver | Verified | Unit tests, invariants, synthetic scenarios. The 2.0 cross-check against `jsonschema` was not rerun for 2.1.0 schemas |
 | Heuristic lint | Verified on fixtures | Precision on real-world code unknown |
 | Web F3 example | Verified in Chromium, partly | See its README for the unverified rows |
-| Native mobile example | Implemented, not verified | Not compiled |
+| Native mobile example | Implemented, not verified | Not compiled; the 2.1.0 polished-mirror code in Swift and Kotlin is unverified |
 | Wearable example | Implemented, partly verified | Syntax and budget only; no simulator or device |
-| Behavioral evals | Specified, not implemented | Tasks written; not run against an agent |
+| Behavioral evals | Specified, not implemented | 14 tasks written; not run against an agent |
+| Material recipes and visual references | Verified (rendered) | Chromium only; Fixel and IBM Plex Mono not bundled; rim refraction shown as a static approximation |
+| Technology agnosticism | Verified (static) | `check-docs` framework guard; stack-variant scenarios produce identical resolver output |
 | O4 rim refraction, WebGL path | Specified, not implemented | Documented in the optical engine; no reference code |
 | SARIF output, CI workflow, golden screenshots | Deferred | Not needed to use the skill |
 | Pattern search index (from the UI/UX Pro Max research) | Deferred | The component contracts and references cover current needs |
@@ -57,8 +56,8 @@ The validator also caught a real defect during development: two material tokens 
 ## Limitations
 
 - All five capability profiles are illustrative. None is release evidence.
-- Animation timing was not measured: the browser pane was hidden, so frames were throttled and view-transition callbacks waited for frames.
-- Preferences were not emulated at runtime; only their rules were checked.
+- Animation timing was not measured: the browser pane was hidden, so frames were throttled and view-transition callbacks waited for frames. For the same reason, 2.1.0 screenshots of the sheet and Plan view were taken mid-transition; their behavior was checked through the DOM instead.
+- Preferences were not emulated at runtime; only their rules were checked. The 2.1.0 reduced-transparency and increased-contrast rules were not rendered.
 - Only Chromium was used. Safari, Firefox, VoiceOver, TalkBack, NVDA, and JAWS were not tested.
 - Fixel and IBM Plex Mono are not bundled; rendered screenshots use system fallbacks.
 - `lint` is heuristic. It cannot judge composition, hierarchy, or copy.

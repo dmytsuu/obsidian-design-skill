@@ -1,139 +1,513 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://obsidian.design/schemas/capability-profile/2.0.0",
+  "$id": "https://obsidian.design/schemas/capability-profile/2.1.0",
   "title": "Obsidian capability profile",
   "description": "Verified rendering, input and platform capabilities plus approved resource budgets for one product target. Every capability is verified, unsupported, or unknown; only verified enables an enhancement.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "targetId", "platform", "appType", "model", "osVersion", "maxFidelity", "layoutProfile", "display", "inputs", "capabilities", "budgets", "evidence"],
+  "required": [
+    "schemaVersion",
+    "targetId",
+    "platform",
+    "appType",
+    "model",
+    "osVersion",
+    "maxFidelity",
+    "layoutProfile",
+    "display",
+    "inputs",
+    "capabilities",
+    "budgets",
+    "evidence"
+  ],
   "properties": {
-    "schemaVersion": { "const": "2.0.0" },
-    "targetId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-    "platform": { "enum": ["web", "android", "ios", "ipados", "windows", "macos", "linux", "wear-os", "watchos", "zepp-os", "garmin-connect-iq", "embedded", "other"] },
-    "appType": { "enum": ["webApp", "mobileApp", "desktopApp", "deviceApp", "watchFace", "glance", "dataField", "widget", "embeddedUi", "other"] },
-    "model": { "$ref": "#/$defs/nonblank" },
-    "osVersion": { "$ref": "#/$defs/nonblank" },
-    "apiLevel": { "type": "string", "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){0,2}$", "description": "Platform API level, e.g. Android 34 or Zepp 3.0." },
-    "maxFidelity": { "enum": ["F0", "F1", "F2", "F3"], "description": "Product-approved ceiling. Not evidence of capability." },
-    "layoutProfile": { "enum": ["wide", "portrait", "compact-square", "circular", "narrow-band", "landscape-compact", "glance", "always-on", "embedded"] },
-    "illustrative": { "type": "boolean", "description": "True for examples. Resolver output for an illustrative profile is never release evidence." },
-    "display": { "$ref": "#/$defs/display" },
+    "schemaVersion": {
+      "const": "2.1.0"
+    },
+    "targetId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "platform": {
+      "enum": [
+        "web",
+        "android",
+        "ios",
+        "ipados",
+        "windows",
+        "macos",
+        "linux",
+        "wear-os",
+        "watchos",
+        "zepp-os",
+        "garmin-connect-iq",
+        "embedded",
+        "other"
+      ]
+    },
+    "appType": {
+      "enum": [
+        "webApp",
+        "mobileApp",
+        "desktopApp",
+        "deviceApp",
+        "watchFace",
+        "glance",
+        "dataField",
+        "widget",
+        "embeddedUi",
+        "other"
+      ]
+    },
+    "model": {
+      "$ref": "#/$defs/nonblank"
+    },
+    "osVersion": {
+      "$ref": "#/$defs/nonblank"
+    },
+    "apiLevel": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){0,2}$",
+      "description": "Platform API level, e.g. Android 34 or Zepp 3.0."
+    },
+    "maxFidelity": {
+      "enum": [
+        "F0",
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "description": "Product-approved ceiling. Not evidence of capability."
+    },
+    "layoutProfile": {
+      "enum": [
+        "wide",
+        "portrait",
+        "compact-square",
+        "circular",
+        "narrow-band",
+        "landscape-compact",
+        "glance",
+        "always-on",
+        "embedded"
+      ]
+    },
+    "illustrative": {
+      "type": "boolean",
+      "description": "True for examples. Resolver output for an illustrative profile is never release evidence."
+    },
+    "display": {
+      "$ref": "#/$defs/display"
+    },
     "inputs": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["touch", "pointer", "keyboard", "rotary", "crown", "hardwareButtons", "assistiveSwitch"],
+      "required": [
+        "touch",
+        "pointer",
+        "keyboard",
+        "rotary",
+        "crown",
+        "hardwareButtons",
+        "assistiveSwitch"
+      ],
       "properties": {
-        "touch": { "$ref": "#/$defs/capability" },
-        "pointer": { "$ref": "#/$defs/capability" },
-        "keyboard": { "$ref": "#/$defs/capability" },
-        "rotary": { "$ref": "#/$defs/capability" },
-        "crown": { "$ref": "#/$defs/capability" },
-        "hardwareButtons": { "$ref": "#/$defs/capability" },
-        "assistiveSwitch": { "$ref": "#/$defs/capability" }
+        "touch": {
+          "$ref": "#/$defs/capability"
+        },
+        "pointer": {
+          "$ref": "#/$defs/capability"
+        },
+        "keyboard": {
+          "$ref": "#/$defs/capability"
+        },
+        "rotary": {
+          "$ref": "#/$defs/capability"
+        },
+        "crown": {
+          "$ref": "#/$defs/capability"
+        },
+        "hardwareButtons": {
+          "$ref": "#/$defs/capability"
+        },
+        "assistiveSwitch": {
+          "$ref": "#/$defs/capability"
+        }
       }
     },
     "capabilities": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "solidFills", "nativeText", "nativeWidgets", "bitmaps", "customFonts", "variableFonts", "vectorDrawing",
-        "gradients", "transparency", "clipping", "canvasRendering", "backdropBlur", "dynamicReflections", "refraction",
-        "animation", "interruptibleMotion", "sharedTransitions", "shapeMorph", "haptics",
-        "systemAccessibility", "alwaysOnDisplay", "backgroundExecution"
+        "solidFills",
+        "nativeText",
+        "nativeWidgets",
+        "bitmaps",
+        "customFonts",
+        "variableFonts",
+        "vectorDrawing",
+        "gradients",
+        "transparency",
+        "clipping",
+        "canvasRendering",
+        "backdropBlur",
+        "dynamicReflections",
+        "refraction",
+        "animation",
+        "interruptibleMotion",
+        "sharedTransitions",
+        "shapeMorph",
+        "haptics",
+        "systemAccessibility",
+        "alwaysOnDisplay",
+        "backgroundExecution"
       ],
       "properties": {
-        "solidFills": { "$ref": "#/$defs/capability" },
-        "nativeText": { "$ref": "#/$defs/capability" },
-        "nativeWidgets": { "$ref": "#/$defs/capability" },
-        "bitmaps": { "$ref": "#/$defs/capability" },
-        "customFonts": { "$ref": "#/$defs/capability" },
-        "variableFonts": { "$ref": "#/$defs/capability" },
-        "vectorDrawing": { "$ref": "#/$defs/capability" },
-        "gradients": { "$ref": "#/$defs/capability" },
-        "transparency": { "$ref": "#/$defs/capability" },
-        "clipping": { "$ref": "#/$defs/capability" },
-        "canvasRendering": { "$ref": "#/$defs/capability" },
-        "backdropBlur": { "$ref": "#/$defs/capability" },
-        "dynamicReflections": { "$ref": "#/$defs/capability" },
-        "refraction": { "$ref": "#/$defs/capability" },
-        "animation": { "$ref": "#/$defs/capability" },
-        "interruptibleMotion": { "$ref": "#/$defs/capability" },
-        "sharedTransitions": { "$ref": "#/$defs/capability" },
-        "shapeMorph": { "$ref": "#/$defs/capability" },
-        "haptics": { "$ref": "#/$defs/capability" },
-        "systemAccessibility": { "$ref": "#/$defs/capability" },
-        "alwaysOnDisplay": { "$ref": "#/$defs/capability" },
-        "backgroundExecution": { "$ref": "#/$defs/capability" }
+        "solidFills": {
+          "$ref": "#/$defs/capability"
+        },
+        "nativeText": {
+          "$ref": "#/$defs/capability"
+        },
+        "nativeWidgets": {
+          "$ref": "#/$defs/capability"
+        },
+        "bitmaps": {
+          "$ref": "#/$defs/capability"
+        },
+        "customFonts": {
+          "$ref": "#/$defs/capability"
+        },
+        "variableFonts": {
+          "$ref": "#/$defs/capability"
+        },
+        "vectorDrawing": {
+          "$ref": "#/$defs/capability"
+        },
+        "gradients": {
+          "$ref": "#/$defs/capability"
+        },
+        "transparency": {
+          "$ref": "#/$defs/capability"
+        },
+        "clipping": {
+          "$ref": "#/$defs/capability"
+        },
+        "canvasRendering": {
+          "$ref": "#/$defs/capability"
+        },
+        "backdropBlur": {
+          "$ref": "#/$defs/capability"
+        },
+        "dynamicReflections": {
+          "$ref": "#/$defs/capability"
+        },
+        "refraction": {
+          "$ref": "#/$defs/capability"
+        },
+        "animation": {
+          "$ref": "#/$defs/capability"
+        },
+        "interruptibleMotion": {
+          "$ref": "#/$defs/capability"
+        },
+        "sharedTransitions": {
+          "$ref": "#/$defs/capability"
+        },
+        "shapeMorph": {
+          "$ref": "#/$defs/capability"
+        },
+        "haptics": {
+          "$ref": "#/$defs/capability"
+        },
+        "systemAccessibility": {
+          "$ref": "#/$defs/capability"
+        },
+        "alwaysOnDisplay": {
+          "$ref": "#/$defs/capability"
+        },
+        "backgroundExecution": {
+          "$ref": "#/$defs/capability"
+        }
       }
     },
     "glyphCoverage": {
       "type": "object",
       "description": "Script or character set → capability, for the fonts actually shipped. Example keys: latin, cyrillic, ukrainian, greek, arabic, hebrew, cjk, tabularDigits.",
-      "additionalProperties": { "$ref": "#/$defs/capability" }
+      "additionalProperties": {
+        "$ref": "#/$defs/capability"
+      }
     },
     "budgets": {
       "type": "object",
       "additionalProperties": false,
       "description": "Device-specific ceilings. null means not established, which never authorizes a cost-bearing enhancement.",
-      "required": ["maxLiveBlurRegions", "maxNativeWidgets", "maxActiveElements", "maxAssetStorageBytes", "maxDecodedBitmapBytes", "maxFontStorageBytes", "maxPeakMemoryBytes", "maxConcurrentAnimations", "maxFrameTimeMs", "maxRedrawTimeMs", "maxStartupMs"],
+      "required": [
+        "maxLiveBlurRegions",
+        "maxNativeWidgets",
+        "maxActiveElements",
+        "maxAssetStorageBytes",
+        "maxDecodedBitmapBytes",
+        "maxFontStorageBytes",
+        "maxPeakMemoryBytes",
+        "maxConcurrentAnimations",
+        "maxFrameTimeMs",
+        "maxRedrawTimeMs",
+        "maxStartupMs"
+      ],
       "properties": {
-        "maxLiveBlurRegions": { "$ref": "#/$defs/count" },
-        "maxNativeWidgets": { "$ref": "#/$defs/count" },
-        "maxActiveElements": { "$ref": "#/$defs/count" },
-        "maxAssetStorageBytes": { "$ref": "#/$defs/count" },
-        "maxDecodedBitmapBytes": { "$ref": "#/$defs/count" },
-        "maxFontStorageBytes": { "$ref": "#/$defs/count" },
-        "maxGlyphCacheBytes": { "$ref": "#/$defs/count" },
-        "maxRuntimeMemoryBytes": { "$ref": "#/$defs/count" },
-        "maxPeakMemoryBytes": { "$ref": "#/$defs/count" },
-        "maxRenderOpsPerFrame": { "$ref": "#/$defs/count" },
-        "maxConcurrentAnimations": { "$ref": "#/$defs/count" },
-        "maxFrameTimeMs": { "$ref": "#/$defs/ms" },
-        "maxRedrawTimeMs": { "$ref": "#/$defs/ms" },
-        "maxStartupMs": { "$ref": "#/$defs/ms" },
-        "backgroundActivity": { "enum": ["none", "limited", "allowed", null] },
-        "batteryNotes": { "type": ["string", "null"] },
-        "budgetEvidence": { "type": ["string", "null"] }
+        "maxLiveBlurRegions": {
+          "$ref": "#/$defs/count"
+        },
+        "maxNativeWidgets": {
+          "$ref": "#/$defs/count"
+        },
+        "maxActiveElements": {
+          "$ref": "#/$defs/count"
+        },
+        "maxAssetStorageBytes": {
+          "$ref": "#/$defs/count"
+        },
+        "maxDecodedBitmapBytes": {
+          "$ref": "#/$defs/count"
+        },
+        "maxFontStorageBytes": {
+          "$ref": "#/$defs/count"
+        },
+        "maxGlyphCacheBytes": {
+          "$ref": "#/$defs/count"
+        },
+        "maxRuntimeMemoryBytes": {
+          "$ref": "#/$defs/count"
+        },
+        "maxPeakMemoryBytes": {
+          "$ref": "#/$defs/count"
+        },
+        "maxRenderOpsPerFrame": {
+          "$ref": "#/$defs/count"
+        },
+        "maxConcurrentAnimations": {
+          "$ref": "#/$defs/count"
+        },
+        "maxFrameTimeMs": {
+          "$ref": "#/$defs/ms"
+        },
+        "maxRedrawTimeMs": {
+          "$ref": "#/$defs/ms"
+        },
+        "maxStartupMs": {
+          "$ref": "#/$defs/ms"
+        },
+        "backgroundActivity": {
+          "enum": [
+            "none",
+            "limited",
+            "allowed",
+            null
+          ]
+        },
+        "batteryNotes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "budgetEvidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
-    "evidence": { "$ref": "#/$defs/nonblank" }
+    "evidence": {
+      "$ref": "#/$defs/nonblank"
+    }
   },
   "$defs": {
-    "nonblank": { "type": "string", "minLength": 1, "pattern": "\\S" },
-    "count": { "type": ["integer", "null"], "minimum": 0 },
-    "ms": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "nonblank": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
     "capability": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["state"],
+      "required": [
+        "state"
+      ],
       "properties": {
-        "state": { "enum": ["verified", "unsupported", "unknown"] },
-        "method": { "enum": ["runtime-probe", "device-test", "simulator", "platform-docs", "vendor-spec", "inherited"] },
-        "evidence": { "type": "string" },
-        "notes": { "type": "string" }
+        "state": {
+          "enum": [
+            "verified",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "method": {
+          "enum": [
+            "runtime-probe",
+            "device-test",
+            "simulator",
+            "platform-docs",
+            "vendor-spec",
+            "inherited"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "probe": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A runtime check that verifies this capability on each running instance. An unknown capability with a probe is enabled when the probe passes and falls back when it fails."
+        }
       },
-      "if": { "properties": { "state": { "const": "verified" } } },
-      "then": { "required": ["state", "method"] }
+      "if": {
+        "properties": {
+          "state": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "state",
+          "method"
+        ]
+      }
     },
     "display": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["shape", "technology", "widthPx", "heightPx", "colorFormat", "refreshHz"],
+      "required": [
+        "shape",
+        "technology",
+        "widthPx",
+        "heightPx",
+        "colorFormat",
+        "refreshHz"
+      ],
       "properties": {
-        "shape": { "enum": ["round", "rectangular", "roundedRect", "band", "other", "unknown"] },
-        "technology": { "enum": ["amoled", "oled", "lcd", "mip", "e-paper", "other", "unknown"] },
-        "widthPx": { "type": ["integer", "null"], "minimum": 1 },
-        "heightPx": { "type": ["integer", "null"], "minimum": 1 },
-        "colorFormat": { "enum": ["rgba8888", "rgb888", "rgb565", "palette", "grayscale", "monochrome", "unknown"] },
-        "colorDepthBits": { "type": ["integer", "null"], "minimum": 1 },
-        "paletteSize": { "type": ["integer", "null"], "minimum": 2 },
-        "refreshHz": { "type": ["number", "null"], "exclusiveMinimum": 0 },
-        "variableRefresh": { "type": ["boolean", "null"] },
-        "safeArea": { "type": ["string", "null"], "description": "Free-text or inset description of the safe region, e.g. inscribed square for round displays." }
+        "shape": {
+          "enum": [
+            "round",
+            "rectangular",
+            "roundedRect",
+            "band",
+            "other",
+            "unknown"
+          ]
+        },
+        "technology": {
+          "enum": [
+            "amoled",
+            "oled",
+            "lcd",
+            "mip",
+            "e-paper",
+            "other",
+            "unknown"
+          ]
+        },
+        "widthPx": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "heightPx": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "colorFormat": {
+          "enum": [
+            "rgba8888",
+            "rgb888",
+            "rgb565",
+            "palette",
+            "grayscale",
+            "monochrome",
+            "unknown"
+          ]
+        },
+        "colorDepthBits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "paletteSize": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 2
+        },
+        "refreshHz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "variableRefresh": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "safeArea": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Free-text or inset description of the safe region, e.g. inscribed square for round displays."
+        }
       },
-      "if": { "properties": { "widthPx": { "type": "null" } } },
-      "then": { "properties": { "heightPx": { "type": "null" } } },
-      "else": { "properties": { "heightPx": { "type": "integer" } } }
+      "if": {
+        "properties": {
+          "widthPx": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "heightPx": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "heightPx": {
+            "type": "integer"
+          }
+        }
+      }
     }
   }
 }

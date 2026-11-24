@@ -138,6 +138,7 @@ main { padding-bottom: var(--dock-clearance); view-transition-name: main; }
 .plan .today dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--ink-strong); vertical-align: middle; }
 
 /* ---------- Black Mirror material ---------- */
+/* F0: Essential Contrast. Solid face, visible boundary. */
 .mirror { position: relative; isolation: isolate; background: var(--obsidian-material-black-mirror-opaque-fallback); }
 .mirror::before, .mirror::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -146,26 +147,33 @@ main { padding-bottom: var(--dock-clearance); view-transition-name: main; }
   -webkit-mask-composite: xor; mask-composite: exclude;
 }
 .mirror::before, .mirror::after { display: none; }
+html[data-tier="F0"] .mirror { border: 1px solid var(--boundary); }
 
-/* F2 and F3: static asymmetric edge lit from the upper left (-120 deg) */
-html[data-tier="F2"] .mirror::before, html[data-tier="F3"] .mirror::before {
+/* F1+: Polished Black Mirror on every mirror control. Gradient face, internal reflection,
+   key edge at the upper left (-120 deg), faint counter edge. No blur, no script needed. */
+html:not([data-tier="F0"]) .mirror {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / var(--obsidian-material-black-mirror-internal-reflection)), transparent 42%),
+    linear-gradient(180deg, var(--obsidian-material-black-mirror-polished-face-top), var(--obsidian-material-black-mirror-polished-face-bottom));
+  box-shadow: var(--obsidian-material-black-mirror-shadow);
+}
+html:not([data-tier="F0"]) .mirror::before {
   display: block;
   background: linear-gradient(150deg,
     rgb(255 255 255 / var(--obsidian-material-black-mirror-edge-peak)) 0%,
-    rgb(255 255 255 / 0.06) 24%, transparent 46%, transparent 82%, rgb(255 255 255 / 0.04) 100%);
+    rgb(255 255 255 / 0.06) 24%, transparent 46%, transparent 82%,
+    rgb(255 255 255 / var(--obsidian-material-black-mirror-edge-counter-peak)) 100%);
 }
+
+/* F2+: the one live region samples the backdrop (Smoked). Its edge is unchanged. */
 html[data-tier="F2"] .smoked, html[data-tier="F3"] .smoked {
   background:
     linear-gradient(180deg, rgb(255 255 255 / var(--obsidian-material-black-mirror-surface-highlight)), transparent 40%),
     rgb(0 0 0 / var(--obsidian-material-black-mirror-smoked-opacity));
   -webkit-backdrop-filter: blur(var(--obsidian-material-black-mirror-backdrop-blur));
   backdrop-filter: blur(var(--obsidian-material-black-mirror-backdrop-blur));
-  box-shadow: var(--obsidian-material-black-mirror-shadow);
 }
-html[data-tier="F2"] .polished, html[data-tier="F3"] .polished {
-  background: linear-gradient(180deg, var(--obsidian-material-black-mirror-face-max), #030303);
-  box-shadow: var(--obsidian-material-black-mirror-shadow);
-}
+
 /* F3: responsive specular on the edge only, attached by JS for fine pointers */
 html[data-tier="F3"] .mirror::after {
   display: block; opacity: 0;
@@ -174,8 +182,31 @@ html[data-tier="F3"] .mirror::after {
   transition: opacity var(--obsidian-motion-micro) var(--obsidian-motion-easing-standard);
 }
 html[data-tier="F3"] .mirror.is-lit::after { opacity: 1; }
-/* F0: high-contrast solid surface with a visible boundary */
-html[data-tier="F0"] .mirror { border: 1px solid var(--boundary); }
+
+/* ---------- Segmented control and switch (static Black Mirror controls) ---------- */
+.segmented { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--obsidian-radius-pill); }
+.segmented button {
+  position: relative; min-height: 40px; min-width: 44px; padding: 0 16px; border: 0; border-radius: var(--obsidian-radius-pill);
+  font: inherit; font-size: var(--obsidian-typography-role-secondary-font-size); font-weight: 500;
+  color: var(--ink-2); background: transparent; cursor: pointer;
+  transition: color var(--obsidian-motion-micro) var(--obsidian-motion-easing-standard);
+}
+.segmented button[aria-pressed="true"] { color: var(--ink-strong); font-weight: 600; }
+.segmented button[aria-pressed="true"]::after {
+  content: ""; position: absolute; bottom: 4px; left: 50%; width: 12px; height: 2px; margin-left: -6px;
+  border-radius: var(--obsidian-radius-pill); background: var(--mark);
+}
+html[data-tier="F0"] .segmented button[aria-pressed="true"]::after { background: var(--ink-strong); }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--obsidian-color-line-divider); }
+.setting label { color: var(--ink); cursor: pointer; }
+.switch {
+  position: relative; flex: none; width: 56px; height: 32px; padding: 0; border: 0; border-radius: var(--obsidian-radius-pill); cursor: pointer;
+}
+.switch .thumb {
+  position: absolute; top: 5px; left: 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink-2);
+  transition: transform var(--obsidian-motion-quick) var(--obsidian-motion-easing-standard), background-color var(--obsidian-motion-micro) linear;
+}
+.switch[aria-checked="true"] .thumb { transform: translateX(24px); background: var(--ink-strong); }
 
 /* ---------- Control layer: Mirror Dock + session ---------- */
 .control-layer {
@@ -205,7 +236,8 @@ html[data-tier="F0"] .dock-item[aria-current="page"]::after { background: var(--
 }
 .action { height: 60px; padding: 0 28px; border-radius: var(--obsidian-radius-control); font-size: 16px; }
 .action:active, .capsule button:active { transform: scale(var(--obsidian-motion-press-scale)); }
-html[data-tier="F0"] .action:active, html[data-tier="F1"] .action:active { background: var(--pressed); transform: none; }
+html[data-tier="F0"] .action:active { background: var(--pressed); transform: none; }
+html[data-tier="F1"] .action:active { transform: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--obsidian-material-black-mirror-shadow); }
 .capsule { display: flex; align-items: center; gap: 4px; height: 60px; padding: 4px 4px 4px 20px; border-radius: var(--obsidian-radius-pill); }
 .capsule[hidden], .action[hidden] { display: none; }
 .capsule .elapsed { font-size: 20px; color: var(--ink-strong); min-width: 5ch; margin-right: 8px; }
@@ -251,12 +283,23 @@ html[data-vt="fade"]::view-transition-group(session) { animation: none; }
   html[data-tier] *, html[data-tier] *::before, html[data-tier] *::after { transition-property: opacity, color; animation: none; }
   html[data-tier] .action:active, html[data-tier] .capsule button:active { transform: none; }
 }
+/* Reduced transparency: live sampling off; the polished face and edge stay. */
 @media (prefers-reduced-transparency: reduce) {
-  html[data-tier] .smoked { background: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html:not([data-tier="F0"]) .smoked {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / var(--obsidian-material-black-mirror-internal-reflection)), transparent 42%),
+      linear-gradient(180deg, var(--obsidian-material-black-mirror-polished-face-top), var(--obsidian-material-black-mirror-polished-face-bottom));
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
 }
+/* Increased contrast: opaque polished face plus a visible boundary; tracked light off. */
 @media (prefers-contrast: more) {
-  html[data-tier] .mirror { background: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--boundary); }
-  html[data-tier] .mirror::before, html[data-tier] .mirror::after { display: none; }
+  html:not([data-tier="F0"]) .mirror {
+    background: linear-gradient(180deg, var(--obsidian-material-black-mirror-polished-face-top), var(--obsidian-material-black-mirror-polished-face-bottom));
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html[data-tier] .mirror { border: 1px solid var(--boundary); }
+  html[data-tier] .mirror::after { display: none; }
   :root { --ink-2: var(--ink); }
 }
 @media (forced-colors: active) {
@@ -378,6 +421,10 @@ html[data-vt="fade"]::view-transition-group(session) { animation: none; }
             <div><dt>Sunday</dt><dd>Recovery · 6 km</dd></div>
           </dl>
           <p class="context" style="margin-top: 12px">Next session is marked. Total 46.8 km planned, including about 6.8 km of warm-up and cool-down.</p>
+          <div class="setting">
+            <label id="cues-label" for="cues">Audio cues at each kilometre</label>
+            <button class="switch mirror polished" id="cues" type="button" role="switch" aria-checked="true" aria-labelledby="cues-label"><span class="thumb"></span></button>
+          </div>
         </div>
       </div>
     </section>
@@ -398,7 +445,7 @@ html[data-vt="fade"]::view-transition-group(session) { animation: none; }
   </nav>
   <div class="session">
     <button class="action mirror polished" id="start" type="button" data-specular>Start run</button>
-    <div class="capsule mirror smoked" id="capsule" role="group" aria-label="Run in progress" data-state="running" hidden>
+    <div class="capsule mirror polished" id="capsule" role="group" aria-label="Run in progress" data-state="running" hidden>
       <span class="elapsed mono" id="elapsed" role="timer" aria-label="Elapsed time">00:00</span>
       <button type="button" id="pause">Pause</button>
       <button type="button" id="end">End</button>
@@ -411,17 +458,21 @@ html[data-vt="fade"]::view-transition-group(session) { animation: none; }
   <div class="sheet-inner">
     <div class="sheet-head">
       <h2 id="splits-title">Splits</h2>
+      <div class="segmented mirror polished" role="group" aria-label="Show">
+        <button type="button" aria-pressed="true" data-split="pace">Pace</button>
+        <button type="button" aria-pressed="false" data-split="time">Split time</button>
+      </div>
       <button class="close" type="button" id="close-splits" aria-label="Close splits">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <dl class="rows">
-      <div><dt>Kilometre 1</dt><dd>4:58<small>/km</small></dd></div>
-      <div><dt>Kilometre 2</dt><dd>4:54<small>/km</small></dd></div>
-      <div><dt>Kilometre 3</dt><dd>4:51<small>/km</small></dd></div>
-      <div><dt>Kilometre 4</dt><dd>4:49<small>/km</small></dd></div>
-      <div><dt>Kilometre 5</dt><dd>4:47<small>/km</small></dd></div>
-      <div><dt>Last 0.9 km</dt><dd>4:52<small>/km</small></dd></div>
+      <div><dt>Kilometre 1</dt><dd data-pace="4:58" data-time="4:58">4:58<small>/km</small></dd></div>
+      <div><dt>Kilometre 2</dt><dd data-pace="4:54" data-time="4:54">4:54<small>/km</small></dd></div>
+      <div><dt>Kilometre 3</dt><dd data-pace="4:51" data-time="4:51">4:51<small>/km</small></dd></div>
+      <div><dt>Kilometre 4</dt><dd data-pace="4:49" data-time="4:49">4:49<small>/km</small></dd></div>
+      <div><dt>Kilometre 5</dt><dd data-pace="4:47" data-time="4:47">4:47<small>/km</small></dd></div>
+      <div><dt>Last 0.9 km</dt><dd data-pace="4:52" data-time="4:23">4:52<small>/km</small></dd></div>
     </dl>
   </div>
 </dialog>
@@ -435,7 +486,8 @@ html[data-vt="fade"]::view-transition-group(session) { animation: none; }
   const reducedTransparency = matchMedia("(prefers-reduced-transparency: reduce)");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
-  /* Capability probe. Unknown counts as unsupported, so the page starts at F1 (static HTML default). */
+  /* Capability probe. The static HTML default is F1: Polished Black Mirror on every control, no blur, no script.
+     Verified features raise the tier; unknown features stay off. The implementation technology never lowers it. */
   function probeTier() {
     const blur = CSS.supports("backdrop-filter", "blur(1px)") || CSS.supports("-webkit-backdrop-filter", "blur(1px)");
     const transitions = typeof document.startViewTransition === "function";
@@ -563,6 +615,21 @@ html[data-vt="fade"]::view-transition-group(session) { animation: none; }
   start.addEventListener("click", (e) => setState("running", e.detail === 0));
   pause.addEventListener("click", () => setState(state === "running" ? "paused" : "running", true));
   end.addEventListener("click", (e) => setState("idle", e.detail === 0));
+
+  /* Segmented control: pace or split time in the sheet. */
+  const segments = document.querySelectorAll("[data-split]");
+  segments.forEach((b) => b.addEventListener("click", () => {
+    segments.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("#splits dd[data-pace]").forEach((dd) => {
+      const pace = b.dataset.split === "pace";
+      dd.textContent = pace ? dd.dataset.pace : dd.dataset.time;
+      if (pace) { const unit = document.createElement("small"); unit.textContent = "/km"; dd.append(unit); }
+    });
+  }));
+
+  /* Switch */
+  const cues = document.getElementById("cues");
+  cues.addEventListener("click", () => cues.setAttribute("aria-checked", String(cues.getAttribute("aria-checked") !== "true")));
 
   /* Floating Sheet */
   const sheet = document.getElementById("splits");

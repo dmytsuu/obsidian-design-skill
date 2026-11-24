@@ -112,7 +112,7 @@ This file follows the DESIGN.md alpha format so that tools and agents that read 
 
 ## Overview
 
-Obsidian is a dark, editorial, capability-adaptive system. Content sits directly on Void Black. One value, object, or action leads each view through scale and position. Controls that float above content use Black Mirror, a deep black material lit by thin local reflections. Motion is immediate and interruptible. Every effect has a lower-tier fallback, F3 down to F0, chosen from verified capability. See [SKILL.md](SKILL.md) and [CONSTITUTION.md](CONSTITUTION.md).
+Obsidian is a dark, editorial, capability-adaptive system. Content sits directly on Void Black. One value, object, or action leads each view through scale and position. Interactive controls use Black Mirror, a deep polished black material lit by thin local reflections; it is the system's signature, not an optional effect. Motion is immediate and interruptible. Every live effect has a cheaper fallback, F3 down to F0, chosen from verified capability; static Black Mirror comes before flat black, and the implementation technology never lowers the design. See [SKILL.md](SKILL.md) and [CONSTITUTION.md](CONSTITUTION.md).
 
 ## Colors
 
@@ -133,7 +133,7 @@ Precision Editorial: one anchor per view, a scale ratio of at least 3:1 between 
 
 ## Elevation & Depth
 
-Depth comes from near-black steps and, on the control layer only, Black Mirror: Smoked Glass for docks, Polished Black for focal actions, and optional Liquid Obsidian rim refraction at F3. Over black, a mirror face stays within `#000000`–`#101010`. No outer glow; one soft black shadow. Details: [Materials](references/MATERIALS.md), [Optical engine](references/OPTICAL_ENGINE.md).
+Depth comes from near-black steps and, on interactive controls only, Black Mirror: Polished Black Mirror (gradient face, internal reflection, asymmetric edge) on every control from F1 up, Smoked Black Mirror on the one live region, and optional Liquid Obsidian with tracked light and rim refraction at F3. Over black, a mirror face stays within `#000000`–`#101010`. No outer glow; one soft black shadow. Details: [Materials](references/MATERIALS.md), [Optical engine](references/OPTICAL_ENGINE.md).
 
 ## Shapes
 

@@ -9,7 +9,7 @@ A visual enhancement MUST fit device limits without harming responsiveness, read
 | Feedback | Immediate local acknowledgement on the next available frame. Aim for p95 input-to-first-visible response within 100 ms on supported active screens. |
 | Web and native motion | Aim for p95 presented frame intervals within one refresh interval during the reference animation on a supported target. Budget approximately 16.67 ms at 60 Hz or 8.33 ms at 120 Hz. Use the actual refresh rate and report missed frames. |
 | Web responsiveness | For products with field telemetry, target p75 INP of 200 ms or better and review p75 LCP and CLS with the project's baseline. Report handheld cohorts separately where feasible. |
-| Glass | Default to one live blur region per screen or one native glass group. Keep blur area bounded. Admit additional regions only with measurement and a documented visual need. Avoid nesting. |
+| Live glass | One live backdrop region per view is the initial budget when blur is verified. Keep its area bounded. Admit additional regions only with measurement and a documented visual need. Avoid nesting. Static Black Mirror controls (gradient face and edge, no sampling) are not live regions and are not limited by this budget. |
 | Effect work | At most one scheduled optical update per presented frame. No nonessential repaint loop while idle, hidden, offscreen, or in always-on mode. |
 | Constrained views | Start with one or two primary screens and up to 12 simultaneously live widgets for a simple Zepp view where applicable. Include hidden retained widgets in the count. Lower the budget whenever measured stability calls for it. |
 | Constrained artwork | Start with one optional 9-slice or small size-specific asset on a focal control. An illustrative budget is 32 KiB packed and 96 KiB decoded all-at-once for optional visual assets. Measure actual compiler output and peak RAM. |
@@ -23,6 +23,7 @@ For a 256 × 64 asset, a single RGBA8888 buffer is 65,536 bytes. Two buffers req
 - Reuse geometry and native controls. Virtualize or recycle long lists when they need it. Coalesce high-frequency updates and avoid allocation or synchronous layout reads in input/animation loops.
 - Keep one source of truth. Stop animations, event listeners, sensor sampling, scheduled updates, and expensive graphic work when the platform hides or destroys the relevant screen. Cancel and release GPU/bitmap resources on exit or context loss.
 - On constrained wearables, use primitive fills and built-in text. Batch changes to widgets that need them. Avoid creating controls or decoding assets on each tick. Use native cadence and partial redraw only if the app type and target support it. Keep fonts and bitmaps out of the core if their memory or legibility is uncertain.
+- Under measured pressure, follow the [material degradation order](ADAPTIVE_FIDELITY.md#material-degradation-order). Remove live optics before static polish. Never pre-emptively remove effects because of the implementation technology or an unmeasured concern.
 - In low power or always-on mode, use the platform's approved minimal update path. Eliminate reactive optics and decorative movement. Test pixel coverage and static-element guidance for the actual model and watch-face type.
 
 ## Resource budgets

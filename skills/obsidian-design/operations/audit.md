@@ -14,7 +14,7 @@ Target files, URL, or build; `OBSIDIAN.md`; capability profiles.
 ## Steps
 1. **Static (machine).** `obsidian.py lint <files>`; `obsidian.py validate-product`; `obsidian.py validate-profile`; token contrast `obsidian.py contrast`.
 2. **Rendered (tool-assisted).** Screenshots at target sizes; accessibility tree; reduced motion, reduced transparency, forced colors; keyboard pass.
-3. **Judgment (human-like review).** Hierarchy, composition, material quality, motion purpose against the frequency table, copy.
+3. **Judgment (human-like review).** Hierarchy, composition, motion purpose against the frequency table, copy. Score [material identity](../references/QUALITY_RUBRIC.md#material-identity) against `obsidian.py resolve` and the [visual references](../assets/visual-references/README.md): flat controls on a capable target, or any reduction justified by technology rather than evidence, is a P1 finding (`flat-identity-loss`, `speculative-degradation`).
 4. **Platform.** Native navigation, gestures, lifecycle; capability use versus profile.
 5. Score with the rubric. Hard failures first.
 

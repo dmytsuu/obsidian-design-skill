@@ -22,7 +22,7 @@ Anchored to the trigger with 4–8 px offset; flips and shifts to stay in the vi
 Fixel Text 14–15 px. Shortcuts IBM Plex Mono 12 px secondary. Items that open further input end with an ellipsis.
 
 ## Material
-Smoked Glass at F2/F3, Solid Black overlay `#181818` at F1, native menu at F0. Only one lens open at a time; it MUST NOT sample another glass layer.
+Smoked Black Mirror at F2/F3 when it holds the view's live region, otherwise Polished Black Mirror; Polished at F1; native menu at F0. Only one lens open at a time; it MUST NOT sample another glass layer.
 
 ## Interaction
 Opens on press of the trigger (not hover alone). Dismissal per [Interaction](../references/INTERACTION.md#dismissal). Focus moves into the lens; returns to the trigger on close. Tooltips: delay on first, instant for neighbors.

@@ -152,44 +152,178 @@ class Product(Base):
         self.assertEqual(code, 1)
 
 
+PREF_SETS = [[], ["reduced-motion"], ["reduced-transparency"], ["increased-contrast"], ["forced-colors"],
+             ["reduced-motion", "reduced-transparency"], ["always-on"]]
+
+
 class Resolve(Base):
     def profile(self, name):
         return O.load_json(O.PROFILES / name)
 
+    def roles(self, r, block="runtime"):
+        return {k: v["technique"] for k, v in r[block]["material"]["roles"].items()}
+
+    def target(self, cfg, profile, **kw):
+        cfg = copy.deepcopy(cfg)
+        cfg["targets"][0].update(targetId=profile["targetId"], platform=profile["platform"], **kw)
+        return cfg
+
     def test_web_f3(self):
         r = O.resolve(self.profile("web-desktop-f3.json"), None, None, [])
-        self.assertEqual((r["tier"], r["material"]), ("F3", "smoked-black-mirror"))
-        self.assertEqual(r["caps"], [])
+        self.assertEqual(r["fidelity"]["effective"], "F3")
+        self.assertEqual(r["runtime"]["caps"], [])
+        roles = self.roles(r)
+        self.assertEqual(roles["navigationDock"], "liquid-obsidian")
+        self.assertEqual(r["runtime"]["material"]["properties"]["backdropSampling"]["regions"], 1)
+        self.assertNotIn("solid-black", roles.values())
 
-    def test_reduced_motion_and_transparency(self):
+    def test_multiple_static_controls_with_one_live_region(self):
+        r = O.resolve(self.profile("web-desktop-f3.json"), None, None, [])
+        live = [k for k, v in r["runtime"]["material"]["roles"].items() if v["liveSampling"]]
+        static = [k for k, v in self.roles(r).items() if v in ("dynamic-mirror", "polished-mirror")]
+        self.assertEqual(len(live), 1)
+        self.assertGreaterEqual(len(static), 4)
+
+    def test_reduced_transparency_keeps_static_polish(self):
         r = O.resolve(self.profile("web-desktop-f3.json"), None, None, ["reduced-motion", "reduced-transparency"])
-        self.assertEqual(r["material"], "solid-black")
-        self.assertFalse(r["enhancements"]["specular"])
-        self.assertFalse(r["enhancements"]["shapeMorph"])
-        self.assertLessEqual(r["dials"]["motionIntensity"], 2)
+        self.assertEqual(set(self.roles(r).values()), {"polished-mirror"})
+        props = r["runtime"]["material"]["properties"]
+        self.assertFalse(props["dynamicReflectivity"])
+        self.assertEqual(props["backdropSampling"]["regions"], 0)
+        self.assertGreaterEqual(props["staticReflectivity"], 6)
+        self.assertLessEqual(r["runtime"]["dials"]["motionIntensity"], 2)
 
-    def test_unknown_capability_is_unsupported(self):
+    def test_disabling_dynamic_reflection_keeps_depth(self):
+        p = self.profile("web-desktop-f3.json")
+        p["capabilities"]["dynamicReflections"] = {"state": "unsupported", "method": "platform-docs"}
+        r = O.resolve(p, None, None, [])
+        props = r["runtime"]["material"]["properties"]
+        self.assertFalse(props["dynamicReflectivity"])
+        self.assertEqual(props["opticalDepth"], 7)
+        self.assertEqual(props["staticReflectivity"], 7)
+        self.assertEqual(self.roles(r)["navigationDock"], "smoked-mirror")
+        self.assertEqual(self.roles(r)["primaryAction"], "polished-mirror")
+
+    def test_specular_requires_verified_dynamic_reflections(self):
+        p = self.profile("web-desktop-f3.json")
+        p["capabilities"]["dynamicReflections"] = {"state": "unknown"}
+        r = O.resolve(p, None, None, [])
+        for role in r["runtime"]["material"]["roles"].values():
+            self.assertFalse(role["dynamicReflection"])
+
+    def test_unknown_capability_is_unsupported_at_runtime_only(self):
         p = self.profile("web-desktop-f3.json")
         p["capabilities"]["interruptibleMotion"] = {"state": "unknown"}
         r = O.resolve(p, None, None, [])
-        self.assertEqual(r["tier"], "F2")
-        self.assertTrue(any(c["reason"] == "interruptibleMotion not verified" for c in r["caps"]))
+        self.assertEqual(r["fidelity"]["effective"], "F2")
+        self.assertEqual(r["fidelity"]["desired"], "F3")
+        self.assertEqual(r["design"]["tier"], "F3")
+        self.assertTrue(any(c["reason"] == "interruptibleMotion not verified" for c in r["runtime"]["caps"]))
+        self.assertNotIn("solid-black", self.roles(r).values())
 
-    def test_product_ceiling(self):
-        cfg = copy.deepcopy(self.cfg)
-        cfg["targets"][0].update(targetId="web-desktop-f3", maxFidelity="F1")
-        r = O.resolve(self.profile("web-desktop-f3.json"), cfg, None, [])
-        self.assertEqual(r["tier"], "F1")
+    def test_unmeasured_device_keeps_concept_and_probes(self):
+        r = O.resolve(self.profile("web-unmeasured.json"), None, None, [])
+        self.assertEqual(r["fidelity"], {"desired": "F3", "effective": "F2", "conditional": "F3", "fallback": "F1"})
+        self.assertEqual(self.roles(r, "design")["navigationDock"], "liquid-obsidian")
+        self.assertEqual(set(self.roles(r).values()), {"polished-mirror"})
+        self.assertIn("backdropBlur", r["ifProbesPass"]["probes"])
+        self.assertEqual(self.roles(r, "ifProbesPass")["navigationDock"], "liquid-obsidian")
+
+    def test_product_constraint(self):
+        p = self.profile("web-desktop-f3.json")
+        cfg = self.target(self.cfg, p, fidelityConstraint={"tier": "F1", "reason": "Measured: kiosk GPU drops frames."})
+        r = O.resolve(p, cfg, None, [])
+        self.assertEqual(r["fidelity"]["effective"], "F1")
+        self.assertEqual(set(self.roles(r).values()), {"polished-mirror"})
+
+    def test_stack_reason_rejected(self):
+        p = self.profile("web-desktop-f3.json")
+        cfg = self.target(self.cfg, p, fidelityConstraint={"tier": "F1", "reason": "Server-rendered framework app."})
+        cfg["targets"][0].pop("profile", None)
+        self.assertTrue(any("technology stack" in e for e in self.product_errors(cfg)))
+
+    def test_stack_never_changes_output(self):
+        p = self.profile("web-desktop-f3.json")
+        a = O.resolve(p, self.target(self.cfg, p, stack="server-rendered HTML"), None, [])
+        b = O.resolve(p, self.target(self.cfg, p, stack="client-side single-page app"), None, [])
+        c = O.resolve(p, self.target(self.cfg, p, stack=None), None, [])
+        self.assertEqual(a, b)
+        self.assertEqual(a, c)
+
+    def test_degradation_order(self):
+        p = self.profile("web-desktop-f3.json")
+        p["capabilities"]["refraction"] = {"state": "verified", "method": "runtime-probe"}
+        p["budgets"]["maxLiveBlurRegions"] = 2
+        cfg = self.target(self.cfg, p)
+        cfg["dials"]["values"] = {"opticalDepth": 9, "materialPresence": 9}
+        seen = []
+        for step in range(8):
+            r = O.resolve(p, cfg, None, [], step)
+            self.assertEqual(O.check_invariants(r, p, [], step), [])
+            props = r["runtime"]["material"]["properties"]
+            seen.append((props["refraction"], props["dynamicReflectivity"], props["backdropSampling"]["regions"],
+                         sorted(set(self.roles(r).values()))))
+        self.assertTrue(seen[0][0])
+        self.assertFalse(seen[1][0])
+        self.assertTrue(seen[2][1])
+        self.assertFalse(seen[3][1])
+        self.assertEqual(seen[3][2], 2)
+        self.assertEqual(seen[4][2], 1)
+        self.assertEqual(seen[5][2], 0)
+        self.assertEqual(seen[5][3], ["polished-mirror"])
+        self.assertEqual(seen[7][3], ["solid-black"])
+
+    def test_forced_colors_uses_system(self):
+        r = O.resolve(self.profile("web-desktop-f3.json"), None, None, ["forced-colors"])
+        self.assertEqual(set(self.roles(r).values()), {"system-colors"})
+        self.assertEqual(r["runtime"]["material"]["properties"]["boundary"], "required")
+
+    def test_conflicting_dials_cannot_produce_contradictions(self):
+        p = self.profile("web-desktop-f3.json")
+        cfg = self.target(self.cfg, p)
+        cfg["dials"]["values"] = {"materialPresence": 10, "opticalDepth": 2, "reflectivity": 10}
+        r = O.resolve(p, cfg, None, [])
+        self.assertEqual(O.check_invariants(r, p, []), [])
+        self.assertEqual(r["runtime"]["material"]["properties"]["backdropSampling"]["regions"], 0)
+        cfg["dials"]["values"] = {"materialPresence": 10, "opticalDepth": 10, "reflectivity": 1}
+        r = O.resolve(p, cfg, None, [])
+        self.assertEqual(O.check_invariants(r, p, []), [])
+        self.assertFalse(r["runtime"]["material"]["properties"]["dynamicReflectivity"])
+
+    def test_invariants_hold_everywhere(self):
+        for path in sorted(O.PROFILES.glob("*.json")):
+            p = O.load_json(path)
+            for preset in O.load_json(O.PRESETS)["presets"]:
+                cfg = self.target(self.cfg, p)
+                cfg["dials"]["preset"] = preset
+                for prefs in PREF_SETS:
+                    for step in range(8):
+                        r = O.resolve(p, cfg, None, prefs, step)
+                        self.assertEqual(O.check_invariants(r, p, prefs, step), [], (path.name, preset, prefs, step))
+
+    def test_every_preset_keeps_identity_on_capable_targets(self):
+        p = self.profile("web-desktop-f3.json")
+        for preset in O.load_json(O.PRESETS)["presets"]:
+            cfg = self.target(self.cfg, p)
+            cfg["dials"]["preset"] = preset
+            roles = self.roles(O.resolve(p, cfg, None, []))
+            self.assertIn("navigationDock", roles, preset)
+            self.assertNotIn("solid-black", roles.values(), preset)
 
     def test_always_on(self):
         r = O.resolve(self.profile("zepp-round-f1.json"), None, None, ["always-on"])
-        self.assertEqual(r["tier"], "F0")
-        self.assertEqual(r["dials"]["motionIntensity"], 0)
+        self.assertEqual(r["fidelity"]["effective"], "F0")
+        self.assertEqual(r["runtime"]["dials"]["motionIntensity"], 0)
 
-    def test_wearable_caps(self):
+    def test_wearable_caps_and_baked_mirror(self):
         r = O.resolve(self.profile("zepp-round-f1.json"), None, None, [])
-        self.assertEqual(r["tier"], "F1")
-        self.assertLessEqual(r["dials"]["compositionVariance"], 3)
+        self.assertEqual(r["fidelity"]["effective"], "F1")
+        self.assertLessEqual(r["runtime"]["dials"]["compositionVariance"], 3)
+        self.assertIn(self.roles(r)["primaryAction"], ("polished-mirror", "baked-mirror"))
+
+    def test_scenarios_pass(self):
+        code, out = run("scenarios")
+        self.assertEqual(code, 0, out)
 
 
 class Budget(Base):
@@ -244,7 +378,21 @@ class Lint(Base):
 class Docs(Base):
     def test_slug(self):
         self.assertEqual(O.slug("Worked pattern — start, pause, stop"), "worked-pattern--start-pause-stop")
-        self.assertEqual(O.slug("Rails and Hotwire"), "rails-and-hotwire")
+        self.assertEqual(O.slug("Server and client rendering"), "server-and-client-rendering")
+
+    def test_framework_guard(self):
+        self.assertEqual(O.framework_mentions("an angular or linear gradient stroke"), [])
+        self.assertTrue(O.framework_mentions("Mark the shell permanent with Turbo Drive and a Stimulus controller"))
+        self.assertTrue(O.framework_mentions("Build it with React Native"))
+
+    def test_check_docs_passes(self):
+        code, out = run("check-docs")
+        self.assertEqual(code, 0, out)
+
+    def test_lint_accepts_any_markup_suffix(self):
+        rep = O.Report("l")
+        O.lint_file(Path(self.write("view.template", Lint.BAD)), rep)
+        self.assertIn("grey-glass", " ".join(rep.errors + rep.warnings))
 
     def test_schema_rejects_unknown_keyword(self):
         with self.assertRaises(ValueError):

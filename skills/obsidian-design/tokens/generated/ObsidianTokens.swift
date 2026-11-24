@@ -100,10 +100,14 @@ public enum ObsidianTokens {
     public static let materialBlackMirrorTint = Color(.sRGB, red: 0.0000, green: 0.0000, blue: 0.0000, opacity: 1)
     public static let materialBlackMirrorOpaqueFallback = Color(.sRGB, red: 0.0627, green: 0.0627, blue: 0.0627, opacity: 1)
     public static let materialBlackMirrorFaceMax = Color(.sRGB, red: 0.0627, green: 0.0627, blue: 0.0627, opacity: 1)
+    public static let materialBlackMirrorPolishedFaceTop = Color(.sRGB, red: 0.0627, green: 0.0627, blue: 0.0627, opacity: 1)
+    public static let materialBlackMirrorPolishedFaceBottom = Color(.sRGB, red: 0.0118, green: 0.0118, blue: 0.0118, opacity: 1)
     public static let materialBlackMirrorSmokedOpacity: Double = 0.68
     public static let materialBlackMirrorPolishedOpacity: Double = 0.96
     public static let materialBlackMirrorSurfaceHighlight: Double = 0.04
     public static let materialBlackMirrorEdgePeak: Double = 0.3
+    public static let materialBlackMirrorEdgeCounterPeak: Double = 0.06
+    public static let materialBlackMirrorInternalReflection: Double = 0.06
     public static let materialBlackMirrorEdgeThickness: CGFloat = 1.0
     public static let materialBlackMirrorBackdropBlur: CGFloat = 16.0
     public static let materialBlackMirrorLightAngle: Double = -120.0
