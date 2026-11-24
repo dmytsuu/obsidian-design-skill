@@ -12,7 +12,7 @@
 | Black Mirror / Polished Black | Nearly opaque piano-black face and defined highlights | Primary premium buttons, switches, segmented controls |
 | Black Mirror / Liquid Obsidian | Adaptive optics and shape response applied to Black Mirror | A focal F3 interaction, such as a transforming dock or recorder |
 
-A matte finish MAY be used on quiet secondary surfaces. Use a solid sheet or scrim if the underlying content is busy, bright, sensitive, or performance-heavy. Avoid glass on repeated rows, large data grids, long text, and the root canvas. One glass group is the default. Glass MUST NOT sample another live glass layer in an Obsidian effect stack.
+A matte finish MAY be used on quiet secondary surfaces. Matte means opaque Solid Black without highlights. Obsidian has no matte, grey, or frosted glass; Black Mirror and Liquid Obsidian supersede those earlier Dynamic Glass definitions. Use a solid sheet or scrim if the underlying content is busy, bright, sensitive, or performance-heavy. Avoid glass on repeated rows, large data grids, long text, and the root canvas. One glass group is the default. Glass MUST NOT sample another live glass layer in an Obsidian effect stack.
 
 ## Black Mirror
 
@@ -30,6 +30,27 @@ Black Mirror borrows the depth of smoked glass and the finish of polished automo
 | Saturation | Neutral or inherited with optional restrained desaturation |
 | Shadow | Soft, local black separation. Minimal inner glow. No default outer glow. |
 
+### Material model
+
+The model below defines Black Mirror independently of any renderer. Token paths are under `material.blackMirror` in [the canonical tokens](../tokens/obsidian.tokens.json).
+
+| Property | Definition | Black Mirror value | Never |
+| --- | --- | --- | --- |
+| Base tint | Color mixed over the sampled backdrop | Achromatic `#000000` | Grey, blue, or brand-tinted base |
+| Transmission | Share of backdrop luminance that passes through, `1 − opacity` | 0.15–0.45 (Smoked), 0–0.08 (Polished) | A positive luminance floor that lifts black toward grey |
+| Surface opacity | Black tint alpha | 0.55–0.85 Smoked, 0.92–1 Polished | Below 0.55 over unknown content |
+| Reflectivity | Peak specular added at the edge, as white alpha | 0.15–0.35 local peak, 0.02–0.06 surface sheen | A uniform bright ring |
+| Roughness | Spread of the highlight | Low: highlights are thin and crisp (0.5–1 px core, ≤6 px falloff) | Broad soft glow that reads as frosted |
+| Edge thickness | Visible rim width | 0.5–1 CSS px, nearest crisp physical stroke | Thick bevels |
+| Specular direction | Light angle | Upper-left key at about −120° (0° = right, −90° = top), with a dimmer opposite rim at ≤40% of the key | Symmetric or centered light |
+| Highlight intensity by state | Change in peak at interaction | Hover +0.05, pressed +0.08 local, selected unchanged face | Brightening the whole face when selected |
+| Optical depth | Perceived thickness from blur, tint, and shadow | Blur 12–24 CSS px, shadow `0 9 32 / 60% black` | Stacked translucent layers |
+| Shadow | Separation from canvas | Soft local black, no colored glow, no inner glow | Outer glow, colored halo |
+| Backdrop interaction | Behavior over bright content | Increase tint or switch to opaque | Letting a bright backdrop make the face grey |
+| State lighting | Light response to input | Local edge only, settles when input stops | Continuous animation at rest |
+
+**Luminance transfer.** Over a backdrop of luminance `L`, Smoked Black Mirror produces approximately `L_face = (1 − a) · L` with no constant term, where `a` is the tint opacity. A material whose transfer has a positive intercept (some system glasses lift black by a constant) is grey glass and fails this recipe. Check by placing the surface over `#000000`: its face must remain within `#000000`–`#101010` before highlights.
+
 The optical edge is decorative. A readable label or symbol and a compact selection mark can supply contrast without brightening the entire border. Give keyboard focus its own visible indicator. If a particular control needs a contrast-bearing full boundary to be identified, prioritize that requirement or use an accessible solid treatment. A full outline MAY appear specifically for keyboard focus or forced colors. Check the actual composite across the label region and expected backgrounds. Use the opaque treatment where a bright backdrop compromises readability or the black face.
 
 ### State direction
@@ -45,9 +66,24 @@ The optical edge is decorative. A readable label or symbol and a compact selecti
 | Disabled | Static toned-down treatment, with reasons readable when provided |
 | Busy | Keep label or provide a stable progress label and block duplicate commits |
 
+## Material fallback contract
+
+Each tier names one material per role. A fallback keeps the component's purpose, geometry, hit area, labels, and hierarchy. Only the rendering changes.
+
+| Tier | Floating control layer | Focal control | Content and rows |
+| --- | --- | --- | --- |
+| F3 | Liquid Obsidian or dynamic Black Mirror | Polished Black with responsive highlight | Void Black / Solid Black |
+| F2 | Smoked Glass or Static Mirror | Polished Black, static edge | Void Black / Solid Black |
+| F1 | Solid Black `#101010` with optional baked edge asset within budget | Solid Black, native pressed state | Void Black |
+| F0 | Native high-contrast solid surface (Essential Contrast) | Native control or solid fill with text label | Void Black, system text |
+
+- A fallback MUST NOT substitute a grey surface where deep neutral black is sufficient. `#303030` is a pressed-state fill for F0/F1 native controls only.
+- A fallback MUST NOT emulate an F3 effect with a stack of bitmaps or a full-screen baked image ([asset baking](PERFORMANCE.md#asset-baking-and-font-fallbacks)).
+- Switching tiers at runtime keeps focus, selection, and scroll position.
+
 ## Liquid Obsidian
 
-Liquid Obsidian is the F3 variant of Black Mirror. It MAY combine optically responsive light, subtle edge refraction, dark backdrop sampling, and shape morphing. Keep the body calm at rest. Tie motion to a pointer, gesture, transform, or explicit state. Make the effect settle when the input stops. Refraction MUST NOT distort live labels, counters, or icons. A native glass surface MAY supply the optics if it preserves the intended dark appearance, state legibility, and system preferences. Apple Liquid Glass is a platform material an implementation can use to realize the Obsidian design. [Apple’s custom glass guidance](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views).
+Liquid Obsidian is the F3 variant of Black Mirror. Its rendering model, layer order, and web techniques are in [Optical engine](OPTICAL_ENGINE.md). It MAY combine optically responsive light, subtle edge refraction, dark backdrop sampling, and shape morphing. Keep the body calm at rest. Tie motion to a pointer, gesture, transform, or explicit state. Make the effect settle when the input stops. Refraction MUST NOT distort live labels, counters, or icons. A native glass surface MAY supply the optics if it preserves the intended dark appearance, state legibility, and system preferences. Apple Liquid Glass is a platform material an implementation can use to realize the Obsidian design. [Apple’s custom glass guidance](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views).
 
 For a web track switch or morphing dock, keep interactive DOM content above the optical plane. Use CSS backdrop treatment and a masked static specular edge as the default implementation. Optional enhancements include gradient light tracking, an SVG filter restricted to a decorative layer, a bounded shader/WebGL treatment, or a native effect. Quantize and coalesce pointer updates to one per frame. Stop updates on leave, cancel, reduced motion, invisibility, and context loss. Keep an opaque effect-free control ready if the compositing surface fails.
 

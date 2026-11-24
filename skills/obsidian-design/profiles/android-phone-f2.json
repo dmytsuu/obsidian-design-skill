@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "2.0.0",
+  "targetId": "android-phone-f2",
+  "platform": "android",
+  "appType": "mobileApp",
+  "model": "Example mid-range Android phone",
+  "osVersion": "Example Android 14+",
+  "apiLevel": "34",
+  "maxFidelity": "F2",
+  "layoutProfile": "portrait",
+  "illustrative": true,
+  "display": {
+    "shape": "roundedRect",
+    "technology": "oled",
+    "widthPx": 1080,
+    "heightPx": 2400,
+    "colorFormat": "rgba8888",
+    "colorDepthBits": 24,
+    "refreshHz": 120,
+    "variableRefresh": true,
+    "safeArea": "System insets via WindowInsets"
+  },
+  "inputs": {
+    "touch": {
+      "state": "verified",
+      "method": "device-test"
+    },
+    "pointer": {
+      "state": "unknown"
+    },
+    "keyboard": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Hardware keyboard and TalkBack navigation"
+    },
+    "rotary": {
+      "state": "unsupported"
+    },
+    "crown": {
+      "state": "unsupported"
+    },
+    "hardwareButtons": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Volume and power only"
+    },
+    "assistiveSwitch": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Switch Access"
+    }
+  },
+  "capabilities": {
+    "solidFills": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "nativeText": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "nativeWidgets": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "bitmaps": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "customFonts": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "variableFonts": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "vectorDrawing": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "gradients": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "transparency": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "clipping": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "canvasRendering": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "backdropBlur": {
+      "state": "unsupported"
+    },
+    "dynamicReflections": {
+      "state": "unknown"
+    },
+    "refraction": {
+      "state": "unsupported"
+    },
+    "animation": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "interruptibleMotion": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "sharedTransitions": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "shapeMorph": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "haptics": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "systemAccessibility": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Compose + Material3 on the minimum supported API level"
+    },
+    "alwaysOnDisplay": {
+      "state": "unsupported"
+    },
+    "backgroundExecution": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "WorkManager"
+    }
+  },
+  "glyphCoverage": {
+    "latin": {
+      "state": "verified",
+      "method": "device-test"
+    },
+    "cyrillic": {
+      "state": "verified",
+      "method": "device-test"
+    },
+    "ukrainian": {
+      "state": "verified",
+      "method": "device-test"
+    },
+    "tabularDigits": {
+      "state": "verified",
+      "method": "device-test",
+      "evidence": "fontFeatureSettings tnum"
+    }
+  },
+  "budgets": {
+    "maxLiveBlurRegions": 0,
+    "maxNativeWidgets": null,
+    "maxActiveElements": 800,
+    "maxAssetStorageBytes": 2097152,
+    "maxDecodedBitmapBytes": 16777216,
+    "maxFontStorageBytes": 400000,
+    "maxPeakMemoryBytes": null,
+    "maxConcurrentAnimations": 4,
+    "maxFrameTimeMs": 8.33,
+    "maxRedrawTimeMs": null,
+    "maxStartupMs": 1500,
+    "backgroundActivity": "limited",
+    "budgetEvidence": "Illustrative. Replace with Perfetto traces on the weakest supported device."
+  },
+  "evidence": "Illustrative only. Live backdrop blur is marked unsupported for this product until a measured implementation exists."
+}

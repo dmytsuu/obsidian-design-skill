@@ -1,6 +1,17 @@
 # Obsidian Design System skill
 
-One English Agent Skill for Codex and Claude Code. It defines Void Black, Black Mirror, Liquid Obsidian, Precision Fluidity, and adaptive fidelity from F0 to F3. The full system lives with the skill, including design tokens, the capability schema, review criteria, browser-native examples, and separate Zepp OS and Garmin Connect IQ implementations.
+One English Agent Skill for Codex and Claude Code. Obsidian is a dark, editorial, capability-adaptive design framework: Void Black, Precision Editorial, Color as Information, Black Mirror, Liquid Obsidian, Precision Fluidity, and adaptive fidelity from F0 to F3.
+
+The skill folder contains:
+
+- a [constitution](skills/obsidian-design/CONSTITUTION.md) and nine [operation playbooks](skills/obsidian-design/operations/) (design, redesign, audit, polish, animate, materialize, simplify, optimize, extract);
+- eleven [signature component contracts](skills/obsidian-design/components/) with F0–F3 fallbacks;
+- canonical [DTCG tokens](skills/obsidian-design/tokens/obsidian.tokens.json) with generated CSS, JS/TS, SwiftUI, Compose, Zepp OS, Monkey C, and C/LVGL outputs, plus a [DESIGN.md](skills/obsidian-design/DESIGN.md);
+- JSON schemas for [product context](skills/obsidian-design/schemas/product-context.schema.json) and [capability profiles](skills/obsidian-design/schemas/capability-profile.schema.json), with [illustrative profiles](skills/obsidian-design/profiles/);
+- a stdlib-only [tool](skills/obsidian-design/scripts/obsidian.py) for validation, tier and dial resolution, budgets, contrast, lint, and token builds;
+- [examples](skills/obsidian-design/examples/README.md) for web F3, native mobile, and constrained wearables, each with its verification status.
+
+See the [changelog](CHANGELOG.md), the [audit](docs/AUDIT.md), and the [verification report](docs/VERIFICATION_REPORT.md).
 
 ## Use one checkout for both agents
 
@@ -45,4 +56,22 @@ Example request
 
 > Apply Obsidian to the tracker’s web navigation. Use Smoked Glass where supported, keep the current route and keyboard behavior clear, and verify the solid and reduced-motion variants.
 
-For a target-specific capability profile, copy a [worked example](skills/obsidian-design/references/ADAPTIVE_FIDELITY.md), replace its illustrative values with target evidence, and validate it with the [Draft 2020-12 schema](skills/obsidian-design/references/CAPABILITIES.schema.json). Use [Design review](skills/obsidian-design/references/DESIGN_REVIEW.md) for implementation evidence.
+For a target-specific capability profile, copy one of the [illustrative profiles](skills/obsidian-design/profiles/), replace its values with target evidence, and validate it:
+
+```sh
+python skills/obsidian-design/scripts/obsidian.py validate-profile my-profile.json
+python skills/obsidian-design/scripts/obsidian.py resolve --profile my-profile.json --product OBSIDIAN.md
+```
+
+Use [Verification](skills/obsidian-design/references/VERIFICATION.md) and [Design review](skills/obsidian-design/references/DESIGN_REVIEW.md) for implementation evidence.
+
+## Develop
+
+```sh
+cd skills/obsidian-design
+python scripts/obsidian.py validate        # tokens, schemas, profiles, presets, generated files
+python scripts/obsidian.py check-docs      # links, anchors, SKILL.md limits, contract structure
+python -m unittest discover -s tests
+```
+
+Edit `tokens/obsidian.tokens.json`, then run `python scripts/obsidian.py build-tokens`. Python 3.9+ only; no packages.

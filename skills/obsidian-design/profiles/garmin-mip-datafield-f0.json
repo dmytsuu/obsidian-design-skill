@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "2.0.0",
+  "targetId": "garmin-mip-datafield-f0",
+  "platform": "garmin-connect-iq",
+  "appType": "dataField",
+  "model": "Example Garmin MIP device",
+  "osVersion": "Example firmware",
+  "maxFidelity": "F0",
+  "layoutProfile": "circular",
+  "illustrative": true,
+  "display": {
+    "shape": "round",
+    "technology": "mip",
+    "widthPx": 240,
+    "heightPx": 240,
+    "colorFormat": "palette",
+    "colorDepthBits": null,
+    "paletteSize": 64,
+    "refreshHz": null,
+    "variableRefresh": null,
+    "safeArea": "Host-provided data field bounds"
+  },
+  "inputs": {
+    "touch": {
+      "state": "unsupported"
+    },
+    "pointer": {
+      "state": "unsupported"
+    },
+    "keyboard": {
+      "state": "unsupported"
+    },
+    "rotary": {
+      "state": "unsupported"
+    },
+    "crown": {
+      "state": "unsupported"
+    },
+    "hardwareButtons": {
+      "state": "unsupported"
+    },
+    "assistiveSwitch": {
+      "state": "unsupported"
+    }
+  },
+  "capabilities": {
+    "solidFills": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Graphics.Dc"
+    },
+    "nativeText": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "System fonts"
+    },
+    "nativeWidgets": {
+      "state": "unsupported"
+    },
+    "bitmaps": {
+      "state": "unsupported"
+    },
+    "customFonts": {
+      "state": "unsupported"
+    },
+    "variableFonts": {
+      "state": "unsupported"
+    },
+    "vectorDrawing": {
+      "state": "unknown"
+    },
+    "gradients": {
+      "state": "unsupported"
+    },
+    "transparency": {
+      "state": "unsupported"
+    },
+    "clipping": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Dc.setClip"
+    },
+    "canvasRendering": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Dc drawing"
+    },
+    "backdropBlur": {
+      "state": "unsupported"
+    },
+    "dynamicReflections": {
+      "state": "unsupported"
+    },
+    "refraction": {
+      "state": "unsupported"
+    },
+    "animation": {
+      "state": "unsupported"
+    },
+    "interruptibleMotion": {
+      "state": "unsupported"
+    },
+    "sharedTransitions": {
+      "state": "unsupported"
+    },
+    "shapeMorph": {
+      "state": "unsupported"
+    },
+    "haptics": {
+      "state": "unsupported"
+    },
+    "systemAccessibility": {
+      "state": "unsupported"
+    },
+    "alwaysOnDisplay": {
+      "state": "unsupported"
+    },
+    "backgroundExecution": {
+      "state": "unsupported"
+    }
+  },
+  "glyphCoverage": {
+    "latin": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "Native bitmap fonts"
+    },
+    "cyrillic": {
+      "state": "unknown"
+    },
+    "ukrainian": {
+      "state": "unknown"
+    },
+    "tabularDigits": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "FONT_NUMBER_* fonts"
+    }
+  },
+  "budgets": {
+    "maxLiveBlurRegions": 0,
+    "maxNativeWidgets": 0,
+    "maxActiveElements": 4,
+    "maxAssetStorageBytes": 0,
+    "maxDecodedBitmapBytes": 0,
+    "maxFontStorageBytes": 0,
+    "maxPeakMemoryBytes": null,
+    "maxConcurrentAnimations": 0,
+    "maxFrameTimeMs": null,
+    "maxRedrawTimeMs": 30,
+    "maxStartupMs": null,
+    "backgroundActivity": "none",
+    "budgetEvidence": "Illustrative. Host controls update cadence."
+  },
+  "evidence": "Illustrative only. Data fields obey the host's update and input model; inputs are none."
+}

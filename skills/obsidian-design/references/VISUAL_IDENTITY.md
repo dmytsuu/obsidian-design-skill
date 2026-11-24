@@ -39,7 +39,17 @@ Use white or pale gray on the neutral foundation. The `#777777` muted token is l
 | Technical | IBM Plex Mono | JetBrains Mono, then system monospace | Timers, coordinates, diagnostics, aligned measurements |
 | Wearables | Roboto Flex where the actual target passes | Roboto Condensed where supported, then system font | Functional hierarchy and compact readings |
 
-Four established combinations are Manrope + IBM Plex Mono for restrained luxury, Oswald + Inter + IBM Plex Mono for performance, Fixel Display + Fixel Text with IBM Plex Mono for technical roles in the architectural profile, and Roboto Flex + IBM Plex Mono for instrument-like views. IBM Plex Sans is an optional engineering-oriented interface alternative. Use condensed faces selectively. Default type SHOULD avoid the visual language of Orbitron, Audiowide, Nunito, and script faces such as Pacifico.
+**The default voice is Fixel Display + Fixel Text + IBM Plex Mono.** Use it unless the target cannot render it or the product has an approved type override. The other families are fallbacks or extensions, in this order:
+
+| Situation | Combination |
+| --- | --- |
+| Default, all capable targets | Fixel Display + Fixel Text + IBM Plex Mono |
+| Fixel unavailable or unlicensed for the target | Manrope (display) + system UI (interface) + IBM Plex Mono |
+| Sport and telemetry extension (`performance` preset) | Oswald for short headings and specialized numerals + Fixel Text + IBM Plex Mono |
+| Wearables where the target passes font tests | Roboto Flex + IBM Plex Mono (or system monospace) |
+| Constrained or unverified targets | Native system fonts, preserving size and weight steps |
+
+Inter, Roboto Condensed, JetBrains Mono, and IBM Plex Sans remain metric-compatible fallbacks in font stacks, not first choices. Use condensed faces selectively. Default type SHOULD avoid the visual language of Orbitron, Audiowide, Nunito, and script faces such as Pacifico.
 
 | Role | Web CSS px | Mobile logical sp/pt | Watch starting range |
 | --- | ---: | ---: | ---: |
@@ -59,7 +69,7 @@ Treat the ranges as starting points. A deliberate size outside them MAY serve a 
 
 ## Composition and geometry
 
-Use the spacing scale in [Design tokens](DESIGN_TOKENS.json). Start with a 4-unit grid, typically 16–24 units between content groups, and larger spacing to separate major sections. Keep data baselines stable. Use measured screenshot evidence to tune compact or round layouts.
+Use the spacing scale in [Design tokens](../tokens/obsidian.tokens.json). Start with a 4-unit grid, typically 16–24 units between content groups, and larger spacing to separate major sections. Keep data baselines stable. Use measured screenshot evidence to tune compact or round layouts.
 
 Make the first visual anchor a meaningful primary value, object, or action. Group information with alignment and space first, then a divider or solid elevation. Avoid boxing every metric. Use the supplied radii for control families and larger containers. Use pills for compact continuous groups or capsule controls whose geometry has a purpose. Preserve sufficient hit geometry independently of corner radius.
 

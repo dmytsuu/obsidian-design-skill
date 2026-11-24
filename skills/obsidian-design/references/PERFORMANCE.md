@@ -25,6 +25,59 @@ For a 256 × 64 asset, a single RGBA8888 buffer is 65,536 bytes. Two buffers req
 - On constrained wearables, use primitive fills and built-in text. Batch changes to widgets that need them. Avoid creating controls or decoding assets on each tick. Use native cadence and partial redraw only if the app type and target support it. Keep fonts and bitmaps out of the core if their memory or legibility is uncertain.
 - In low power or always-on mode, use the platform's approved minimal update path. Eliminate reactive optics and decorative movement. Test pixel coverage and static-element guidance for the actual model and watch-face type.
 
+## Resource budgets
+
+Budgets are device-specific and live in the target's [capability profile](ADAPTIVE_FIDELITY.md#capability-profiles). Obsidian does not define universal hardware limits. A missing budget (`null`) means it has not been established, not that the resource is unlimited.
+
+| Budget | Profile field | Why it matters |
+| --- | --- | --- |
+| Native widget count | `maxNativeWidgets` | Each widget costs memory and layout on constrained OSes |
+| Active UI elements | `maxActiveElements` | DOM or view-tree size drives layout and style cost |
+| Asset storage | `maxAssetStorageBytes` | Package size limits on watch stores and firmware |
+| Decoded bitmap memory | `maxDecodedBitmapBytes` | `stride × height × buffers`; compressed size is not the cost |
+| Font storage | `maxFontStorageBytes` | Custom fonts compete with assets |
+| Glyph cache | `maxGlyphCacheBytes` | Large sizes and many scripts multiply cache use |
+| Runtime and peak memory | `maxRuntimeMemoryBytes`, `maxPeakMemoryBytes` | Peaks during transitions and cold start cause crashes |
+| Render operations | `maxRenderOpsPerFrame` | Draw calls, layers, masks on immediate-mode renderers |
+| Concurrent animations | `maxConcurrentAnimations` | Each running tween schedules work |
+| Frame and redraw time | `maxFrameTimeMs`, `maxRedrawTimeMs` | Responsiveness |
+| Startup time | `maxStartupMs` | Glance tasks fail if launch is slow |
+| Background activity | `backgroundActivity` | Battery and platform policy |
+
+`python <skill>/scripts/obsidian.py check-budget --profile p.json --usage usage.json` compares measured or estimated usage against a profile and fails on any exceeded or unestablished budget that an enabled enhancement depends on.
+
+## Widget economy
+
+Treat UI element count as an engineering resource, most of all on constrained devices.
+
+- Prefer open composition (Invisible Containers) over decorative card hierarchies. A card is often three widgets: background, border, shadow.
+- Create widgets once per screen. Update only changed properties (text, color, value), and only when the formatted value changes.
+- Reuse widgets across states; hide or retarget rather than destroy and recreate on every tick.
+- Avoid duplication (a separate widget for each decorative stroke) and nesting deeper than needed.
+- Group static rendering into one draw pass or one prebaked layer when the platform makes that cheaper, and measure it.
+- Release widgets, timers, sensors, and bitmaps when a screen is destroyed. Suspend timers and animations when hidden or in always-on mode.
+- Minimize off-screen rendering. Virtualize long lists.
+- Prefer native rendering primitives (system text, fills, arcs) over images of them.
+- Canvas or immediate-mode drawing MAY replace widgets when cheaper, but it MUST keep hit testing, focus, and accessible names where the platform supports them.
+
+## Asset baking and font fallbacks
+
+When a target cannot render an effect live, a small static substitute MAY stand in. Interaction and dynamic text stay live.
+
+| Substitute | Replaces | Rule |
+| --- | --- | --- |
+| Static mirror edge (9-slice or size-specific) | Live specular | One shared asset per control family; normal and pressed pair only if budgeted |
+| Pre-rendered gradient strip | Runtime gradients | Smallest repeatable strip, stretched |
+| Optimized bitmap icons | Vector icons | Native resolution, palette-aware on MIP; one set per size |
+| Shared button background | Per-button images | One asset, tinted or 9-sliced |
+| Native solid-color controls | Any of the above | Always the fallback |
+| Bitmap digits | Custom numerals on specialized displays | Only digits and required symbols; verify memory |
+
+- Never bake an entire interactive screen into an image.
+- Count decoded memory, not compressed size: a 256 × 64 RGBA8888 asset is 65,536 bytes per buffer.
+- On LVGL-class renderers, opacity layers, blend modes, masks, transforms, and rounded clipping allocate draw layers; transform layers are full-size. Prefer solid fills and pre-rendered edges.
+- **Fonts.** Use platform-native fonts when custom typography is unreliable or unsupported. Subset any shipped font to required glyphs. Verify every required script, including Ukrainian `І Ї Є Ґ` and the apostrophe, on the actual firmware. Compressed bitmap fonts render slower; compress only the largest sizes. Hierarchy must survive the fallback: keep the size and weight steps even when the family changes.
+
 ## Verification procedure
 
 1. On the weakest supported real target, capture a trace for cold first render, ten repeat activations, a fast Back or cancellation, dense scroll, and worst supported backdrop. Where relevant, exercise rapid value updates and changed preferences. Record target/browser or firmware, settings, refresh, sample size, and conditions.

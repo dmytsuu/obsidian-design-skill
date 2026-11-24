@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "2.0.0",
+  "targetId": "web-desktop-f3",
+  "platform": "web",
+  "appType": "webApp",
+  "model": "Example evergreen desktop browser cohort",
+  "osVersion": "Example supported browser versions",
+  "maxFidelity": "F3",
+  "layoutProfile": "wide",
+  "illustrative": true,
+  "display": {
+    "shape": "rectangular",
+    "technology": "unknown",
+    "widthPx": null,
+    "heightPx": null,
+    "colorFormat": "rgba8888",
+    "colorDepthBits": 24,
+    "refreshHz": 60,
+    "variableRefresh": null,
+    "safeArea": null
+  },
+  "inputs": {
+    "touch": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "matchMedia('(any-pointer: coarse)') on touch laptops"
+    },
+    "pointer": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "matchMedia('(pointer: fine)')"
+    },
+    "keyboard": {
+      "state": "verified",
+      "method": "device-test"
+    },
+    "rotary": {
+      "state": "unsupported"
+    },
+    "crown": {
+      "state": "unsupported"
+    },
+    "hardwareButtons": {
+      "state": "unsupported"
+    },
+    "assistiveSwitch": {
+      "state": "verified",
+      "method": "platform-docs",
+      "evidence": "OS switch access maps to keyboard"
+    }
+  },
+  "capabilities": {
+    "solidFills": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "nativeText": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "nativeWidgets": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "bitmaps": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "customFonts": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "variableFonts": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "vectorDrawing": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "gradients": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "transparency": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "clipping": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "canvasRendering": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "backdropBlur": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "dynamicReflections": {
+      "state": "verified",
+      "method": "device-test",
+      "evidence": "Pointer-tracked specular measured within frame budget on reference laptop"
+    },
+    "refraction": {
+      "state": "unknown"
+    },
+    "animation": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "interruptibleMotion": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "sharedTransitions": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "shapeMorph": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "haptics": {
+      "state": "unsupported"
+    },
+    "systemAccessibility": {
+      "state": "verified",
+      "method": "runtime-probe",
+      "evidence": "CSS.supports and feature detection in the target browser cohort"
+    },
+    "alwaysOnDisplay": {
+      "state": "unsupported"
+    },
+    "backgroundExecution": {
+      "state": "unsupported"
+    }
+  },
+  "glyphCoverage": {
+    "latin": {
+      "state": "verified",
+      "method": "device-test",
+      "evidence": "Fixel WOFF2 subset rendered"
+    },
+    "cyrillic": {
+      "state": "verified",
+      "method": "device-test"
+    },
+    "ukrainian": {
+      "state": "verified",
+      "method": "device-test",
+      "evidence": "І Ї Є Ґ rendered in Fixel Text and Display"
+    },
+    "tabularDigits": {
+      "state": "verified",
+      "method": "device-test",
+      "evidence": "font-variant-numeric: tabular-nums"
+    }
+  },
+  "budgets": {
+    "maxLiveBlurRegions": 1,
+    "maxNativeWidgets": null,
+    "maxActiveElements": 1500,
+    "maxAssetStorageBytes": 262144,
+    "maxDecodedBitmapBytes": 4194304,
+    "maxFontStorageBytes": 180000,
+    "maxPeakMemoryBytes": null,
+    "maxConcurrentAnimations": 4,
+    "maxFrameTimeMs": 16.67,
+    "maxRedrawTimeMs": null,
+    "maxStartupMs": 2500,
+    "backgroundActivity": "limited",
+    "budgetEvidence": "Illustrative. Replace with a trace on the weakest supported laptop."
+  },
+  "evidence": "Illustrative only. Replace with feature probes, a reference trace, and the actual browser support matrix."
+}

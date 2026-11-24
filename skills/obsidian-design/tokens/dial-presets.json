@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "2.0.0",
+  "dials": [
+    "compositionVariance",
+    "motionIntensity",
+    "informationDensity",
+    "opticalDepth",
+    "reflectivity",
+    "colorIntensity",
+    "typographyEmphasis"
+  ],
+  "presets": {
+    "default": { "compositionVariance": 6, "motionIntensity": 7, "informationDensity": 5, "opticalDepth": 7, "reflectivity": 7, "colorIntensity": 3, "typographyEmphasis": 7 },
+    "stealth": { "compositionVariance": 4, "motionIntensity": 4, "informationDensity": 4, "opticalDepth": 6, "reflectivity": 6, "colorIntensity": 1, "typographyEmphasis": 6 },
+    "premium-editorial": { "compositionVariance": 8, "motionIntensity": 6, "informationDensity": 3, "opticalDepth": 7, "reflectivity": 7, "colorIntensity": 3, "typographyEmphasis": 9 },
+    "performance": { "compositionVariance": 5, "motionIntensity": 5, "informationDensity": 6, "opticalDepth": 3, "reflectivity": 3, "colorIntensity": 4, "typographyEmphasis": 8 },
+    "functional-dashboard": { "compositionVariance": 4, "motionIntensity": 5, "informationDensity": 7, "opticalDepth": 5, "reflectivity": 5, "colorIntensity": 6, "typographyEmphasis": 6 },
+    "content-focused": { "compositionVariance": 6, "motionIntensity": 5, "informationDensity": 4, "opticalDepth": 4, "reflectivity": 4, "colorIntensity": 3, "typographyEmphasis": 6 },
+    "wearable": { "compositionVariance": 2, "motionIntensity": 3, "informationDensity": 3, "opticalDepth": 1, "reflectivity": 2, "colorIntensity": 4, "typographyEmphasis": 8 },
+    "constrained-embedded": { "compositionVariance": 1, "motionIntensity": 1, "informationDensity": 3, "opticalDepth": 0, "reflectivity": 0, "colorIntensity": 3, "typographyEmphasis": 7 }
+  },
+  "caps": {
+    "tier": {
+      "F0": { "motionIntensity": 1, "opticalDepth": 0, "reflectivity": 0 },
+      "F1": { "motionIntensity": 3, "opticalDepth": 2, "reflectivity": 3 },
+      "F2": { "motionIntensity": 7, "opticalDepth": 6, "reflectivity": 7 },
+      "F3": {}
+    },
+    "capabilityMissing": {
+      "backdropBlur": { "opticalDepth": 3 },
+      "interruptibleMotion": { "motionIntensity": 3 }
+    },
+    "capabilityMissingAll": [
+      { "capabilities": ["gradients", "bitmaps"], "caps": { "reflectivity": 0 } }
+    ],
+    "preference": {
+      "reducedMotion": { "motionIntensity": 2 },
+      "reducedTransparency": { "opticalDepth": 2 },
+      "increasedContrast": { "opticalDepth": 0, "reflectivity": 0 },
+      "forcedColors": { "opticalDepth": 0, "reflectivity": 0 }
+    },
+    "colorMode": {
+      "stealth": { "colorIntensity": 3 },
+      "functional": { "colorIntensity": 6 },
+      "expressive": { "colorIntensity": 10 }
+    },
+    "layoutProfile": {
+      "circular": { "compositionVariance": 3, "informationDensity": 4 },
+      "narrow-band": { "compositionVariance": 3, "informationDensity": 4 },
+      "glance": { "compositionVariance": 3, "informationDensity": 4 },
+      "always-on": { "compositionVariance": 3, "informationDensity": 4, "motionIntensity": 0, "opticalDepth": 0, "reflectivity": 0, "colorIntensity": 3 }
+    }
+  }
+}
