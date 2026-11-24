@@ -13,7 +13,8 @@ For a personal installation, link the skill directory into `~/.agents/skills/obs
 From a directory where you keep your repositories, clone once. The two directory junctions point at the same skill. If an installation path already exists, inspect it before deciding how to migrate it.
 
 ```powershell
-git clone https://github.com/dmytsuu/obsidian-design-skill.git
+gh repo clone dmytsuu/obsidian-design-skill
+if ($LASTEXITCODE -ne 0) { throw "Could not clone the private repository." }
 $obsidianRepo = (Resolve-Path '.\obsidian-design-skill').Path
 $obsidianSkill = Join-Path $obsidianRepo 'skills\obsidian-design'
 $obsidianDestinations = @(
@@ -32,7 +33,7 @@ foreach ($obsidianDestination in $obsidianDestinations) {
 }
 ```
 
-On macOS and Linux, create the same parent directories and use directory symlinks to the checkout. Copying the whole skill folder to the corresponding path is also supported if your environment restricts links.
+For an existing checkout, skip the two clone lines and run the rest from its parent directory. On macOS and Linux, create the same parent directories and use directory symlinks to the checkout. Copying the whole skill folder to the corresponding path is also supported if your environment restricts links. [GitHub CLI clone](https://cli.github.com/manual/gh_repo_clone).
 
 ## Invoke and update
 
